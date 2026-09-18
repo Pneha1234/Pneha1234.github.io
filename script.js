@@ -1,106 +1,85 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+  const year = document.getElementById('current-year');
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  const nav = document.getElementById('site-nav');
+  const toggle = document.querySelector('.nav-toggle');
+
+  const closeNav = () => {
+    if (!nav || !toggle) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  };
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
-    // Update current year in footer
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-    // Example: Dynamically load projects
-    const projectsData = [
-        // Add more project objects here
-    ];
-    const projectsGrid = document.querySelector('.projects-grid');
-    if (projectsGrid) {
-        projectsData.forEach(project => {
-            const projectCard = document.createElement('div');
-            projectCard.classList.add('project-card');
-            projectCard.innerHTML = `
-                <h3>${project.title}</h3>
-                <p class="project-description">${project.description}</p>
-                <div class="project-tech">
-                    ${project.tech.map(tech => `<span>#${tech}</span>`).join('')}
-                </div>
-                <a href="${project.githubLink}" target="_blank" class="btn btn-primary">View on GitHub <i class="fas fa-external-link-alt"></i></a>
-            `;
-            projectsGrid.appendChild(projectCard);
-        });
-    }
-    // Books data
-    const booksData = [
-        // Add more books
-    ];
-    const bookshelfGrid = document.querySelector('.bookshelf-grid');
-    if (bookshelfGrid) {
-        booksData.forEach(book => {
-            const bookCard = document.createElement('div');
-            bookCard.classList.add('book-card');
-            bookCard.innerHTML = `
-                <img src="${book.cover}" alt="${book.title} Cover" onerror="this.style.display='none';this.parentNode.querySelector('.book-icon').style.display='inline-block';">
-                <span class="book-icon" style="display:none;font-size:48px;color:#3f51b5;margin-bottom:20px;"><i class="fas fa-book"></i></span>
-                <h3>${book.title}</h3>
-                <p class="book-author">${book.author}</p>
-                <p class="book-category">Category: #${book.category}</p>
-                <a href="${book.link}" target="_blank" class="btn btn-tertiary">View Details <i class="fas fa-external-link-alt"></i></a>
-            `;
-            bookshelfGrid.appendChild(bookCard);
-        });
-    }
+  }
 
-    // Articles/Insights data
-    const articlesData = [
-        {
-            title: "Building a Scalable REST API with Node.js",
-            platform: "Medium",
-            date: "August 15, 2023",
-            link: "https://medium.com/@Pneha1234/your-article-slug-1"
-        },
-        {
-            title: "5 Tips for Junior Developers Starting Their Career",
-            platform: "LinkedIn Newsletter",
-            date: "July 20, 2023",
-            link: "https://www.linkedin.com/pulse/your-newsletter-article-link-2"
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+      closeNav();
+    });
+  });
+
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const statusDiv = document.getElementById('contact-status');
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const email = contactForm.email.value.trim();
+      const subject = contactForm.subject.value.trim();
+      const message = contactForm.message.value.trim();
+
+      if (!email || !subject || !message) {
+        statusDiv.textContent = 'Please fill in all fields.';
+        statusDiv.style.color = '#c0392b';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusDiv.textContent = 'Sending…';
+      statusDiv.style.color = 'var(--light-text-color)';
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/info@nehapandey.com.np', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            _subject: subject,
+            message
+          })
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === 'false') {
+          throw new Error(result.message || 'Send failed');
         }
-        // Add more articles
-    ];
-    const paperGrid = document.querySelector('.paper-grid');
-    if (paperGrid) {
-        articlesData.forEach(article => {
-            const articleCard = document.createElement('div');
-            articleCard.classList.add('paper-card');
-            articleCard.innerHTML = `
-                <h3>${article.title}</h3>
-                <p class="paper-author">Published on ${article.platform}</p>
-                <p class="paper-publication">${article.date}</p>
-                <a href="${article.link}" target="_blank" class="btn btn-tertiary">Read Article <i class="fas fa-external-link-alt"></i></a>
-            `;
-            paperGrid.appendChild(articleCard);
-        });
-    }
-
-    // Contact form handler
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            const sender = contactForm.sender.value.trim();
-            const subject = contactForm.subject.value.trim();
-            const message = contactForm.message.value.trim();
-            const statusDiv = document.getElementById('contact-status');
-            // Simulate sending (replace with backend integration for real email)
-            if (sender && subject && message) {
-                statusDiv.textContent = 'Thank you! Your message has been sent.';
-                statusDiv.style.color = '#28a745';
-                contactForm.reset();
-            } else {
-                statusDiv.textContent = 'Please fill in all fields.';
-                statusDiv.style.color = '#e67e22';
-            }
-        });
-    }
+        contactForm.reset();
+        statusDiv.textContent = 'Message sent. I will reply within one business day.';
+        statusDiv.style.color = '#1b7a3a';
+      } catch (error) {
+        statusDiv.textContent = 'Could not send from the form. Email info@nehapandey.com.np instead.';
+        statusDiv.style.color = '#c0392b';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 });
