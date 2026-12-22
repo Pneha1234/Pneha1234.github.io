@@ -21,7 +21,7 @@
 
 <section data-step="2">
 <div class="fields">
-<label class="field" style="flex-basis:100%">What do you need built or improved? <span class="help" id="desc-help">A few sentences is enough: the business goal, the system involved and what is not working today.</span>
+<label class="field" style="flex-basis:100%">What do you need built or improved? <span class="help" id="desc-help">A few sentences are enough: the business goal, the system involved and what is not working today.</span>
 <textarea name="description" rows="5" required minlength="10" aria-describedby="desc-help desc-err"></textarea>
 <span class="error" id="desc-err" hidden></span></label>
 <label class="field">Engagement model <span class="opt">Optional</span><select name="engagement"><option value="">Not sure yet</option><option>Discovery call</option><option>Hourly consulting</option><option>Fixed-scope project</option><option>Monthly retainer</option><option>Architecture assessment</option><option>Technical leadership</option></select></label>
@@ -41,7 +41,7 @@
 <label class="field">Phone <span class="opt">Optional</span><input type="tel" name="phone" autocomplete="tel"></label>
 <label class="field" style="flex-basis:100%">Country <span class="opt">Optional</span><input type="text" name="country" autocomplete="country-name" value="Finland"></label>
 </div>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="consent-err"><span>I agree that my details are used to answer this enquiry, as described in the <a href="{{ url('privacy/') }}">privacy notice</a>. They are not used for marketing.</span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="consent-err"><span>I have read the <a href="{{ url('privacy/') }}">privacy notice</a>. My details are used only to answer this enquiry, not for marketing.</span></label>
 <span class="error" id="consent-err" hidden></span>
 <div class="actions"><button type="button" class="btn btn--ghost" data-prev data-js-only hidden>Previous</button><button type="submit" class="btn" id="send">Send enquiry</button></div>
 </section>

@@ -7,7 +7,7 @@ COMMON = {
 FINTECH = {
 "/ Fintech": "/ Fintech",
 "Fewer false fraud flags on a live multi-currency eWallet": "Vähemmän virheellisiä petoshälytyksiä monivaluuttaisessa e-lompakossa",
-"Leading four teams on a payments backend, and moving fraud rules into the transaction monitoring pipeline.": "Neljän tiimin johtaminen maksujen backendissä ja petossääntöjen siirtäminen maksujen valvontaputkeen.",
+"Leading four teams on a payments backend and moving fraud rules into the transaction monitoring pipeline.": "Neljän tiimin johtaminen maksujen backendissä ja petossääntöjen siirtäminen maksujen valvontaputkeen.",
 "Vanilla Tech, for Merchantrade Money": "Vanilla Tech, asiakkaana Merchantrade Money",
 "Senior Python Developer, team lead": "Senior Python Developer, tiiminvetäjä", "2024 to 2025": "2024–2025", "4 teams, 22 engineers": "4 tiimiä, 22 kehittäjää",
 "Platform and delivery overview": "Alusta ja toimitusorganisaatio", "Customers": "Asiakkaat", "Wallet app": "Lompakkosovellus",
@@ -37,7 +37,7 @@ FINTECH = {
 "API contracts agreed with product teams up front let four teams work at the same time.": "Tuotetiimien kanssa etukäteen sovitut rajapintasopimukset antoivat neljän tiimin työskennellä samanaikaisesti.",
 "Reviews as mentoring": "Katselmoinnit mentorointina",
 "Design reviews were also how I mentored junior developers and spread shared coding practices.": "Suunnittelukatselmoinneissa myös mentoroin nuorempia kehittäjiä ja levitin yhteisiä koodauskäytäntöjä.",
-"False-positive fraud flags fell by about 20% after the rules work, a result of my teams’ combined effort.": "Virheelliset petoshälytykset vähenivät sääntötyön jälkeen noin 20 %, tiimieni yhteisen työn tuloksena.",
+"False-positive fraud flags fell by about 20% after the rules work, a result of the four teams’ combined work.": "Virheelliset petoshälytykset vähenivät sääntötyön jälkeen noin 20 % neljän tiimin yhteisen työn tuloksena.",
 "A delivery structure of four coordinated teams shipping fintech microservices.": "Neljän yhteensovitetun tiimin toimitusmalli fintech-mikropalveluille.",
 "Discuss a payments backend": "Keskustellaan maksujen backendistä",
 }
@@ -104,6 +104,6 @@ RT = {
 "Each function and service has only the IAM permissions it needs.": "Jokaisella funktiolla ja palvelulla on vain tarvitsemansa IAM-oikeudet.",
 "Owned the AWS architecture of the services": "Vastasin palveluiden AWS-arkkitehtuurista",
 "Built the ingestion and processing functions in Python": "Rakensin vastaanotto- ja käsittelyfunktiot Pythonilla",
-"Caching and indexing work that kept API responses under one second": "Välimuisti- ja indeksointityö, joka piti rajapintojen vasteajat alle sekunnissa",
+"Brought API response times under one second through caching and indexing": "Sain rajapintojen vasteajat alle sekuntiin välimuistin ja indeksoinnin avulla",
 "Discuss a data pipeline": "Keskustellaan dataputkesta",
 }

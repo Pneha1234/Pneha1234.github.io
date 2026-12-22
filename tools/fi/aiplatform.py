@@ -31,8 +31,8 @@ AIP = {
 "Shared platform infrastructure": "Alustan yhteinen infrastruktuuri", "Authoritative business records": "Viralliset liiketoimintatiedot", "Cross-cutting controls": "Läpileikkaavat kontrollit",
 "Authentication and authorisation": "Tunnistautuminen ja valtuutus", "Tenant isolation": "Vuokralaisten eristys", "Privacy and data protection": "Tietosuoja",
 "Human oversight": "Ihmisen valvonta", "Audit and retention": "Audit-loki ja säilytys",
-"Architecture concept. The governance layer is a set of modules inside the platform rather than separate services. A suggestion reaches the records only after a person accepts it.":
- "Arkkitehtuurikonsepti. Hallintakerros on joukko moduuleja alustan sisällä eikä erillisiä palveluja. Ehdotus päätyy tietoihin vasta, kun ihminen hyväksyy sen.",
+"Architecture concept. The governance layer is a set of modules inside the platform rather than separate services. A suggestion reaches the records only after a person accepts it, and then still goes through the normal validation, permission and concurrency checks.":
+ "Arkkitehtuurikonsepti. Hallintakerros on joukko moduuleja alustan sisällä eikä erillisiä palveluja. Ehdotus päätyy tietoihin vasta, kun ihminen hyväksyy sen, ja silloinkin se käy läpi tavalliset validointi-, oikeus- ja samanaikaisuustarkistukset.",
 "decides which AI operations are allowed": "päättää, mitkä tekoälytoiminnot ovat sallittuja",
 "Resolves user, role, tenant and feature policy into an allow-list of operations before anything else runs, so a disallowed request never reaches context building or a model.":
  "Muuntaa käyttäjän, roolin, vuokralaisen ja ominaisuuksien käytännöt sallittujen toimintojen listaksi ennen kuin mitään muuta ajetaan, joten kielletty pyyntö ei koskaan päädy kontekstin rakentamiseen tai mallille.",
@@ -71,4 +71,13 @@ AIP = {
 "Giving the model less context can make answers worse. Evaluation shows where a little more context is worth the privacy cost.": "Kun mallille annetaan vähemmän kontekstia, vastaukset voivat heiketä. Arviointi näyttää, missä hieman laajempi konteksti on tietosuojan hinnan arvoinen.",
 "Staying inside one platform limits independent scaling, in exchange for one source of truth for security.": "Yhdessä alustassa pysyminen rajoittaa itsenäistä skaalautumista, mutta vastineeksi tietoturvalla on yksi totuuden lähde.",
 "Discuss an AI architecture review": "Keskustellaan tekoälyarkkitehtuurin arvioinnista",
+"A worked example": "Esimerkki käytännössä",
+"Here is how the design handles one request, from upload to decision.": "Näin suunnitelma käsittelee yhden pyynnön latauksesta päätökseen.",
+"A customer uploads a contract to the platform.": "Asiakas lataa sopimuksen alustalle.",
+"A contract specialist extracts the clauses that matter, using only data that customer may see.": "Sopimusasiantuntija poimii olennaiset ehdot käyttäen vain dataa, jonka kyseinen asiakas saa nähdä.",
+"A second specialist checks the extracted information against the original document.": "Toinen asiantuntija tarkistaa poimitut tiedot alkuperäistä asiakirjaa vasten.",
+"The suggestions appear next to the contract, each with its source.": "Ehdotukset näkyvät sopimuksen vieressä, jokainen lähteineen.",
+"A person accepts, edits or rejects each suggestion.": "Ihminen hyväksyy, muokkaa tai hylkää jokaisen ehdotuksen.",
+"The platform updates the record and logs the decision in the suggestion ledger and the audit trail.": "Alusta päivittää tiedon ja kirjaa päätöksen ehdotusrekisteriin ja audit-lokiin.",
+"Illustrative scenario for the architecture design. It is not a description of a workflow running in production.": "Havainnollistava esimerkki arkkitehtuurisuunnitelmasta. Se ei kuvaa tuotannossa toimivaa työnkulkua.",
 }

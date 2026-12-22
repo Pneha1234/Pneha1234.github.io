@@ -7,16 +7,16 @@
 <p>Vain sen, minkä kirjoitat projektikuvaukseen tai lähetät minulle sähköpostilla tai puhelimitse: nimesi, sähköpostiosoitteesi sekä halutessasi yrityksesi, puhelinnumerosi ja maasi, ja projektisi tiedot. Sivusto ei käytä evästeitä, analytiikkaa tai seurantaa, ja sen fontit ladataan tältä sivustolta eikä kolmannelta osapuolelta.</p>
 <p>Kun täytät projektikuvausta, vastauksesi tallentuvat omaan selaimeesi, jotta ne eivät katoa, jos poistut sivulta. Ne pysyvät laitteellasi ja poistetaan, kun viesti on lähetetty. Voit poistaa ne myös tyhjentämällä selaimen sivustotiedot.</p>
 <h2>Käyttötarkoitus ja peruste</h2>
-<p>Yhteydenottoosi vastaaminen ja, jos päätämme tehdä yhteistyötä, sopimusta edeltävät toimet (EU:n tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta) lomaketta lähettäessäsi antamasi suostumuksen perusteella. Tietojasi ei käytetä markkinointiin, eikä niitä myydä tai luovuteta muuhun tarkoitukseen.</p>
+<p>Yhteydenottoosi vastaaminen ja pyynnöstäsi tarjouksen tai sopimuksen valmistelu. Käsittelyn oikeusperuste on pyynnöstäsi tehtävät sopimusta edeltävät toimet (EU:n tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta). Yleisissä kysymyksissä, jotka eivät liity mahdolliseen toimeksiantoon, peruste on oikeutettu etuni vastata minulle lähetettyihin viesteihin (6 artiklan 1 kohdan f alakohta). Tietojasi ei käytetä markkinointiin, eikä niitä myydä tai luovuteta muuhun tarkoitukseen.</p>
 <h2>Kuka tietoja käsittelee</h2>
 <ul>
 {% if site.form_provider == 'forminit' %}<li>Forminit (forminit.com) vastaanottaa lomakkeen, säilyttää sen EU:ssa Irlannissa sijaitsevilla palvelimilla ja ilmoittaa minulle sähköpostilla.</li>{% else %}<li>FormSubmit (formsubmit.co) vastaanottaa lomakkeen ja välittää sen sähköpostiini.</li>{% endif %}
 <li>Google (Gmail) säilyttää viestin sähköpostilaatikossani.</li>
 <li>GitHub (GitHub Pages) ylläpitää sivustoa ja voi tallentaa teknisiä pyyntötietoja, kuten IP-osoitteita, tietoturvan vuoksi.</li>
 </ul>
-<p>{% if site.form_provider == 'forminit' %}Lomakkeella lähetetyt tiedot säilytetään EU:ssa. Google ja GitHub voivat käsitellä tietoja EU:n ja ETA:n ulkopuolella.{% else %}Nämä palveluntarjoajat voivat käsitellä tietoja EU:n ja ETA:n ulkopuolella.{% endif %}</p>
+<p>Google ja GitHub ovat yhdysvaltalaisia yrityksiä ja voivat käsitellä tietoja Yhdysvalloissa. Molemmat kuuluvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework), jonka Euroopan komissio on todennut tarjoavan riittävän suojan. {% if site.form_provider == 'forminit' %}Lomakkeella lähetetyt tiedot säilytetään EU:ssa.{% else %}FormSubmit ei kerro, missä se käsittelee tietoja tai mitä suojatoimia se käyttää, joten lomake voidaan siirtää EU:ssa toimivaan palveluun.{% endif %}</p>
 <h2>Säilytysaika</h2>
 <p>Jos yhteistyö ei ala, poistan yhteydenoton 12 kuukauden kuluessa. Jos se alkaa, tietoja säilytetään niin kauan kuin toimeksianto ja siihen liittyvät kirjanpitovelvoitteet edellyttävät.</p>
 <h2>Oikeutesi</h2>
-<p>Voit pyytää saada nähdä, korjata tai poistaa tietosi, rajoittaa niiden käyttöä tai vastustaa sitä sekä perua suostumuksesi milloin tahansa lähettämällä sähköpostia osoitteeseen <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Voit myös tehdä valituksen tietosuojavaltuutetulle osoitteessa <a href="https://tietosuoja.fi">tietosuoja.fi</a>.</p>
+<p>Voit pyytää saada nähdä, korjata tai poistaa tietosi, rajoittaa niiden käyttöä tai vastustaa sitä lähettämällä sähköpostia osoitteeseen <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Voit myös tehdä valituksen tietosuojavaltuutetulle osoitteessa <a href="https://tietosuoja.fi">tietosuoja.fi</a>.</p>
 </div>
