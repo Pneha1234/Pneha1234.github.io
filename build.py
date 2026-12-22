@@ -190,7 +190,7 @@ def jsonld_for(p, site, base, lang):
         'address': {'@type': 'PostalAddress', 'addressLocality': site['city'], 'addressCountry': 'FI'},
         'sameAs': [site['linkedin'], site['github']],
         'knowsAbout': ['Software engineering', 'Python', 'Django', 'FastAPI', 'AWS', 'SaaS architecture', 'Multi-tenant systems',
-                       'AI engineering', 'Large language models', 'AI coding agents', 'GDPR', 'EU AI Act', 'ISO/IEC 27001', 'Technical leadership'],
+                       'AI engineering', 'Large language models', 'AI coding agents', 'AI agents', 'GDPR', 'EU AI Act', 'ISO/IEC 27001', 'Technical leadership', 'Fractional CTO', 'Backend modernisation', 'Event-driven architecture'],
     }
     service = {
         '@type': 'ProfessionalService', '@id': base + '/#service', 'name': 'Neha Pandey, technology consulting', 'url': base + '/',
