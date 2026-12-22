@@ -26,63 +26,108 @@ def page(title, lang, body):
 CONTACT = ('<div class="contact"><span>{email}</span><span>{phone}</span><span>nehapandey.fi</span>'
            '<span>linkedin.com/in/neha-pandey-dev</span><span>github.com/Pneha1234</span><span>{city}</span></div>')
 
-CAP = {
- 'en': dict(title='Neha Pandey, capability statement', role='Independent technology consultant, Finland. Thoughtful engineering. Practical outcomes.', city='Vantaa, Finland',
-  lead='I’m a software engineer and CTO based in Vantaa, with more than seven years of Python backend engineering in production. I help companies build, fix and grow backend systems, multi-tenant SaaS platforms and AI features, and I turn GDPR, EU AI Act and security requirements into controls that live in the code. I work on-site in Helsinki, Espoo and Vantaa, and remotely across Europe.',
-  h_services='What you receive', h_eng='Engagement', h_del='Deliverable', h_shape='Typical shape',
-  services=[('Architecture assessment','Written technical findings and prioritised recommendations, walked through with your team','Fixed scope, typically one to two weeks'),
-   ('Backend and platform development','Tested APIs, integrations and data models, with documented implementation','Fixed-scope project or ongoing'),
-   ('SaaS architecture','A tenant and access model, architecture decision records and a staged modernisation plan','Project'),
-   ('AI integration','Working AI features with evaluation, human oversight and an audit trail','Project'),
-   ('Compliance and security engineering','GDPR, AI Act and security requirements built into the product as controls, with the evidence behind them','Project'),
-   ('AI-first workflow consulting','A practical AI development workflow for your team: written rules, guardrails and a verification strategy','Short engagement'),
-   ('Technical leadership','Architecture decisions, engineering reviews and delivery guidance for your team','Monthly')],
-  h_work='Selected work',
-  work=[('Compliance engineering for a multi-tenant SaaS platform','CTO and technical architect, 2025 to present','A five-level tenant model across 40+ Django apps, GDPR rights workflows, legal holds, consent and retention, a tamper-evident audit trail, AI disclosure and human review, and security engineering for ISO/IEC 27001 readiness.'),
-   ('A governed AI platform for a multi-tenant SaaS','Architecture design','A design in which AI makes suggestions and people make the decisions: a policy resolver, model gateway, suggestion ledger and evaluation gates, with no data shared between customers.'),
-   ('Fintech: multi-currency eWallet backend','Senior Python Developer and team lead, Vanilla Tech, 2024 to 2025','Led four teams (22 engineers). Designed APIs and integrated fraud-detection rules into transaction monitoring; false-positive flags fell by about 20% as a team result.'),
-   ('Real-time driver data on AWS','Senior software engineer','A serverless pipeline with API Gateway, Lambda, Kinesis, SQS and ECS, with dead-letter queues, idempotent writes and CloudWatch alarms.')],
-  h_ai='How I work with AI', ai='I build software with AI coding agents at almost every step, inside written rules that tools enforce: command guardrails, rule checks on every commit and push, and read-only review agents. AI-generated code is untrusted until it is reviewed and verified, and I review and merge every change myself.',
-  h_tech='Technology', tech='Python, Django, Django REST Framework, FastAPI, Flask, PostgreSQL, Redis, Celery, RabbitMQ, AWS (ECS, Lambda, API Gateway, SQS, Kinesis, Aurora PostgreSQL), Docker, JWT and OAuth2, LLMs, RAG, AI agents, MCP, evaluation, pytest, CI/CD',
-  h_cred='Recognition', cred=['Verisk Way To Go Award, February and June 2022','Speaker, DevFest 2021, Google Developer Group','Open-source contributor, Canonical cloud-init','AI Agents Intensive, Google and Kaggle, December 2025','Generative AI with Large Language Models, Coursera, March 2024'],
-  h_how='How an engagement runs', how='A short discovery call, then a written proposal with scope, deliverables, price and how changes are handled. Work is delivered in your repository, through your review and release process, followed by documentation and handover or continued hourly or monthly support. Rates are agreed per engagement.',
-  note='My consulting practice is independent of my role at Zooly and is not endorsed by it.'),
- 'fi': dict(title='Neha Pandey, osaamiskuvaus', role='Itsenäinen teknologiakonsultti, Suomi. Harkittua ohjelmistotyötä. Käytännön tuloksia.', city='Vantaa',
-  lead='Olen vantaalainen ohjelmistokehittäjä ja teknologiajohtaja (CTO), ja minulla on yli seitsemän vuoden kokemus Python-backend-kehityksestä tuotannossa. Autan yrityksiä rakentamaan, korjaamaan ja kasvattamaan backend-järjestelmiä, monivuokralaisia SaaS-alustoja ja tekoälyominaisuuksia sekä muutan GDPR:n, EU:n tekoälysäädöksen ja tietoturvan vaatimukset koodissa toimiviksi tarkistuksiksi. Työskentelen paikan päällä Helsingissä, Espoossa ja Vantaalla sekä etänä koko Euroopassa.',
-  h_services='Mitä saat', h_eng='Toimeksianto', h_del='Tuotos', h_shape='Tyypillinen muoto',
-  services=[('Arkkitehtuuriarviointi','Kirjalliset tekniset havainnot ja priorisoidut suositukset, jotka käydään läpi tiimisi kanssa','Kiinteä laajuus, yleensä 1–2 viikkoa'),
-   ('Backend- ja alustakehitys','Testatut rajapinnat, integraatiot ja tietomallit sekä dokumentoitu toteutus','Kiinteä projekti tai jatkuva'),
-   ('SaaS-arkkitehtuuri','Vuokralais- ja käyttöoikeusmalli, kirjatut arkkitehtuuripäätökset ja vaiheistettu modernisointisuunnitelma','Projekti'),
-   ('Tekoälyintegraatio','Toimivat tekoälyominaisuudet, joissa on arviointi, ihmisen valvonta ja kirjausketju','Projekti'),
-   ('Vaatimustenmukaisuus ja tietoturva','GDPR:n, EU:n tekoälysäädöksen ja tietoturvan vaatimukset rakennettuina tuotteeseen kontrolleiksi, todisteineen','Projekti'),
-   ('AI-first-työtapojen konsultointi','Käytännöllinen tekoälyavusteinen kehitystyötapa tiimillesi: kirjatut säännöt, suojaukset ja varmennusstrategia','Lyhyt toimeksianto'),
-   ('Tekninen johtaminen','Arkkitehtuuripäätökset, tekniset katselmoinnit ja toimituksen ohjaus tiimillesi','Kuukausittain')],
-  h_work='Valittuja töitä',
-  work=[('Vaatimustenmukaisuus monivuokralaisessa SaaS-alustassa','Teknologiajohtaja ja tekninen arkkitehti, 2025–','Viisitasoinen vuokralaismalli yli 40 Django-sovelluksessa, GDPR-oikeuksien työnkulut, oikeudelliset säilytysvelvoitteet, suostumukset ja säilytysajat, peukaloinnin paljastava audit-loki, tekoälyn käytön ilmoittaminen ja ihmisen tarkistus sekä ISO/IEC 27001 -valmiutta tukeva tietoturvatyö.'),
-   ('Hallittu tekoälyalusta monivuokralaiseen SaaS-palveluun','Arkkitehtuurisuunnitelma','Suunnitelma, jossa tekoäly ehdottaa ja ihminen päättää: käytäntöjen ratkaisija, mallien yhdyskäytävä, ehdotusrekisteri ja arviointiportit, eikä asiakkaiden data sekoitu keskenään.'),
-   ('Fintech: monivaluuttaisen e-lompakon backend','Senior Python Developer ja tiiminvetäjä, Vanilla Tech, 2024–2025','Johdin neljää tiimiä (22 kehittäjää). Suunnittelin rajapintoja ja integroin petostentunnistussääntöjä maksujen valvontaan; virheelliset petoshälytykset vähenivät tiimien yhteistyönä noin 20 %.'),
-   ('Reaaliaikainen kuljettajadata AWS:ssä','Senior software engineer','Serverless-putki API Gatewaysta, Lambdasta, Kinesiksestä, SQS:stä ja ECS:stä, mukana dead-letter-jonot, idempotentit kirjoitukset ja CloudWatch-hälytykset.')],
-  h_ai='Miten työskentelen tekoälyn kanssa', ai='Kirjoitan ohjelmistoja tekoälykoodausagenttien kanssa lähes jokaisessa vaiheessa kirjattujen sääntöjen sisällä, joita työkalut valvovat: komentojen suojaukset, sääntötarkistukset jokaisessa commitissa ja pushissa sekä vain lukevat katselmointiagentit. Tekoälyn tuottamaan koodiin ei luoteta ennen kuin se on katselmoitu ja varmennettu, ja katselmoin ja yhdistän jokaisen muutoksen itse.',
-  h_tech='Teknologiat', tech='Python, Django, Django REST Framework, FastAPI, Flask, PostgreSQL, Redis, Celery, RabbitMQ, AWS (ECS, Lambda, API Gateway, SQS, Kinesis, Aurora PostgreSQL), Docker, JWT ja OAuth2, LLM-mallit, RAG, tekoälyagentit, MCP, arviointi, pytest, CI/CD',
-  h_cred='Tunnustukset', cred=['Verisk Way To Go -palkinto, helmikuu ja kesäkuu 2022','Puhuja, DevFest 2021, Google Developer Group','Avoimen lähdekoodin kehittäjä, Canonical cloud-init','AI Agents Intensive, Google ja Kaggle, joulukuu 2025','Generative AI with Large Language Models, Coursera, maaliskuu 2024'],
-  h_how='Näin toimeksianto etenee', how='Lyhyt kartoituspuhelu ja sen jälkeen kirjallinen tarjous, jossa on laajuus, tuotokset, hinta ja muutosten käsittely. Työ toimitetaan teidän repositorioonne teidän katselmointi- ja julkaisuprosessinne kautta, ja lopuksi dokumentaatio ja luovutus tai jatkuva tunti- tai kuukausituki. Hinnat sovitaan toimeksiannoittain.',
-  note='Konsultointini on itsenäistä liiketoimintaa, erillään roolistani Zoolyssä, eikä Zooly ole sen takana.'),
+CAP2 = {
+ 'en': dict(title='Neha Pandey, capability statement', lang='en',
+  role='Independent software engineering and AI consultant', place='Vantaa, Finland',
+  tagline='Thoughtful engineering. Practical outcomes.',
+  lead='I help companies build, modernise and scale backend systems, SaaS platforms and AI features, and I build privacy, security and AI governance into the software itself rather than bolting them on later.',
+  glance='At a glance', stats=[('7+ years','Python backend engineering in production'),('20+ engineers','led across cross-functional teams'),('40+ apps','in one multi-tenant platform I architected'),('Finland + EU','on-site in the Helsinki region, remote across Europe')],
+  h_help='What I help with', help=[('Software engineering','Build and modernise production backends: APIs, integrations and data models that are tested and documented.'),
+   ('SaaS architecture','Scale a SaaS platform securely, with a clear tenant and access model and a staged modernisation plan.'),
+   ('AI engineering','Put AI to work in real business workflows, with evaluation, human oversight and an audit trail.'),
+   ('Security and governance','Make software privacy-aware and ready for GDPR, the EU AI Act and security reviews.'),
+   ('AI-first software engineering','Deliver more without lowering quality, using AI coding agents inside written rules, automated checks and human review.')],
+  h_ways='Ways to work with me', ways=[('Architecture and technology assessment','Fixed price, typically one to two weeks','Your current system reviewed, risks identified and a prioritised technical roadmap.'),
+   ('Software and AI development','Hourly or per project','New features, backend modernisation and AI integration, delivered ready for production.'),
+   ('Fractional CTO and technical leadership','Monthly retainer','Architecture decisions, engineering processes, team leadership and delivery oversight.')],
+  h_how='How I work', how=['A short discovery call, then a written proposal with scope, deliverables, price and how changes are handled.','Work happens in your repository and through your review and release process.','AI speeds up the work, but I stay responsible for it. AI-generated code is untrusted until it is reviewed and verified, and I review and merge every change myself.','You keep control of your code, data, credentials, AI providers and release approvals.'],
+  h_exp='Selected experience', exp=[('Multi-tenant B2B SaaS, Europe','Architecture and engineering leadership; a multi-level tenant model, privacy engineering, audit trails and responsible AI built into the product.'),
+   ('Fintech payments platform','Led four teams (22 engineers); designed APIs and fraud-detection rules, with about 20% fewer false-positive flags as a team result.'),
+   ('Real-time data on AWS','Serverless ingestion with API Gateway, Lambda, Kinesis and SQS, feeding services on ECS and Aurora PostgreSQL.'),
+   ('Healthcare platform','Core workflows and data model for appointments, prescriptions and payments.')],
+  h_tech='Technology', tech=['Python, Django, FastAPI, Flask','PostgreSQL, Redis, Celery, RabbitMQ','AWS: ECS, Lambda, API Gateway, SQS, Kinesis, Aurora','Docker, CI/CD, OAuth2 and JWT','LLMs, RAG, AI agents, MCP, evaluation'],
+  h_cred='Recognition', cred=['Verisk Way To Go Award, 2022 (twice)','Speaker, Google DevFest 2021','Open-source contributor, Canonical cloud-init','AI Agents Intensive, Google and Kaggle, 2025'],
+  h_contact='Contact', cta='Start with a short call. Send a brief at nehapandey.fi/contact or email me.'),
+ 'fi': dict(title='Neha Pandey, osaamiskuvaus', lang='fi',
+  role='Itsenäinen ohjelmistokehityksen ja tekoälyn konsultti', place='Vantaa',
+  tagline='Harkittua ohjelmistotyötä. Käytännön tuloksia.',
+  lead='Autan yrityksiä rakentamaan, uudistamaan ja skaalaamaan backend-järjestelmiä, SaaS-alustoja ja tekoälyominaisuuksia. Rakennan tietosuojan, tietoturvan ja tekoälyn hallinnan osaksi itse ohjelmistoa sen sijaan, että ne lisättäisiin jälkikäteen.',
+  glance='Lyhyesti', stats=[('7+ vuotta','Python-backend-kehitystä tuotannossa'),('20+ kehittäjää','johdettuna monialaisissa tiimeissä'),('40+ sovellusta','suunnittelemallani monivuokralaisella alustalla'),('Suomi + EU','paikan päällä pääkaupunkiseudulla, etänä koko Euroopassa')],
+  h_help='Missä autan', help=[('Ohjelmistokehitys','Tuotannon backendit rakennettuina ja uudistettuina: testatut ja dokumentoidut rajapinnat, integraatiot ja tietomallit.'),
+   ('SaaS-arkkitehtuuri','SaaS-alusta, joka kasvaa turvallisesti: selkeä vuokralais- ja käyttöoikeusmalli sekä vaiheistettu uudistussuunnitelma.'),
+   ('Tekoälykehitys','Tekoäly osaksi oikeita liiketoiminnan prosesseja arvioinnin, ihmisen valvonnan ja kirjausketjun kanssa.'),
+   ('Tietoturva ja hallinta','Tietosuojan huomioiva ohjelmisto, valmis GDPR:ään, EU:n tekoälysäädökseen ja tietoturva-arviointeihin.'),
+   ('AI-first-ohjelmistokehitys','Enemmän valmista ilman laadun heikkenemistä: tekoälykoodausagentit kirjattujen sääntöjen, automaattisten tarkistusten ja ihmisen katselmoinnin sisällä.')],
+  h_ways='Yhteistyön muodot', ways=[('Arkkitehtuuri- ja teknologia-arviointi','Kiinteä hinta, yleensä 1–2 viikkoa','Nykyinen järjestelmä arvioituna, riskit tunnistettuina ja priorisoitu tekninen tiekartta.'),
+   ('Ohjelmisto- ja tekoälykehitys','Tunti- tai projektikohtainen','Uudet ominaisuudet, backendien uudistaminen ja tekoälyintegraatiot tuotantovalmiina.'),
+   ('Osa-aikainen CTO ja tekninen johtaminen','Kuukausisopimus','Arkkitehtuuripäätökset, kehitysprosessit, tiimin johtaminen ja toimituksen ohjaus.')],
+  h_how='Miten työskentelen', how=['Lyhyt kartoituspuhelu ja sen jälkeen kirjallinen tarjous, jossa on laajuus, tuotokset, hinta ja muutosten käsittely.','Työ tehdään teidän repositoriossanne ja teidän katselmointi- ja julkaisuprosessinne kautta.','Tekoäly nopeuttaa työtä, mutta vastuu pysyy minulla. Tekoälyn tuottamaan koodiin ei luoteta ennen katselmointia ja varmennusta, ja katselmoin ja yhdistän jokaisen muutoksen itse.','Päätösvalta koodista, datasta, tunnuksista, tekoälypalveluista ja julkaisuista pysyy teillä.'],
+  h_exp='Valittuja kokemuksia', exp=[('Monivuokralainen B2B SaaS, Eurooppa','Arkkitehtuuri ja teknisen työn johtaminen; monitasoinen vuokralaismalli, tietosuoja, audit-loki ja vastuullinen tekoäly rakennettuina tuotteeseen.'),
+   ('Fintech-maksualusta','Johdin neljää tiimiä (22 kehittäjää); suunnittelin rajapintoja ja petostentunnistussääntöjä, ja virheelliset hälytykset vähenivät tiimien yhteistyönä noin 20 %.'),
+   ('Reaaliaikainen data AWS:ssä','Serverless-vastaanotto API Gatewaylla, Lambdalla, Kinesiksellä ja SQS:llä ECS- ja Aurora PostgreSQL -palveluihin.'),
+   ('Terveydenhuollon alusta','Ajanvarausten, reseptien ja maksujen keskeiset työnkulut ja tietomalli.')],
+  h_tech='Teknologiat', tech=['Python, Django, FastAPI, Flask','PostgreSQL, Redis, Celery, RabbitMQ','AWS: ECS, Lambda, API Gateway, SQS, Kinesis, Aurora','Docker, CI/CD, OAuth2 ja JWT','LLM-mallit, RAG, tekoälyagentit, MCP, arviointi'],
+  h_cred='Tunnustukset', cred=['Verisk Way To Go -palkinto 2022 (kahdesti)','Puhuja, Google DevFest 2021','Avoimen lähdekoodin kehittäjä, Canonical cloud-init','AI Agents Intensive, Google ja Kaggle, 2025'],
+  h_contact='Yhteystiedot', cta='Aloitetaan lyhyellä puhelulla. Lähetä kuvaus osoitteessa nehapandey.fi/fi/contact tai sähköpostilla.'),
 }
-
+CAP_CSS = """
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');font-weight:200 800}
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope-latin-ext-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;color:#202A31;font-size:8.2pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:296mm;overflow:hidden;display:grid;grid-template-columns:64mm 1fr;grid-template-rows:auto 1fr auto}
+header{grid-column:1/-1;background:#F5F3EE;padding:10mm 14mm 7mm;border-bottom:1px solid #D8D2C7;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+.wm{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:21pt;margin:0;line-height:1}
+.role{margin:4px 0 0;font-size:9.5pt;color:#3E4A51}
+.tag{font-family:Manrope,sans-serif;font-weight:600;color:#244B40;font-size:9.5pt;text-align:right;margin:0}
+aside{background:#202A31;color:#D5DADD;padding:8mm 7mm 8mm 9mm}
+aside h3{font-family:Manrope,sans-serif;color:#F5F3EE;font-size:9pt;font-weight:700;letter-spacing:.04em;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #3A464E}
+aside section{margin-bottom:5.5mm}
+.stat{margin:0 0 7px}.stat b{display:block;font-family:Manrope,sans-serif;font-size:14pt;color:#A8B5AA;line-height:1.1}.stat span{font-size:8pt}
+aside ul{margin:0;padding:0;list-style:none}aside li{padding:2.5px 0;font-size:8.2pt}
+aside .c{font-size:8.3pt;line-height:1.6;word-break:break-word}
+main{padding:7mm 13mm 4mm 10mm}
+.lead{font-family:Manrope,sans-serif;font-weight:500;font-size:10.4pt;line-height:1.42;margin:0 0 4.5mm;color:#202A31}
+h2{font-family:Manrope,sans-serif;font-weight:700;font-size:10.5pt;color:#244B40;margin:0 0 3mm;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:#D8D2C7}
+.block{margin-bottom:4.2mm}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 6mm}
+.help div{border-left:2.5px solid #244B40;padding-left:3mm}.help b{display:block;font-size:8.9pt}
+.help div:last-child{grid-column:1/-1;border-left-color:#202A31;background:#F5F3EE;padding:2.5mm 3mm}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.ways div{border:1px solid #D8D2C7;border-top:2.5px solid #202A31;padding:2.5mm 3mm}.ways div:first-child{border-top-color:#244B40}
+.ways b{display:block;font-family:Manrope,sans-serif;font-size:8.9pt;line-height:1.3;margin-bottom:2px}.ways i{display:block;font-style:normal;color:#244B40;font-weight:600;font-size:7.9pt;margin-bottom:3px}
+ul.how{margin:0;padding-left:4mm}ul.how li{margin-bottom:2px}
+.exp div{display:grid;grid-template-columns:38mm 1fr;gap:4mm;padding:2px 0 4px;border-bottom:1px solid #EAE5DC}.exp b{font-size:8.7pt}
+footer{grid-column:1/-1;border-top:1px solid #D8D2C7;padding:4mm 14mm;display:flex;justify-content:space-between;font-size:7.8pt;color:#4E5A61;background:#F5F3EE}
+footer b{color:#244B40}
+html[lang=fi] body{font-size:7.85pt}
+html[lang=fi] .lead{font-size:9.9pt;margin-bottom:3.5mm}
+html[lang=fi] .block{margin-bottom:3.4mm}
+"""
 def capability(lang, site):
-    c = CAP[lang]
-    rows = ''.join(f'<tr><th>{a}</th><td>{b}</td><td class="s">{s}</td></tr>' for a, b, s in c['services'])
-    work = ''.join(f'<section><h3>{t}</h3><p class="meta">{m}</p><p>{d}</p></section>' for t, m, d in c['work'])
-    cred = ''.join(f'<li>{x}</li>' for x in c['cred'])
-    body = (f'<h1>NEHA PANDEY</h1><p class="role">{c["role"]}</p>'
-            + CONTACT.format(email=site['email'], phone=site['phone_display'], city=c['city'])
-            + f'<p class="lead">{c["lead"]}</p>'
-            + f'<h2>{c["h_services"]}</h2><table><tr><th>{c["h_eng"]}</th><th style="width:auto">{c["h_del"]}</th><th>{c["h_shape"]}</th></tr>{rows}</table>'
-            + f'<h2>{c["h_work"]}</h2>{work}'
-            + f'<h2>{c["h_ai"]}</h2><p>{c["ai"]}</p>'
-            + f'<div class="two"><div><h2>{c["h_tech"]}</h2><p>{c["tech"]}</p></div><div><h2>{c["h_cred"]}</h2><ul>{cred}</ul></div></div>'
-            + f'<h2>{c["h_how"]}</h2><p>{c["how"]}</p><p class="note">{c["note"]}</p>')
-    return page(c['title'], lang, body)
+    c = CAP2[lang]
+    stats=''.join(f'<p class="stat"><b>{a}</b><span>{b}</span></p>' for a,b in c['stats'])
+    tech=''.join(f'<li>{x}</li>' for x in c['tech']); cred=''.join(f'<li>{x}</li>' for x in c['cred'])
+    helps=''.join(f'<div><b>{a}</b>{b}</div>' for a,b in c['help'])
+    ways=''.join(f'<div><b>{a}</b><i>{p}</i>{d}</div>' for a,p,d in c['ways'])
+    how=''.join(f'<li>{x}</li>' for x in c['how'])
+    exp=''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in c['exp'])
+    body=(f'<div class="page"><header><div><p class="wm">NEHA PANDEY</p><p class="role">{c["role"]} · {c["place"]}</p></div><p class="tag">{c["tagline"]}</p></header>'
+      f'<aside><section><h3>{c["glance"]}</h3>{stats}</section>'
+      f'<section><h3>{c["h_tech"]}</h3><ul>{tech}</ul></section>'
+      f'<section><h3>{c["h_cred"]}</h3><ul>{cred}</ul></section>'
+      f'<section><h3>{c["h_contact"]}</h3><p class="c">{site["email"]}<br>{site["phone_display"]}<br>nehapandey.fi<br>linkedin.com/in/neha-pandey-dev</p></section></aside>'
+      f'<main><p class="lead">{c["lead"]}</p>'
+      f'<div class="block"><h2>{c["h_help"]}</h2><div class="help">{helps}</div></div>'
+      f'<div class="block"><h2>{c["h_ways"]}</h2><div class="ways">{ways}</div></div>'
+      f'<div class="block"><h2>{c["h_how"]}</h2><ul class="how">{how}</ul></div>'
+      f'<div class="block exp"><h2>{c["h_exp"]}</h2>{exp}</div></main>'
+      f'<footer><span>{c["cta"]}</span><b>nehapandey.fi</b></footer></div>')
+    return f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{c["title"]}</title><style>{CAP_CSS}</style></head><body>{body}</body></html>'
 
 def cv(site):
     jobs = [

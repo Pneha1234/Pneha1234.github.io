@@ -23,6 +23,7 @@
 <li><a href="#components" style="color: #4E5A61">Keskeiset komponentit</a></li>
 <li><a href="#governance" style="color: #4E5A61">Tietoturva, tietosuoja, hallinta</a></li>
 <li><a href="#hitl" style="color: #4E5A61">Ihminen päätöksenteossa</a></li>
+<li><a href="#example" style="color: #4E5A61">Esimerkki käytännössä</a></li>
 <li><a href="#evaluation" style="color: #4E5A61">Luotettavuus ja arviointi</a></li>
 <li><a href="#decisions" style="color: #4E5A61">Tärkeimmät tekniset päätökset</a></li>
 <li><a href="#roadmap" style="color: #4E5A61">Toteutuksen tiekartta</a></li>
@@ -93,7 +94,7 @@
 <span style="border: 1px solid #A8B5AA; padding: 8px 10px">Audit-loki ja säilytys</span>
 </div>
 </div>
-<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Arkkitehtuurikonsepti. Hallintakerros on joukko moduuleja alustan sisällä eikä erillisiä palveluja. Ehdotus päätyy tietoihin vasta, kun ihminen hyväksyy sen.</figcaption>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Arkkitehtuurikonsepti. Hallintakerros on joukko moduuleja alustan sisällä eikä erillisiä palveluja. Ehdotus päätyy tietoihin vasta, kun ihminen hyväksyy sen, ja silloinkin se käy läpi tavalliset validointi-, oikeus- ja samanaikaisuustarkistukset.</figcaption>
 </figure>
 </section>
 
@@ -132,6 +133,12 @@
 </figure>
 </section>
 
+<section id="example" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Esimerkki käytännössä</h2>
+<p style="margin: 0 0 14px">Näin suunnitelma käsittelee yhden pyynnön latauksesta päätökseen.</p>
+<ol style="margin: 0; padding: 0; list-style: none; counter-reset: s"><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">1</span><span>Asiakas lataa sopimuksen alustalle.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">2</span><span>Sopimusasiantuntija poimii olennaiset ehdot käyttäen vain dataa, jonka kyseinen asiakas saa nähdä.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">3</span><span>Toinen asiantuntija tarkistaa poimitut tiedot alkuperäistä asiakirjaa vasten.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">4</span><span>Ehdotukset näkyvät sopimuksen vieressä, jokainen lähteineen.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">5</span><span>Ihminen hyväksyy, muokkaa tai hylkää jokaisen ehdotuksen.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">6</span><span>Alusta päivittää tiedon ja kirjaa päätöksen ehdotusrekisteriin ja audit-lokiin.</span></li></ol>
+<p style="margin: 14px 0 0; font-size: 14px; color: #4E5A61">Havainnollistava esimerkki arkkitehtuurisuunnitelmasta. Se ei kuvaa tuotannossa toimivaa työnkulkua.</p>
+</section>
 <section id="evaluation" style="margin-bottom: 56px">
 <h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Luotettavuus ja arviointi</h2>
 <p style="margin: 0">Yhdyskäytävä eristää tarjoajien viat, joten hidas malli heikentää yhtä ominaisuutta eikä koko alustaa. Uusien asiantuntijaversioiden pitää läpäistä arviointisarjansa ennen julkaisua, ja rekisteriin kirjatut katselmoijien päätökset näyttävät, missä laatu heikkenee.</p>

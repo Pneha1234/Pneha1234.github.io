@@ -149,7 +149,7 @@
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">
 <p style="margin: 0 0 8px; font-size: 14px; color: #A9B2B7">Chapter 2</p>
 <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch">Nine engineering patterns behind the platform</h2>
-<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Compliance holds up in a platform of 40 apps only if the rules live in a few places that every feature has to pass through. These are those places.</p>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Compliance holds up in a platform of 40 apps only if the rules live in a few places that features have to pass through. These are those places.</p>
 
 <figure style="margin: 0; border: 1px solid #3A464E; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <p style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 17px; color: #F5F3EE">The whole picture</p>
@@ -252,7 +252,7 @@
 <span style="flex: 2 1 0; min-width: 0; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 8px">Gap record<br><span style="color: #4E5A61">keeps h2, h3</span></span>
 <span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">E4<br><span style="color: #D7DED8">prev h3</span></span>
 </div>
-<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">The personal data is gone, but you can still prove that nothing else changed.</figcaption>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">The personal data is gone, but the chain still verifies, so changes to the remaining events can still be detected.</figcaption>
 </figure>
 </article>
 
@@ -316,7 +316,7 @@
 <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Accountability</p>
 <h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Soft delete by rule, real erasure on purpose</h3>
 <p style="margin: 0 0 12px">Ordinary deletes mark a record as deleted. Normal queries hide it, while admin, audit and restore paths can still reach it.</p>
-<p style="margin: 0; color: #3E4A51">Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate. So you can always answer the question of who deleted what, and why.</p>
+<p style="margin: 0; color: #3E4A51">Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate for the data covered by the erasure plan. So you can always answer the question of who deleted what, and why.</p>
 </div>
 <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
@@ -483,9 +483,9 @@
 <li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Storage, unique keys</li>
 <li style="flex: 1 1 110px; background: #244B40; color: #FFFFFF; padding: 10px">Retention, erasure</li>
 </ol>
-<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Every file follows the same path, and every access is logged.</figcaption>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Uploads go through one shared path, and access to files is logged.</figcaption>
 </figure>
-<p style="margin: 0 0 24px">Files carry some of the most sensitive data in the platform. Unique storage keys, integrity checks on upload, party-scoped access, DLP pattern scanning, a moderation service, raster-only public images and platform-only PDF assets work together, and every access is logged.</p>
+<p style="margin: 0 0 24px">Files carry some of the most sensitive data in the platform. Unique storage keys, integrity checks on upload, party-scoped access, DLP pattern scanning, a moderation service, raster-only public images and platform-only PDF assets work together, and access to files is logged.</p>
 </section>
 
 <section id="audit" style="margin-bottom: 72px">

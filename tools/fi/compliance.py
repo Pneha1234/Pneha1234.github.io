@@ -59,8 +59,8 @@ COMP = {
 "Personal data scrubbed from error monitoring and visitor IP addresses; privacy notice checked against what the code does": "Henkilötiedot poistetaan virheseurannasta ja kävijöiden IP-osoitteista, ja tietosuojaseloste on tarkistettu koodin toimintaa vasten",
 "Continues with nine engineering patterns": "Jatkuu yhdeksällä teknisellä mallilla", "Next: Engineering patterns": "Seuraavaksi: Tekniset mallit",
 "Nine engineering patterns behind the platform": "Alustan taustalla olevat yhdeksän teknistä mallia",
-"Compliance holds up in a platform of 40 apps only if the rules live in a few places that every feature has to pass through. These are those places.":
- "Neljänkymmenen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi jokaisen ominaisuuden on kuljettava. Nämä ovat ne paikat.",
+"Compliance holds up in a platform of 40 apps only if the rules live in a few places that features have to pass through. These are those places.":
+ "Neljänkymmenen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi ominaisuuksien on kuljettava. Nämä ovat ne paikat.",
 "The whole picture": "Kokonaiskuva", "40 business apps": "40 liiketoimintasovellusta", "RFPs, proposals, agreements, timesheets, invoicing, profiles": "tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit",
 "only through connectors": "vain liittimien kautta", "Compliance connectors: the only door into each module": "Vaatimustenmukaisuuden liittimet: ainoa reitti kuhunkin moduuliin",
 "Lifecycle": "Elinkaari", "Audit": "Audit", "Consent": "Suostumus", "Legal hold": "Oikeudellinen säilytys", "Retention": "Säilytys", "Rights": "Oikeudet", "Masking": "Peittäminen",
@@ -90,7 +90,7 @@ COMP = {
 "New fields join the hash only when present, so adding the chain did not invalidate earlier history.": "Uudet kentät tulevat mukaan tiivisteeseen vain, jos ne ovat olemassa, joten ketjun lisääminen ei mitätöinyt aiempaa historiaa.",
 "Events are written after commit, so a rolled-back change leaves no audit row.": "Tapahtumat kirjoitetaan commitin jälkeen, joten peruttu muutos ei jätä audit-riviä.",
 "Before retention": "Ennen säilytysajan päättymistä", "After retention erases E2 and E3": "Kun säilytysaika poistaa E2:n ja E3:n", "Gap record": "Aukkotietue", "keeps h2, h3": "säilyttää h2:n ja h3:n",
-"The personal data is gone, but you can still prove that nothing else changed.": "Henkilötiedot ovat poissa, mutta voit silti todistaa, ettei mikään muu muuttunut.",
+"The personal data is gone, but the chain still verifies, so changes to the remaining events can still be detected.": "Henkilötiedot ovat poissa, mutta ketju on yhä varmennettavissa, joten jäljellä oleviin tapahtumiin tehdyt muutokset havaitaan edelleen.",
 "Security": "Tietoturva", "Tenant isolation as enforced rules": "Vuokralaisten eristys valvottuina sääntöinä",
 "Two patterns cover every model: a nullable tenant, where an empty tenant means a platform-wide row, and an override chain, where the most specific setting wins. A shared helper replaces hand-written filters.":
  "Kaksi mallia kattaa jokaisen tietomallin: tyhjä vuokralainen, jossa tyhjä arvo tarkoittaa koko alustaa koskevaa riviä, ja ohitusketju, jossa tarkin asetus voittaa. Yhteinen apufunktio korvaa käsin kirjoitetut suodattimet.",
@@ -109,7 +109,7 @@ COMP = {
 "A failed guard returns a coded error the user can read in their language.": "Epäonnistunut ehto palauttaa koodatun virheen, jonka käyttäjä voi lukea omalla kielellään.",
 "Soft delete by rule, real erasure on purpose": "Pehmeä poisto sääntönä, todellinen poisto harkiten",
 "Ordinary deletes mark a record as deleted. Normal queries hide it, while admin, audit and restore paths can still reach it.": "Tavallinen poisto merkitsee tietueen poistetuksi. Tavalliset kyselyt piilottavat sen, mutta ylläpito-, audit- ja palautuspolut pääsevät siihen yhä käsiksi.",
-"Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate. So you can always answer the question of who deleted what, and why.": "Todellinen poisto GDPR- tai säilytysperusteella on erillinen, auditoitu polku, joka päättyy todistukseen. Näin voi aina vastata kysymykseen siitä, kuka poisti mitä ja miksi.",
+"Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate for the data covered by the erasure plan. So you can always answer the question of who deleted what, and why.": "Todellinen poisto GDPR- tai säilytysperusteella on erillinen, auditoitu polku, joka päättyy todistukseen poistosuunnitelman kattamista tiedoista. Näin voi aina vastata kysymykseen siitä, kuka poisti mitä ja miksi.",
 "Everyday delete": "Tavallinen poisto", "Delete request": "Poistopyyntö", "Marked deleted": "Merkitty poistetuksi", "Hidden from queries, kept for audit": "Piilotettu kyselyistä, säilytetään auditointia varten",
 "Genuine erasure": "Todellinen poisto", "Erasure plan": "Poistosuunnitelma", "Hold check, anonymise": "Säilytystarkistus, anonymisointi", "Certificate and audit event": "Todistus ja audit-tapahtuma",
 "Guardrails that keep 40 apps consistent": "Suojaukset, jotka pitävät 40 sovellusta yhtenäisinä",
@@ -152,9 +152,9 @@ COMP = {
 "Token reference": "Token-viite", "Controlled detokenisation": "Hallittu detokenisointi", "rate-limited, time-windowed": "rajoitettu, aikaikkunoitu",
 "Keys are versioned and can be rotated. Tokens are cleaned up as part of rights-request erasure.": "Avaimet on versioitu, ja niitä voi kierrättää. Tokenit siivotaan oikeuspyyntöön perustuvan poiston yhteydessä.",
 "Attachment lifecycle": "Liitteen elinkaari", "Upload": "Lataus", "Integrity check": "Eheystarkistus", "Party-scoped access": "Osapuolikohtainen pääsy", "DLP scan and moderation": "DLP-skannaus ja moderointi",
-"Storage, unique keys": "Tallennus, yksilölliset avaimet", "Retention, erasure": "Säilytys, poisto", "Every file follows the same path, and every access is logged.": "Jokainen tiedosto kulkee saman polun, ja jokainen käyttökerta kirjataan.",
-"Files carry some of the most sensitive data in the platform. Unique storage keys, integrity checks on upload, party-scoped access, DLP pattern scanning, a moderation service, raster-only public images and platform-only PDF assets work together, and every access is logged.":
- "Tiedostoissa on alustan arkaluonteisinta dataa. Yksilölliset tallennusavaimet, eheystarkistus latauksessa, osapuolikohtainen pääsy, DLP-kuviohaku, moderointipalvelu, vain rasterimuotoiset julkiset kuvat ja vain alustan sisäiset PDF-resurssit toimivat yhdessä, ja jokainen käyttökerta kirjataan.",
+"Storage, unique keys": "Tallennus, yksilölliset avaimet", "Retention, erasure": "Säilytys, poisto", "Uploads go through one shared path, and access to files is logged.": "Lataukset kulkevat yhteistä polkua, ja tiedostojen käyttö kirjataan.",
+"Files carry some of the most sensitive data in the platform. Unique storage keys, integrity checks on upload, party-scoped access, DLP pattern scanning, a moderation service, raster-only public images and platform-only PDF assets work together, and access to files is logged.":
+ "Tiedostoissa on alustan arkaluonteisinta dataa. Yksilölliset tallennusavaimet, eheystarkistus latauksessa, osapuolikohtainen pääsy, DLP-kuviohaku, moderointipalvelu, vain rasterimuotoiset julkiset kuvat ja vain alustan sisäiset PDF-resurssit toimivat yhdessä, ja tiedostojen käyttö kirjataan.",
 "Audit trail and evidence": "Audit-loki ja näyttö",
 "Application logs say what the system did. The audit trail says who acted, in what role, on whose behalf, what changed and why, inside which tenant, marketplace and company.":
  "Sovelluslokit kertovat, mitä järjestelmä teki. Audit-loki kertoo, kuka toimi, missä roolissa, kenen puolesta, mikä muuttui ja miksi sekä minkä vuokralaisen, markkinapaikan ja yrityksen sisällä.",
@@ -232,7 +232,7 @@ COMP = {
  "Tällaisessa järjestelmässä suuri osa työstä on kontrollien suunnittelua, niiden toiminnan seuraamista tuotannossa ja vastuun rakentamista osaksi arkkitehtuuria. Jos tarvitset sääntely- tai tietoturvavaatimukset muutettuina ohjelmistoksi, joka oikeasti valvoo niitä, siinä voin auttaa.",
 "Previous: Versioning": "Edellinen: Versiointi", "Regulation reaching your product?": "Koskeeko sääntely tuotettasi?",
 "Start with a fixed-scope architecture assessment of your privacy, access and audit design, typically one to two weeks.": "Aloita kiinteän laajuuden arkkitehtuuriarvioinnilla, joka käy läpi tietosuojan, pääsynhallinnan ja auditoinnin suunnittelun. Se kestää yleensä 1–2 viikkoa.",
-"Discuss a project": "Keskustellaan projektista",
+"Discuss a project": "Keskustellaan yhteistyöstä",
 "Delivery": "Toimitus", "Pre-push review": "Katselmointi ennen pushia", "Tenant isolation": "Vuokralaisten eristys", "Human review": "Ihmisen tarkistus",
 "prev h1": "edellinen h1", "prev h2": "edellinen h2", "prev h3": "edellinen h3",
 }

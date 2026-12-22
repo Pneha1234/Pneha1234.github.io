@@ -23,6 +23,7 @@
 <li><a href="#components" style="color: #4E5A61">Core components</a></li>
 <li><a href="#governance" style="color: #4E5A61">Security, privacy, governance</a></li>
 <li><a href="#hitl" style="color: #4E5A61">Human-in-the-loop design</a></li>
+<li><a href="#example" style="color: #4E5A61">A worked example</a></li>
 <li><a href="#evaluation" style="color: #4E5A61">Reliability and evaluation</a></li>
 <li><a href="#decisions" style="color: #4E5A61">Key engineering decisions</a></li>
 <li><a href="#roadmap" style="color: #4E5A61">Implementation roadmap</a></li>
@@ -93,7 +94,7 @@
 <span style="border: 1px solid #A8B5AA; padding: 8px 10px">Audit and retention</span>
 </div>
 </div>
-<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Architecture concept. The governance layer is a set of modules inside the platform rather than separate services. A suggestion reaches the records only after a person accepts it.</figcaption>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Architecture concept. The governance layer is a set of modules inside the platform rather than separate services. A suggestion reaches the records only after a person accepts it, and then still goes through the normal validation, permission and concurrency checks.</figcaption>
 </figure>
 </section>
 
@@ -132,6 +133,12 @@
 </figure>
 </section>
 
+<section id="example" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">A worked example</h2>
+<p style="margin: 0 0 14px">Here is how the design handles one request, from upload to decision.</p>
+<ol style="margin: 0; padding: 0; list-style: none; counter-reset: s"><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">1</span><span>A customer uploads a contract to the platform.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">2</span><span>A contract specialist extracts the clauses that matter, using only data that customer may see.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">3</span><span>A second specialist checks the extracted information against the original document.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">4</span><span>The suggestions appear next to the contract, each with its source.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">5</span><span>A person accepts, edits or rejects each suggestion.</span></li><li style="display: grid; grid-template-columns: 2.2em 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 700; color: #244B40">6</span><span>The platform updates the record and logs the decision in the suggestion ledger and the audit trail.</span></li></ol>
+<p style="margin: 14px 0 0; font-size: 14px; color: #4E5A61">Illustrative scenario for the architecture design. It is not a description of a workflow running in production.</p>
+</section>
 <section id="evaluation" style="margin-bottom: 56px">
 <h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Reliability and evaluation</h2>
 <p style="margin: 0">The gateway isolates provider failures, so a slow model degrades one feature instead of the platform. New expert versions must pass their evaluation suite before release, and reviewer decisions in the ledger show where quality drifts.</p>

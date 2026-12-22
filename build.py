@@ -22,7 +22,7 @@ T = {
             footer_label='Footer', site='Site', privacy='Privacy notice', other_lang='Suomeksi',
             english_only=''),
  'fi': dict(skip='Siirry sisältöön', role='Itsenäinen teknologiakonsultti, Suomi', nav_label='Päävalikko', services='Palvelut', work='Tapauskuvaukset',
-            approach='Toimintatapa', about='Tietoa', contact='Yhteystiedot', ai_first='AI-first-kehitys', cta='Keskustellaan projektista', menu='Valikko',
+            approach='Toimintatapa', about='Tietoa', contact='Yhteystiedot', ai_first='AI-first-kehitys', cta='Keskustellaan yhteistyöstä', menu='Valikko',
             tagline='Harkittua ohjelmistotyötä. Käytännön tuloksia.', role_short='Itsenäinen teknologiakonsultti', finland='Suomi',
             footer_label='Alatunniste', site='Sivusto', privacy='Tietosuojaseloste', other_lang='In English',
             english_only='Tämä sivu on saatavilla vain englanniksi.'),

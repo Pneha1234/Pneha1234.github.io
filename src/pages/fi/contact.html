@@ -41,7 +41,7 @@
 <label class="field">Puhelin <span class="opt">Valinnainen</span><input type="tel" name="phone" autocomplete="tel"></label>
 <label class="field" style="flex-basis:100%">Maa <span class="opt">Valinnainen</span><input type="text" name="country" autocomplete="country-name" value="Suomi"></label>
 </div>
-<label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="consent-err"><span>Hyväksyn, että tietojani käytetään tähän yhteydenottoon vastaamiseen <a href="{{ url('privacy/', lang='fi') }}">tietosuojaselosteen</a> mukaisesti. Tietoja ei käytetä markkinointiin.</span></label>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="consent-err"><span>Olen lukenut <a href="{{ url('privacy/', lang='fi') }}">tietosuojaselosteen</a>. Tietojani käytetään vain tähän yhteydenottoon vastaamiseen, ei markkinointiin.</span></label>
 <span class="error" id="consent-err" hidden></span>
 <div class="actions"><button type="button" class="btn btn--ghost" data-prev data-js-only hidden>Edellinen</button><button type="submit" class="btn" id="send">Lähetä yhteydenotto</button></div>
 </section>
