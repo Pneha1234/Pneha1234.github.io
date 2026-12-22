@@ -13,12 +13,12 @@ The website of Neha Pandey, independent technology consultant. It's a static sit
 | `assets/` | Styles, contact form script, fonts (self-hosted) and images |
 | `build.py` | Builds everything into `_site/` |
 | `.pages.yml` | Settings for the admin (Pages CMS) |
-| `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `main` |
+| `.github/workflows/deploy.yml` | Builds and publishes the site on every push to `master` |
 | `legacy/` | The previous version of the site, kept for reference and not published (except `cpython-notes.html`) |
 
 ## Publish it the first time
 
-1. Copy these files into your `Pneha1234.github.io` repository, then commit and push to `main`.
+1. Copy these files into your `Pneha1234.github.io` repository, then commit and push to `master`.
 2. On GitHub, go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**. The workflow publishes the site in about a minute.
 3. Once nehapandey.fi is registered, add these DNS records at your registrar:
    - `A` records for `nehapandey.fi` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
