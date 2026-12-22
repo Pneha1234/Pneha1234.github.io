@@ -138,6 +138,9 @@ def main():
         f.write('</urlset>\n')
     with open(os.path.join(OUT, '.nojekyll'), 'w') as f:
         f.write('')
+    # Google Search Console ownership check (keep this file, or the property becomes unverified)
+    with open(os.path.join(OUT, 'googled2d0172216dbf01d.html'), 'w') as f:
+        f.write('google-site-verification: googled2d0172216dbf01d.html')
     print(f'Built {len(sitemap)} pages into _site/' + (' (preview links)' if PREVIEW else ''))
 
 
