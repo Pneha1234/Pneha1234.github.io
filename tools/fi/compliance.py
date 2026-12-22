@@ -247,3 +247,14 @@ COMP.update({
 "Compliance rules live in one place instead of being repeated in every app. Product features reuse the same privacy controls, and sensitive actions leave an audit record that can be shown to customers and auditors.":
  "Vaatimustenmukaisuuden säännöt ovat yhdessä paikassa sen sijaan, että ne toistuisivat jokaisessa sovelluksessa. Tuoteominaisuudet käyttävät samoja yksityisyyden suojauksia, ja arkaluonteisista toimista jää audit-merkintä, jonka voi näyttää asiakkaille ja auditoijille.",
 })
+
+COMP.update({
+"A European B2B platform where companies, brokers and marketplaces work with freelancers. It holds personal data, consent records, contracts and transactions for many organisations at once.":
+ "Eurooppalainen B2B-alusta, jolla yritykset, välittäjät ja markkinapaikat tekevät yhteistyötä freelancereiden kanssa. Se säilyttää henkilötietoja, suostumuksia, sopimuksia ja tapahtumia monelle organisaatiolle yhtä aikaa.",
+"Meeting GDPR, EU AI Act and information-security requirements across a growing set of business apps, with no organisation ever seeing another’s data, and without slowing down product work.":
+ "GDPR:n, EU:n tekoälysäädöksen ja tietoturvan vaatimusten täyttäminen kasvavassa joukossa liiketoimintasovelluksia niin, ettei mikään organisaatio koskaan näe toisen tietoja, ja hidastamatta tuotekehitystä.",
+"Compliance logic sits behind shared connectors, compliance records are scoped exactly like business data, and AI assistance is kept separate from human decisions.":
+ "Vaatimustenmukaisuuden logiikka on yhteisten liittimien takana, vaatimustenmukaisuuden tietueet rajataan täsmälleen kuten liiketoimintatiedot, ja tekoälyn apu pidetään erillään ihmisten päätöksistä.",
+"Django, DRF, PostgreSQL, Celery and RabbitMQ, with a tokenisation vault, a tamper-evident audit trail and automated engineering checks on every change.":
+ "Django, DRF, PostgreSQL, Celery ja RabbitMQ sekä tokenisointiholvi, peukaloinnin paljastava audit-loki ja automaattiset tekniset tarkistukset jokaisessa muutoksessa.",
+})

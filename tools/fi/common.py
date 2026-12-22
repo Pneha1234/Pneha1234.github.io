@@ -152,3 +152,48 @@ COMMON.update({
 "About 15 minutes to read. The summary above is the short version; use the chapter list to jump to any part.": "Lukuaika noin 15 minuuttia. Yllä oleva tiivistelmä on lyhyt versio; lukuluettelosta pääset suoraan mihin tahansa osaan.",
 "About 6 minutes to read. The summary above is the short version; use the list of sections to jump to any part.": "Lukuaika noin 6 minuuttia. Yllä oleva tiivistelmä on lyhyt versio; osioluettelosta pääset suoraan mihin tahansa osaan.",
 })
+
+# Review round 4: six-row summaries
+COMMON.update({"Business context": "Liiketoiminnan tausta", "Technical challenge": "Tekninen haaste", "My responsibility": "Oma vastuuni",
+ "Architecture decisions": "Arkkitehtuuripäätökset", "Outcome": "Tulos"})
+FINTECH.update({
+"Merchantrade Money, a multi-currency eWallet with a Visa prepaid card, built by Vanilla Tech. Customers hold more than 20 currencies and send money overseas.":
+ "Merchantrade Money, monivaluuttainen e-lompakko ja Visa prepaid -kortti, jota Vanilla Tech rakensi. Asiakkaat pitävät yli 20 valuuttaa ja lähettävät rahaa ulkomaille.",
+"Fraud rules flagged too many legitimate transactions, holding up payments, while four teams were building payment microservices in parallel.":
+ "Petossäännöt merkitsivät liian monta oikeaa tapahtumaa epäilyttäviksi ja viivästyttivät maksuja, samalla kun neljä tiimiä rakensi maksujen mikropalveluja rinnakkain.",
+"As senior Python developer and team lead, I led delivery across four teams of 22 engineers, designed APIs and integrated fraud-detection rules.":
+ "Senior Python -kehittäjänä ja tiiminvetäjänä johdin toimitusta neljässä tiimissä, joissa oli 22 kehittäjää, suunnittelin rajapintoja ja integroin petostentunnistuksen säännöt.",
+"Fraud rules run inside the transaction monitoring pipeline, so they can be tuned without changing every payment service. API contracts were agreed with the product teams up front.":
+ "Petossäännöt toimivat maksujen valvontaputken sisällä, joten niitä voi säätää muuttamatta jokaista maksupalvelua. Rajapintasopimukset sovittiin tuotetiimien kanssa etukäteen.",
+"Python and FastAPI microservices with PostgreSQL, SQLAlchemy, Redis and Docker on AWS.":
+ "Python- ja FastAPI-mikropalvelut, PostgreSQL, SQLAlchemy, Redis ja Docker AWS:ssä.",
+"About 20% fewer false-positive fraud flags per 1,000 transactions, the result of the four teams’ combined work. Fewer legitimate payments held for manual review.":
+ "Noin 20 % vähemmän virheellisiä petosmerkintöjä tuhatta maksutapahtumaa kohden neljän tiimin yhteisen työn tuloksena. Harvempi oikea maksu jää odottamaan käsin tehtävää tarkistusta.",
+})
+HEALTH.update({
+"Jeevee Health, a healthcare platform in Nepal that connects appointments, consultations, prescriptions and payments.":
+ "Jeevee Health, nepalilainen terveysalusta, joka yhdistää ajanvaraukset, konsultaatiot, reseptit ja maksut.",
+"A patient’s journey crosses all of these steps, so they had to share data without being tangled together.":
+ "Potilaan polku kulkee kaikkien näiden vaiheiden läpi, joten niiden piti jakaa tietoja kietoutumatta toisiinsa.",
+"I joined as an associate software engineer and was promoted to software engineer. I built the core workflows and designed the data model.":
+ "Aloitin nuorempana ohjelmistokehittäjänä ja minut ylennettiin ohjelmistokehittäjäksi. Rakensin keskeiset työnkulut ja suunnittelin tietomallin.",
+"One relational model for the whole journey: appointments, prescriptions and payments link through shared records instead of separate silos.":
+ "Yksi relaatiomalli koko polulle: ajanvaraukset, reseptit ja maksut linkittyvät yhteisten tietueiden kautta erillisten siilojen sijaan.",
+"Python, Flask, REST APIs and SQLAlchemy, with payment gateway integrations and a Viber chatbot for patient engagement.":
+ "Python, Flask, REST-rajapinnat ja SQLAlchemy sekä maksupalveluintegraatiot ja Viber-chatbot potilasviestintään.",
+"A live platform covering the whole patient journey from booking to payment, on a data model built to grow with the patient base.":
+ "Tuotannossa oleva alusta, joka kattaa koko potilaan polun ajanvarauksesta maksuun, ja tietomalli, joka kasvaa potilasmäärän mukana.",
+})
+RT.update({
+"A data and analytics product built on driving data sent continuously from many devices and apps.":
+ "Data- ja analytiikkatuote, joka perustuu monista laitteista ja sovelluksista jatkuvasti lähetettävään ajodataan.",
+"The event stream had to be accepted quickly, validated, kept in order per driver and passed on within seconds, without losing data.":
+ "Tapahtumavirta piti ottaa vastaan nopeasti, tarkistaa, pitää kuljettajakohtaisesti järjestyksessä ja välittää eteenpäin sekunneissa ilman, että dataa katoaa.",
+"As senior software engineer, I owned the AWS architecture of the services and built the ingestion and processing functions in Python.":
+ "Senior-ohjelmistokehittäjänä vastasin palvelujen AWS-arkkitehtuurista ja rakensin vastaanotto- ja käsittelyfunktiot Pythonilla.",
+"Kinesis partitioned by driver for ordering and replay, an SQS buffer per consumer with dead-letter queues, and idempotent writes so retries are safe.":
+ "Kuljettajittain osioitu Kinesis järjestystä ja uudelleentoistoa varten, oma SQS-puskuri ja dead-letter-jono jokaiselle kuluttajalle sekä idempotentit kirjoitukset, jotta uusinnat ovat turvallisia.",
+"API Gateway, Lambda, Kinesis, SQS, Python services on ECS and Aurora PostgreSQL, with CloudWatch alarms and least-privilege IAM.":
+ "API Gateway, Lambda, Kinesis, SQS, Python-palvelut ECS:ssä ja Aurora PostgreSQL, CloudWatch-hälytykset ja vähimpien oikeuksien IAM.",
+})
+COMMON.update({"Implementation": "Toteutus"})

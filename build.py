@@ -149,11 +149,12 @@ Neha has 7+ years of production Python backend experience, is CTO of a European 
 
 ## Services
 
-- [Software engineering]({base}/#services): build and modernise production backends, APIs and integrations (Python, Django, FastAPI, PostgreSQL, AWS)
-- [SaaS architecture]({base}/#services): multi-tenant design, tenant isolation, access models and staged modernisation
-- [AI engineering]({base}/#services): LLM features, AI agents and retrieval with evaluation, human oversight and audit trails
-- [AI-first software engineering]({base}/ai-first-engineering/): introducing AI coding agents with written rules, guardrails, review agents and human approval
-- [Security and technology governance]({base}/#services): GDPR, EU AI Act and security requirements implemented as technical controls (not legal advice or certification)
+- [Python backend engineering]({base}/#services): design, build and modernise Python services, APIs and integrations (Django, FastAPI, PostgreSQL, Redis, Celery)
+- [SaaS and platform architecture]({base}/#services): multi-tenant design, access control, marketplace and event-driven infrastructure on AWS, and staged modernisation
+- [AI engineering and AI agent systems]({base}/#services): LLM features, retrieval (RAG) and AI agents with evaluation, human oversight and audit trails
+- [Fractional CTO and technical architecture]({base}/#services): architecture decisions, engineering standards, hiring support and delivery oversight, part-time
+- [Security, privacy and responsible AI by design]({base}/#security): GDPR-aware architecture, secure APIs, data isolation, EU AI Act-aware engineering, AI governance and ISO/IEC 27001-aligned practices (technical work; not legal advice or certification)
+- [AI-first software engineering]({base}/ai-first-engineering/): requirements and architecture, task decomposition, AI-assisted implementation, automated testing, security and quality checks, human code review and human-controlled release
 - Ways to start: architecture and technology assessment (from €3,500, fixed price, typically one to two weeks), software and AI development (from €85/h, or per project), fractional CTO and technical leadership (from €3,500/month). Prices exclude VAT and are open to negotiation.
 
 ## Case studies
@@ -196,8 +197,9 @@ def jsonld_for(p, site, base, lang):
         'image': base + '/assets/img/neha-pandey.jpg', 'email': site['email'], 'telephone': site['phone'], 'founder': {'@id': base + '/#person'},
         'address': {'@type': 'PostalAddress', 'addressLocality': site['city'], 'addressCountry': 'FI'},
         'areaServed': [{'@type': 'City', 'name': n} for n in ('Helsinki', 'Espoo', 'Vantaa')] + [{'@type': 'Country', 'name': 'Finland'}, {'@type': 'Place', 'name': 'Europe'}],
-        'serviceType': ['Software engineering', 'SaaS and software architecture', 'AI engineering', 'Security and technology governance',
-                        'AI-first software engineering', 'Architecture assessment', 'Technical leadership'],
+        'serviceType': ['Python backend engineering', 'SaaS and platform architecture', 'AI engineering and AI agent systems',
+                        'Fractional CTO and technical architecture', 'Security, privacy and responsible AI engineering',
+                        'AI-first software engineering', 'Architecture assessment'],
     }
     return json.dumps({'@context': 'https://schema.org', '@graph': [person, service]}, ensure_ascii=False)
 
