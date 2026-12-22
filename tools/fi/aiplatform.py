@@ -104,3 +104,14 @@ AIP.update({
  "Jokaisen vuokralaisen data pysyy näkymättömänä kaikille muille vuokralaisille myös kehotteiden sisällä.",
 "These are design goals, not measured results.": "Nämä ovat suunnittelun tavoitteita, eivät mitattuja tuloksia.",
 })
+
+AIP.update({
+"A multi-tenant B2B SaaS platform that wanted AI help in everyday work: drafting documents, checking submissions and explaining complex records.":
+ "Monivuokralainen B2B SaaS -alusta, joka halusi tekoälyn avuksi arjen työhön: asiakirjojen luonnosteluun, hakemusten tarkistamiseen ja monimutkaisten tietojen selittämiseen.",
+"Adding AI without weakening tenant isolation, privacy or human accountability, and without depending on a single model provider.":
+ "Tekoälyn lisääminen heikentämättä vuokralaisten eristystä, yksityisyyttä tai ihmisen vastuuta ja olematta riippuvainen yhdestä mallitoimittajasta.",
+"The platform stays the system of record, AI suggestions live in a separate ledger, every model call goes through one gateway, and a person approves before any record changes.":
+ "Alusta pysyy tietojen ensisijaisena lähteenä, tekoälyn ehdotukset ovat erillisessä rekisterissä, jokainen mallikutsu kulkee yhden yhdyskäytävän kautta ja ihminen hyväksyy ennen kuin mikään tietue muuttuu.",
+"Designed as modules inside the existing platform, sharing its authentication, tenancy and audit trail, with evaluation gates before anything is released.":
+ "Suunniteltu moduuleiksi olemassa olevan alustan sisään, jakaen sen tunnistautumisen, vuokralaisrajauksen ja kirjausketjun, ja arviointiportit ennen kuin mitään julkaistaan.",
+})
