@@ -42,9 +42,9 @@ CAP2 = {
    ('AI engineering','Put AI to work in real business workflows, with evaluation, human oversight and an audit trail.'),
    ('Security and governance','Make software privacy-aware and ready for GDPR, the EU AI Act and security reviews.'),
    ('AI-first software engineering','Deliver more without lowering quality, using AI coding agents inside written rules, automated checks and human review.')],
-  h_ways='Ways to work with me', ways=[('Architecture and technology assessment','Fixed price, typically one to two weeks','Your current system reviewed, risks identified and a prioritised technical roadmap.'),
-   ('Software and AI development','Hourly or per project','New features, backend modernisation and AI integration, delivered ready for production.'),
-   ('Fractional CTO and technical leadership','Monthly retainer','Architecture decisions, engineering processes, team leadership and delivery oversight.')],
+  h_ways='Ways to work with me', price_note='Prices exclude VAT and are open to negotiation depending on scope and length.', ways=[('Architecture and technology assessment','From €3,500, fixed price, one to two weeks','Your current system reviewed, risks identified and a prioritised technical roadmap.'),
+   ('Software and AI development','From €85/h, or per project','New features, backend modernisation and AI integration, delivered ready for production.'),
+   ('Fractional CTO and technical leadership','From €3,500/month','Architecture decisions, engineering processes, team leadership and delivery oversight.')],
   h_how='How I work', how=['A short discovery call, then a written proposal with scope, deliverables, price and how changes are handled.','Work happens in your repository and through your review and release process.','AI speeds up the work, but I stay responsible for it. AI-generated code is untrusted until it is reviewed and verified, and I review and merge every change myself.','You keep control of your code, data, credentials, AI providers and release approvals.'],
   h_exp='Selected experience', exp=[('Multi-tenant B2B SaaS, Europe','Architecture and engineering leadership; a multi-level tenant model, privacy engineering, audit trails and responsible AI built into the product.'),
    ('Fintech payments platform','Led four teams (22 engineers); fraud rules cut false-positive flags per 1,000 transactions by about 20%.'),
@@ -63,9 +63,9 @@ CAP2 = {
    ('Tekoälykehitys','Tekoäly osaksi oikeita liiketoiminnan prosesseja arvioinnin, ihmisen valvonnan ja kirjausketjun kanssa.'),
    ('Tietoturva ja hallinta','Tietosuojan huomioiva ohjelmisto, valmis GDPR:ään, EU:n tekoälysäädökseen ja tietoturva-arviointeihin.'),
    ('AI-first-ohjelmistokehitys','Enemmän valmista ilman laadun heikkenemistä: tekoälykoodausagentit kirjattujen sääntöjen, automaattisten tarkistusten ja ihmisen katselmoinnin sisällä.')],
-  h_ways='Yhteistyön muodot', ways=[('Arkkitehtuuri- ja teknologia-arviointi','Kiinteä hinta, yleensä 1–2 viikkoa','Nykyinen järjestelmä arvioituna, riskit tunnistettuina ja priorisoitu tekninen tiekartta.'),
-   ('Ohjelmisto- ja tekoälykehitys','Tunti- tai projektikohtainen','Uudet ominaisuudet, backendien uudistaminen ja tekoälyintegraatiot tuotantovalmiina.'),
-   ('Osa-aikainen CTO ja tekninen johtaminen','Kuukausisopimus','Arkkitehtuuripäätökset, kehitysprosessit, tiimin johtaminen ja toimituksen ohjaus.')],
+  h_ways='Yhteistyön muodot', price_note='Hinnat ilman arvonlisäveroa, ja niistä voi neuvotella laajuuden ja keston mukaan.', ways=[('Arkkitehtuuri- ja teknologia-arviointi','Alkaen 3 500 €, kiinteä hinta, 1–2 viikkoa','Nykyinen järjestelmä arvioituna, riskit tunnistettuina ja priorisoitu tekninen tiekartta.'),
+   ('Ohjelmisto- ja tekoälykehitys','Alkaen 85 €/h tai projektikohtainen','Uudet ominaisuudet, backendien uudistaminen ja tekoälyintegraatiot tuotantovalmiina.'),
+   ('Osa-aikainen CTO ja tekninen johtaminen','Alkaen 3 500 €/kk','Arkkitehtuuripäätökset, kehitysprosessit, tiimin johtaminen ja toimituksen ohjaus.')],
   h_how='Miten työskentelen', how=['Lyhyt kartoituspuhelu ja sen jälkeen kirjallinen tarjous, jossa on laajuus, tuotokset, hinta ja muutosten käsittely.','Työ tehdään teidän repositoriossanne ja teidän katselmointi- ja julkaisuprosessinne kautta.','Tekoäly nopeuttaa työtä, mutta vastuu pysyy minulla. Tekoälyn tuottamaan koodiin ei luoteta ennen katselmointia ja varmennusta, ja katselmoin ja yhdistän jokaisen muutoksen itse.','Päätösvalta koodista, datasta, tunnuksista, tekoälypalveluista ja julkaisuista pysyy teillä.'],
   h_exp='Valittuja kokemuksia', exp=[('Monivuokralainen B2B SaaS, Eurooppa','Arkkitehtuuri ja teknisen työn johtaminen; monitasoinen vuokralaismalli, tietosuoja, audit-loki ja vastuullinen tekoäly rakennettuina tuotteeseen.'),
    ('Fintech-maksualusta','Johdin neljää tiimiä (22 kehittäjää); suunnittelin rajapintoja ja petostentunnistussääntöjä, ja virheelliset hälytykset tuhatta maksutapahtumaa kohden vähenivät tiimien yhteistyönä noin 20 %.'),
@@ -73,7 +73,7 @@ CAP2 = {
    ('Terveydenhuollon alusta','Ajanvarausten, reseptien ja maksujen keskeiset työnkulut ja tietomalli.')],
   h_tech='Teknologiat', tech=['Python, Django, FastAPI, Flask','PostgreSQL, Redis, Celery, RabbitMQ','AWS: ECS, Lambda, API Gateway, SQS, Kinesis, Aurora','Docker, CI/CD, OAuth2 ja JWT','LLM-mallit, RAG, tekoälyagentit, MCP, arviointi'],
   h_cred='Tunnustukset', cred=['Verisk Way To Go -palkinto 2022 (kahdesti)','Puhuja, Google DevFest 2021','Avoimen lähdekoodin kehittäjä, Canonical cloud-init','AI Agents Intensive, Google ja Kaggle, 2025'],
-  h_contact='Yhteystiedot', cta='Aloitetaan lyhyellä puhelulla. Lähetä kuvaus osoitteessa {web}/fi/contact tai sähköpostilla.'),
+  h_contact='Yhteystiedot', cta='Aloitetaan lyhyellä puhelulla: {web}/fi/contact'),
 }
 CAP_CSS = """
 @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
@@ -84,7 +84,7 @@ CAP_CSS = """
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,sans-serif;color:#202A31;font-size:8.2pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:210mm;height:296mm;overflow:hidden;display:grid;grid-template-columns:64mm 1fr;grid-template-rows:auto 1fr auto}
-header{grid-column:1/-1;background:#F5F3EE;padding:8mm 14mm 5mm;border-bottom:1px solid #D8D2C7;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+header{grid-column:1/-1;background:#F5F3EE;padding:7mm 14mm 5mm;border-bottom:1px solid #D8D2C7;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
 .wm{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:21pt;margin:0;line-height:1}
 .role{margin:4px 0 0;font-size:9.5pt;color:#3E4A51}
 .tag{font-family:Manrope,sans-serif;font-weight:600;color:#244B40;font-size:9.5pt;text-align:right;margin:0}
@@ -98,10 +98,11 @@ main{padding:7mm 13mm 4mm 10mm}
 .lead{font-family:Manrope,sans-serif;font-weight:500;font-size:10.4pt;line-height:1.42;margin:0 0 4.5mm;color:#202A31}
 h2{font-family:Manrope,sans-serif;font-weight:700;font-size:10.5pt;color:#244B40;margin:0 0 3mm;display:flex;align-items:center;gap:8px}
 h2::after{content:"";flex:1;height:1px;background:#D8D2C7}
-.block{margin-bottom:3.6mm}
+.block{margin-bottom:3.2mm}
 .help{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 6mm}
 .help div{border-left:2.5px solid #244B40;padding-left:3mm}.help b{display:block;font-size:8.9pt}
 .help div:last-child{grid-column:1/-1;border-left-color:#202A31;background:#F5F3EE;padding:2.5mm 3mm}
+.pn{margin:1.6mm 0 0;font-size:7.4pt;color:#4E5A61}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
 .ways div{border:1px solid #D8D2C7;border-top:2.5px solid #202A31;padding:2.5mm 3mm}.ways div:first-child{border-top-color:#244B40}
 .ways b{display:block;font-family:Manrope,sans-serif;font-size:8.9pt;line-height:1.3;margin-bottom:2px}.ways i{display:block;font-style:normal;color:#244B40;font-weight:600;font-size:7.9pt;margin-bottom:3px}
@@ -128,7 +129,7 @@ def capability(lang, site):
       f'<section><h3>{c["h_contact"]}</h3><p class="c">{site["email"]}<br>{site["phone_display"]}<br>{web(site)}<br>linkedin.com/in/neha-pandey-dev</p></section></aside>'
       f'<main><p class="lead">{c["lead"]}</p>'
       f'<div class="block"><h2>{c["h_help"]}</h2><div class="help">{helps}</div></div>'
-      f'<div class="block"><h2>{c["h_ways"]}</h2><div class="ways">{ways}</div></div>'
+      f'<div class="block"><h2>{c["h_ways"]}</h2><div class="ways">{ways}</div><p class="pn">{c["price_note"]}</p></div>'
       f'<div class="block"><h2>{c["h_how"]}</h2><ul class="how">{how}</ul></div>'
       f'<div class="block exp"><h2>{c["h_exp"]}</h2>{exp}</div></main>'
       f'<footer><span>{c["cta"].format(web=web(site))}</span><span>{VERSION[lang]}</span><b>{web(site)}</b></footer></div>')

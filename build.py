@@ -154,7 +154,7 @@ Neha has 7+ years of production Python backend experience, is CTO of a European 
 - [AI engineering]({base}/#services): LLM features, AI agents and retrieval with evaluation, human oversight and audit trails
 - [AI-first software engineering]({base}/ai-first-engineering/): introducing AI coding agents with written rules, guardrails, review agents and human approval
 - [Security and technology governance]({base}/#services): GDPR, EU AI Act and security requirements implemented as technical controls (not legal advice or certification)
-- Ways to start: architecture and technology assessment (fixed price, typically one to two weeks), software and AI development (hourly or per project), fractional CTO and technical leadership (monthly retainer)
+- Ways to start: architecture and technology assessment (from €3,500, fixed price, typically one to two weeks), software and AI development (from €85/h, or per project), fractional CTO and technical leadership (from €3,500/month). Prices exclude VAT and are open to negotiation.
 
 ## Case studies
 
