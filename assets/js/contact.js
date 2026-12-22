@@ -51,6 +51,18 @@
       else el.value = draft[el.name];
     });
   }
+  // Arriving from "Request an assessment" or "Discuss ongoing support": preselect the matching options
+  var start = (window.URLSearchParams && new URLSearchParams(location.search).get('start')) || '';
+  var PRESET = {
+    assessment: { en: ['Architecture assessment', 'Architecture assessment'], fi: ['Arkkitehtuuriarviointi', 'Arkkitehtuuriarviointi'] },
+    ongoing: { en: ['Technical leadership', 'Monthly retainer'], fi: ['Tekninen johtaminen', 'Kuukausisopimus'] }
+  };
+  if (!draft && PRESET[start]) {
+    var pr = PRESET[start][fi ? 'fi' : 'en'];
+    [].forEach.call(form.querySelectorAll('[name=expertise]'), function (el) { el.checked = el.value === pr[0]; });
+    var sel = form.elements.engagement;
+    if (sel) [].forEach.call(sel.options, function (o) { if (o.text === pr[1]) sel.value = o.value || o.text; });
+  }
   function save() {
     var d = {};
     [].forEach.call(form.elements, function (el) {

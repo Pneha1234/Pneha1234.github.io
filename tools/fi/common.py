@@ -197,3 +197,5 @@ RT.update({
  "API Gateway, Lambda, Kinesis, SQS, Python-palvelut ECS:ssä ja Aurora PostgreSQL, CloudWatch-hälytykset ja vähimpien oikeuksien IAM.",
 })
 COMMON.update({"Implementation": "Toteutus"})
+COMMON.update({"Status": "Tila", "In production, development ongoing": "Tuotannossa, kehitys jatkuu", "Delivered to production": "Toimitettu tuotantoon",
+ "Architecture design, not a production system": "Arkkitehtuurisuunnitelma, ei tuotantojärjestelmä"})

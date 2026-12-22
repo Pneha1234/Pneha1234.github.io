@@ -179,3 +179,4 @@ textarea{resize:vertical}
   .site-footer__links{flex-wrap:wrap}
 }
 @media print{.site-header,.site-footer,.menu,.skip{display:none}}
+#contact dd{overflow-wrap:anywhere}
