@@ -1,0 +1,687 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 48px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('') }}#work">Case studies</a> <span style="color: #4E5A61">/ Compliance engineering</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 17ch">Engineering compliance into a multi-tenant SaaS platform</h1>
+<p style="margin: 0 0 36px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 24px; color: #3E4A51">Privacy engineering, AI governance and information security</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7">
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Platform</dt><dd style="margin: 0; font-weight: 500">European B2B freelance management platform</dd></div>
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">My role</dt><dd style="margin: 0; font-weight: 500">Chief Technology Officer and technical architect</dd></div>
+<div style="flex: 1 1 180px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Period</dt><dd style="margin: 0; font-weight: 500">2025 to present</dd></div>
+<div style="flex: 1 1 280px; padding: 16px 0"><dt style="font-size: 14px; color: #4E5A61">Core stack</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">Django 5.2, DRF, PostgreSQL, Celery, RabbitMQ</dd></div>
+</dl>
+<p style="margin: 24px 0 0; padding: 16px 20px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51; max-width: 60em"><strong style="font-weight: 600; color: #202A31">How to read this case study.</strong> It describes engineering work: the workflows, data controls and security measures built into the platform. Software supports compliance, but it is one part of it, alongside organisational and legal work.</p>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Chapters" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Chapters</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px; color: #4E5A61">
+<li><a href="#summary" style="color: #244B40; font-weight: 600">Executive summary</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Architecture and multi-tenancy</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Engineering patterns</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Privacy engineering</a></li>
+<li><a href="#moderation" style="color: #4E5A61">Moderation and accountability</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisation and files</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit trail</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versioning</a></li>
+<li><a href="#ai" style="color: #4E5A61">Responsible AI</a></li>
+<li><a href="#security" style="color: #4E5A61">Security engineering</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Decisions, limits, lessons</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="summary" style="margin-bottom: 72px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Executive summary</h2>
+<p style="margin: 0 0 16px">The platform lets companies, brokers and marketplaces work with freelancers across Europe. It holds personal data, consent records, assessments, contracts and business transactions for many organisations at once, and each organisation must only ever see its own.</p>
+<p style="margin: 0 0 16px">Regulation cannot be met with a privacy policy and a few database flags. Rights requests need verification and review. Erasure has to respect legal holds. Audit records have to show who did what, on whose behalf. AI assistance needs human accountability.</p>
+<p style="margin: 0 0 28px">I designed and led the engineering that turns these requirements into application behaviour. The chapters below show how, area by area.</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 15.5px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 12px">What was built, by area</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 0 16px 10px 0; font-weight: 600">Area</th><th scope="col" style="padding: 0 0 10px; font-weight: 600">Engineering work</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Privacy engineering</th><td style="padding: 13px 0; color: #3E4A51">Rights-request workflows, legal holds, consent, retention, masking</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Moderation</th><td style="padding: 13px 0; color: #3E4A51">Case lifecycle with AI-assisted evidence and human decisions</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Data protection</th><td style="padding: 13px 0; color: #3E4A51">Tokenisation vault, scoped file access, DLP scanning</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Audit trail</th><td style="padding: 13px 0; color: #3E4A51">Structured, scoped events in a tamper-evident hash chain</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Versioning</th><td style="padding: 13px 0; color: #3E4A51">Snapshots, branches and holds for core business documents</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Responsible AI</th><td style="padding: 13px 0; color: #3E4A51">AI disclosure, human-review requirements, AI-aware permissions</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Security engineering</th><td style="padding: 13px 0; color: #3E4A51">Secret scanning, SSRF protection, rate limiting, developer guardrails</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="architecture" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 1</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Architecture and multi-tenancy</h2>
+<p style="margin: 0 0 24px">Tenant isolation is a software architecture requirement and a privacy requirement at the same time. If one tenant can read another’s rights request, consent record or audit history, that is both a bug and a personal-data disclosure. So every compliance record is scoped the same way as business data.</p>
+
+<figure style="margin: 0 0 20px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 12px">Request<br><span style="color: #4E5A61">JWT authentication</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Scope resolution<br><span style="color: #4E5A61">Platform › Tenant › Marketplace › Company › Vendor</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Permission check<br><span style="color: #4E5A61">RBAC, scoped per level</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django apps<br><span style="color: #D7DED8">40+, scoped queries</span></div>
+</div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 2 1 380px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
+<p style="margin: 0 0 10px; font-size: 13.5px; color: #4E5A61">Tenant-scoped compliance records</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Rights requests</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Consent records</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Legal holds</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Audit events</span>
+</div>
+</div>
+<div style="flex: 1 1 220px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
+<p style="margin: 0 0 10px; font-size: 13.5px; color: #4E5A61">Background workers</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">Celery + RabbitMQ: invitations, retention, rights requests</p>
+</div>
+</div>
+<figcaption style="margin-top: 18px; font-size: 14px; color: #4E5A61">Simplified. Each request is resolved to one scope, and the permission check and every query use that scope.</figcaption>
+</figure>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D8D2C7; font-size: 16px">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Tenant-scoped rights requests, consent records, legal holds and audit events</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Users blocked from acting on another tenant’s records</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Error responses that do not reveal other tenants’ data</span></li>
+</ul>
+</section>
+
+<section id="privacy" style="margin-bottom: 40px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 3</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Privacy engineering and GDPR workflows</h2>
+<p style="margin: 0 0 24px">Handling a data-subject request takes more than deleting rows. Each request goes through verification, review and fulfilment, and its deadline is tracked from day one.</p>
+
+<figure style="margin: 0 0 32px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px">
+<p style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Rights request lifecycle</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<li style="flex: 1 1 120px; border: 1.5px solid #202A31; padding: 12px"><span style="color: #4E5A61">1</span><br>Submission</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">2</span><br>Identity verification</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">3</span><br>Moderator review</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">4</span><br>Fulfilment by right</li>
+<li style="flex: 1 1 120px; background: #244B40; color: #FFFFFF; padding: 12px"><span style="color: #D7DED8">5</span><br>Export or completion</li>
+</ol>
+<div style="margin-top: 12px; border: 1px dashed #A8B5AA; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #3E4A51">Deadline tracking runs across all steps, with extension handling where it applies</div>
+<figcaption style="margin-top: 16px; font-size: 14px; color: #4E5A61">Every step is recorded as a tenant-scoped audit event.</figcaption>
+</figure>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 32px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 12px">What was built for each right</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 0 14px 10px 0; font-weight: 600">GDPR article</th><th scope="col" style="padding: 0 0 10px; font-weight: 600">What was built</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">Art. 15 and 20<br><span style="font-weight: 400; color: #4E5A61">Access, portability</span></th><td style="padding: 13px 0; vertical-align: top">Access and portability bundles, exported in several formats</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">Art. 16<br><span style="font-weight: 400; color: #4E5A61">Rectification</span></th><td style="padding: 13px 0; vertical-align: top">A rectification registry that records each correction request</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">Art. 17<br><span style="font-weight: 400; color: #4E5A61">Erasure</span></th><td style="padding: 13px 0; vertical-align: top">Persisted erasure plans, field anonymisation, retention integration, erasure certificates and legal-hold checks</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">Art. 18<br><span style="font-weight: 400; color: #4E5A61">Restriction</span></th><td style="padding: 13px 0; vertical-align: top">Restriction records and one central restriction service that blocks automated processing on every path</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 22px">Legal holds before erasure</h3>
+<p style="margin: 0 0 18px">Article 17(3)(e) allows data needed for legal claims to be kept. In the platform, an active legal hold blocks erasure, and the check and the erasure cannot race each other.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Erasure request</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Atomic lock</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Active hold for this tenant and subject?</span>
+</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 260px; border-left: 3px solid #202A31; padding: 8px 12px; background: #F5F3EE"><strong style="font-weight: 500">Yes:</strong> erasure blocked, redacted message returned</div>
+<div style="flex: 1 1 260px; border-left: 3px solid #244B40; padding: 8px 12px; background: #F5F3EE"><strong style="font-weight: 500">No:</strong> erasure plan runs, fields anonymised, certificate issued</div>
+</div>
+</figure>
+
+<details style="border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7; padding: 16px 0">
+<summary style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px">Consent, retention, masking and other privacy work</summary>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; font-size: 15.5px">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Consent records and withdrawal for registration, company seats and campaigns, connected to erasure</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Retention policies and evaluation, anonymisation, field masking, tokenisation, k-anonymity, controlled unmasking</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Erasure and retention for assessment data and self-employment declarations; search-history retention limits</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0"><span>Personal data scrubbed from error monitoring and visitor IP addresses; privacy notice checked against what the code does</span></li>
+</ul>
+</details>
+</section>
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600"><span style="color: #4E5A61; font-weight: 400">Continues with nine engineering patterns</span><a href="#patterns">Next: Engineering patterns</a></p>
+</article>
+</div>
+<div id="patterns">
+<section style="background: #202A31; color: #F5F3EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">
+<p style="margin: 0 0 8px; font-size: 14px; color: #A9B2B7">Chapter 2</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch">Nine engineering patterns behind the platform</h2>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Compliance holds up in a platform of 40 apps only if the rules live in a few places that every feature has to pass through. These are those places.</p>
+
+<figure style="margin: 0; border: 1px solid #3A464E; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 17px; color: #F5F3EE">The whole picture</p>
+<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">40 business apps <span style="color: #A9B2B7">RFPs, proposals, agreements, timesheets, invoicing, profiles</span></div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓ <span style="font-size: 12.5px">only through connectors</span></p>
+<div style="background: #F5F3EE; color: #202A31; padding: 14px 16px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">Compliance connectors: the only door into each module</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Lifecycle</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Audit</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Versioning</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Consent</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Legal hold</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Retention</span>
+<span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Rights</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Masking</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">RBAC</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Inheritance</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Worker class.</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Entity lifecycle</span>
+</div>
+</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; color: #C9CFD2">
+<span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">lifecycles</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">audit trail</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">versioning</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">consent</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">legal holds</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">retention, rights</span>
+</div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; font-family: Inter, sans-serif; font-size: 13.5px">
+<span style="flex: 1 1 300px; border-left: 3px solid #A8B5AA; padding: 6px 12px; color: #DCE4DE">Every read is scoped: Platform › Tenant › Marketplace › Client › Vendor</span>
+<span style="flex: 1 1 300px; border-left: 3px solid #A8B5AA; padding: 6px 12px; color: #DCE4DE">Every change is checked by repository rules, hooks and review</span>
+</div>
+</figure>
+<nav aria-label="Patterns" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 10px; font-size: 14.5px">
+<a href="#p1" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Connector facade</a>
+<a href="#p2" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">One hold, every delete</a>
+<a href="#p3" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Erasable audit evidence</a>
+<a href="#p4" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Tenant isolation rules</a>
+<a href="#p5" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Lifecycle-driven state</a>
+<a href="#p6" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Soft delete by rule</a>
+<a href="#p7" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Engineering guardrails</a>
+<a href="#p8" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Coded, translated errors</a>
+<a href="#p9" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Readiness ledger</a>
+</nav>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 80px">
+
+<article id="p1" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Architecture</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">One door into each compliance module</h3>
+<p style="margin: 0 0 12px">Twelve connectors are the only way business code reaches consent, audit, retention, holds and the other compliance modules. Business apps call a connector. They never import a compliance module or touch its tables.</p>
+<p style="margin: 0; color: #3E4A51">That means the modules can change without touching 40 apps, and each cross-cutting rule lives in one place.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px 0; align-items: center">
+<span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Business code</span><span></span><span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Connector</span><span></span><span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Module</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Education</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Consent</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">consent</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Work history</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Audit</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">audit trail</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Organisations</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Lifecycle</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">lifecycles</span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Business code never imports a compliance module directly.</figcaption>
+</figure>
+</article>
+
+<article id="p2" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Privacy</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">One legal hold protects every delete</h3>
+<p style="margin: 0 0 12px">Rights erasure, consent withdrawal, account deletion and deactivation all pass the same legal-hold check before anything destructive runs.</p>
+<p style="margin: 0; color: #3E4A51">A blocked operation writes its own audit event, and the error carries only the entity and hold identifiers. Case references and legal basis never leave the hold record.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Erasure</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Withdrawal</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Deletion</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Deactivation</span>
+</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #4E5A61; font-family: Inter, sans-serif">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px; text-align: center">Rights, retention and consent connectors</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #4E5A61; font-family: Inter, sans-serif">↓</p>
+<div style="background: #244B40; color: #FFFFFF; padding: 11px 10px; text-align: center">Legal-hold check for this entity and tenant</div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border-left: 3px solid #202A31; background: #F5F3EE; padding: 9px 12px"><strong style="font-weight: 500">Hold active</strong><br><span style="color: #3E4A51">blocked, audited, minimal error</span></div>
+<div style="border-left: 3px solid #244B40; background: #F5F3EE; padding: 9px 12px"><strong style="font-weight: 500">No hold</strong><br><span style="color: #3E4A51">destructive step runs</span></div>
+</div>
+</figure>
+</article>
+
+<article id="p3" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Accountability</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Audit evidence that can still be erased</h3>
+<p style="margin: 0 0 12px">Most systems choose between immutable logs and erasable personal data. Here, retention can remove events while keeping their hashes in a gap record, so chain verification still passes across the gap.</p>
+<ul style="margin: 0; padding-left: 20px; color: #3E4A51; font-size: 16px">
+<li style="margin-bottom: 6px">Chains run per entity, so no single row becomes a write bottleneck for the whole platform.</li>
+<li style="margin-bottom: 6px">New fields join the hash only when present, so adding the chain did not invalidate earlier history.</li>
+<li>Events are written after commit, so a rolled-back change leaves no audit row.</li>
+</ul>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Before retention</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E1<br><span style="color: #4E5A61">h1</span></span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E2<br><span style="color: #4E5A61">prev h1</span></span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E3<br><span style="color: #4E5A61">prev h2</span></span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">E4<br><span style="color: #D7DED8">prev h3</span></span>
+</div>
+<p style="margin: 18px 0 10px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">After retention erases E2 and E3</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E1<br><span style="color: #4E5A61">h1</span></span>
+<span style="flex: 2 1 0; min-width: 0; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 8px">Gap record<br><span style="color: #4E5A61">keeps h2, h3</span></span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">E4<br><span style="color: #D7DED8">prev h3</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">The personal data is gone, but you can still prove that nothing else changed.</figcaption>
+</figure>
+</article>
+
+<article id="p4" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Security</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Tenant isolation as enforced rules</h3>
+<p style="margin: 0 0 12px">Two patterns cover every model: a nullable tenant, where an empty tenant means a platform-wide row, and an override chain, where the most specific setting wins. A shared helper replaces hand-written filters.</p>
+<p style="margin: 0; color: #3E4A51">The key rule is that checking permission and filtering data are two separate steps. Knowing that a user belongs to organisation X doesn’t limit which rows a query returns, so the code has to do both. Ten isolation rules are checked in code, including no global querysets, tenant in cache keys and required isolation tests.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Nullable tenant</p>
+<div style="border: 1px solid #D8D2C7; padding: 8px; margin-bottom: 6px">tenant = empty <span style="color: #4E5A61">platform row</span></div>
+<div style="border: 1px solid #D8D2C7; padding: 8px; margin-bottom: 6px">tenant = X <span style="color: #4E5A61">X’s row</span></div>
+<div style="background: #244B40; color: #FFFFFF; padding: 8px">X sees X + platform, never Y</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Override chain</p>
+<div style="border: 1.5px solid #244B40; padding: 7px 8px">Client</div>
+<div style="border: 1.5px solid #A8B5AA; padding: 7px 8px; margin: 4px 0 0 10px">Marketplace</div>
+<div style="border: 1.5px solid #A8B5AA; padding: 7px 8px; margin: 4px 0 0 20px">Tenant</div>
+<div style="border: 1px dashed #4E5A61; padding: 7px 8px; margin: 4px 0 0 30px">Platform default</div>
+</div>
+</div>
+<div style="margin-top: 18px; display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 8px">Request</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1.4 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">Gate<br><span style="color: #4E5A61">member of X?</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1.4 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">Filter<br><span style="color: #D7DED8">rows by tenant</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 8px">Data</span>
+</div>
+</figure>
+</article>
+
+<article id="p5" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Architecture</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">State changes defined as data</h3>
+<p style="margin: 0 0 12px">Which statuses exist, who may move an entity between them, which conditions must hold and what follows are stored as lifecycle definitions instead of being scattered through views. Each definition and status carries privacy and AI flags, such as whether it contains personal data or allows processing.</p>
+<p style="margin: 0; color: #3E4A51">Bringing a new entity under governance means seeding one definition. Each guard’s result is recorded in the audit trail, and versions are created only while an entity is active.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; gap: 6px; align-items: stretch; margin-bottom: 16px">
+<span style="flex: 1 1 0; border: 1.5px solid #202A31; padding: 9px; text-align: center">Draft</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; background: #244B40; color: #FFFFFF; padding: 9px; text-align: center">Active</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; border: 1.5px solid #A8B5AA; padding: 9px; text-align: center">Archived</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">1</span>Check the user’s roles</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">2</span>Evaluate each guard, record the result</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">3</span>Apply the status, run success actions</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; background: #244B40; color: #FFFFFF; padding: 8px 10px"><span style="color: #D7DED8">4</span>Audit event, then version policy</li>
+</ol>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">A failed guard returns a coded error the user can read in their language.</figcaption>
+</figure>
+</article>
+
+<article id="p6" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Accountability</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Soft delete by rule, real erasure on purpose</h3>
+<p style="margin: 0 0 12px">Ordinary deletes mark a record as deleted. Normal queries hide it, while admin, audit and restore paths can still reach it.</p>
+<p style="margin: 0; color: #3E4A51">Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate. So you can always answer the question of who deleted what, and why.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Everyday delete</p>
+<div style="border: 1.5px solid #202A31; padding: 8px">Delete request</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 8px">Marked deleted</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #A8B5AA; padding: 8px">Hidden from queries, kept for audit</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Genuine erasure</p>
+<div style="border: 1.5px solid #202A31; padding: 8px">Erasure plan</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 8px">Hold check, anonymise</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="background: #244B40; color: #FFFFFF; padding: 8px">Certificate and audit event</div>
+</div>
+</div>
+</figure>
+</article>
+
+<article id="p7" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Delivery</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Guardrails that keep 40 apps consistent</h3>
+<p style="margin: 0 0 12px">104 engineering rules in ten areas, from API design and database use to security, translation and tenant isolation, are checked on every commit and push. Some block a change and some only warn, and overriding one needs a written reason.</p>
+<p style="margin: 0; color: #3E4A51">Hooks stop risky git operations, and every change gets an adversarial pre-push review for logic, access and production risk. The same rules apply to people and to AI coding agents.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<li style="border: 1.5px solid #202A31; padding: 9px 10px">Write code <span style="color: #4E5A61">people or AI agents</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Commit <span style="color: #4E5A61">rules on staged lines</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Push <span style="color: #4E5A61">rules on commits, protective hooks</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Pre-push review <span style="color: #4E5A61">standards, logic, access, production</span></li>
+<li style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Merge request</li>
+</ol>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">API</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Architecture</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Business</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Clean code</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Database</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">i18n</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Performance</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Security</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Tenant isolation</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Testing</span>
+</div>
+</figure>
+</article>
+
+<article id="p8" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Internationalisation</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Errors with codes, in the user’s language</h3>
+<p style="margin: 0 0 12px">Every API error has a stable code, an HTTP status and a message template, rendered in the request’s language with English as the fallback.</p>
+<p style="margin: 0; color: #3E4A51">Templates use named placeholders only, so a message edited in the translation admin cannot reach into application objects. Rules block untranslatable text from being added: codes instead of labels, raw dates and numbers, no hard-coded English.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="border: 1.5px solid #202A31; padding: 9px 10px">Service raises a coded error</div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px">Catalogue lookup in the request language<br><span style="color: #4E5A61">not published yet: English template</span></div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<pre style="margin: 0; background: #202A31; color: #F5F3EE; padding: 14px; font-size: 12.5px; white-space: pre-wrap">{ "error": {
+    "code": "…",
+    "message": "…",
+    "params": { … } } }</pre>
+</figure>
+</article>
+
+<article id="p9" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0 24px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Performance</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">A readiness ledger instead of recomputing</h3>
+<p style="margin: 0 0 12px">Before a deal can move forward, many requirements must hold across RFPs, proposals, agreements, timesheets and invoicing. Asking every module on each request was fine for a single entity, but too slow for a transition that has to re-check everything behind it.</p>
+<p style="margin: 0; color: #3E4A51">The ledger stores one verdict per tenant, subject, marketplace and requirement, with who computed it and when it expires. A deal gate reads the verdicts it needs and recomputes only stale ones.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 12px">
+<span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">RFP</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Proposal</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Agreement</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Timesheet</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Invoicing</span>
+</div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓ <span style="font-family: Inter, sans-serif; font-size: 12px">registered checks</span></p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px">Verdict rows<br><span style="color: #4E5A61">tenant · subject · marketplace · requirement</span><br><span style="color: #4E5A61">answer, computed by, expires</span></div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; border: 1.5px solid #244B40; padding: 9px 10px">Demanded set for this deal</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span><span style="flex: 1 1 0; background: #244B40; color: #FFFFFF; padding: 9px 10px">Deal gate</span>
+</div>
+</figure>
+</article>
+
+<p style="margin: 40px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600; max-width: 800px"><a href="#architecture">Previous: Architecture and multi-tenancy</a><a href="#privacy">Next: Privacy engineering</a></p>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Chapters" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Chapters</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
+<li><a href="#summary" style="color: #4E5A61">Executive summary</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Architecture and multi-tenancy</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Engineering patterns</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Privacy engineering</a></li>
+<li><a href="#moderation" style="color: #244B40; font-weight: 600">Moderation and accountability</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisation and files</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit trail</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versioning</a></li>
+<li><a href="#ai" style="color: #4E5A61">Responsible AI</a></li>
+<li><a href="#security" style="color: #4E5A61">Security engineering</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Decisions, limits, lessons</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="moderation" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 4</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Moderation and human accountability</h2>
+<p style="margin: 0 0 24px">AI helps gather and organise evidence. People stay responsible for the sensitive decisions: identity, beneficial ownership and illegal content always go to a human reviewer.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Decision path</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<li style="border: 1.5px solid #202A31; padding: 10px 12px"><span style="color: #4E5A61">1</span><br>Submission</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">2</span><br>Case opened, SLA tracked</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">3</span><br>Risk assessment</li>
+<li style="background: #244B40; color: #FFFFFF; padding: 10px 12px"><span style="color: #D7DED8">4</span><br>Human review, required for sensitive cases</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">5</span><br>Decision with reason code</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">6</span><br>Notification to submitter</li>
+</ol>
+<p style="margin: 22px 0 8px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">AI assistance, separate from the decision</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; padding: 10px 12px; background: #F5F3EE">Evidence gathering</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; padding: 10px 12px; background: #F5F3EE">Confidence, discounted</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; padding: 10px 0; color: #3E4A51">input for the risk assessment and the reviewer; the decision stays with a person</span>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Simplified. Evidence is soft-deleted and never removed outright.</figcaption>
+</figure>
+<p style="margin: 0 0 8px; font-weight: 600; font-size: 15.5px">What the workflow does</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px">
+<li>Request, case and decision lifecycle with SLA tracking</li>
+<li>Reason codes and decision notifications to the submitter</li>
+<li>AI-assisted evidence with discounted confidence</li>
+<li>Mandatory human review for sensitive case types</li>
+<li>Raw evidence saved before any AI step runs</li>
+<li>A failed AI call never blocks a case: it goes to a person, marked as having no AI evidence</li>
+<li>Soft deletion of moderation evidence</li>
+</ul>
+</section>
+
+<section id="protection" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 5</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tokenisation, files and attachment security</h2>
+<p style="margin: 0 0 24px">Tokenisation keeps sensitive values out of everyday tables and screens. Only a controlled, rate-limited path can turn a token back into the value.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Tokenisation vault</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Sensitive value</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Encryption<br><span style="color: #4E5A61">authenticated, versioned keys, rotation</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Token reference</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Controlled detokenisation<br><span style="color: #D7DED8">rate-limited, time-windowed</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Keys are versioned and can be rotated. Tokens are cleaned up as part of rights-request erasure.</figcaption>
+</figure>
+
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Attachment lifecycle</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="flex: 1 1 110px; border: 1.5px solid #202A31; padding: 10px">Upload</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Integrity check</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Party-scoped access</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">DLP scan and moderation</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Storage, unique keys</li>
+<li style="flex: 1 1 110px; background: #244B40; color: #FFFFFF; padding: 10px">Retention, erasure</li>
+</ol>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Every file follows the same path, and every access is logged.</figcaption>
+</figure>
+<p style="margin: 0 0 24px">Files carry some of the most sensitive data in the platform. Unique storage keys, integrity checks on upload, party-scoped access, DLP pattern scanning, a moderation service, raster-only public images and platform-only PDF assets work together, and every access is logged.</p>
+</section>
+
+<section id="audit" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 6</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Audit trail and evidence</h2>
+<p style="margin: 0 0 20px">Application logs say what the system did. The audit trail says who acted, in what role, on whose behalf, what changed and why, inside which tenant, marketplace and company.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Per-entity hash chain</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Event 1<br><span style="color: #4E5A61">hash A</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Event 2<br><span style="color: #4E5A61">prev A, hash B</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Event 3<br><span style="color: #D7DED8">prev B, hash C</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">A cryptographic hash of a canonical payload. Records cannot be updated or deleted through the model. Verification finds altered payloads and broken links. A simplified illustration.</figcaption>
+</figure>
+<details style="border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7; padding: 16px 0; margin-bottom: 20px">
+<summary style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px">How events are written and read</summary>
+<ul style="margin: 14px 0 0; padding-left: 20px; font-size: 15.5px">
+<li>Entity events and operation events are written by a background worker after the database transaction commits, so a rolled-back change leaves no audit record. Callers that need it can persist an event immediately.</li>
+<li>Events hold actor and role, entity and model, before-and-after snapshots, on-behalf-of membership, amendment reason, scope, event type, correlation ID and a structured reason code.</li>
+<li>History and diff endpoints, asynchronous JSON report exports, rights-request extracts, retention candidates and archiving, each checked against the caller’s scope event by event.</li>
+</ul>
+</details>
+</section>
+
+<section id="versioning" style="margin-bottom: 40px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 7</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Business-object versioning</h2>
+<p style="margin: 0 0 24px">Versioning answers a different question from the audit trail: what did this proposal, agreement or timesheet look like at version 3? Each version creation also emits an audit event, so history and accountability stay connected.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">One update, two records</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px">
+<span style="border: 1.5px solid #202A31; padding: 10px 12px">Business object update</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 280px; border-left: 3px solid #A8B5AA; padding: 4px 0 4px 14px">
+<p style="margin: 0 0 6px; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Version snapshot</p>
+<p style="margin: 0; color: #3E4A51">Immutable JSON, version N, branch ID</p>
+
+</div>
+<div style="flex: 1 1 280px; border-left: 3px solid #244B40; padding: 4px 0 4px 14px">
+<p style="margin: 0 0 6px; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Audit event</p>
+<p style="margin: 0; color: #3E4A51">Who, when, why, on whose behalf</p>
+<p style="margin: 8px 0 0; color: #3E4A51">Cryptographic hash, linked to the previous event for the entity</p>
+</div>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Versioning keeps the object’s history, and the audit trail records who is accountable for each change.</figcaption>
+</figure>
+<p style="margin: 0 0 8px; font-weight: 600; font-size: 15.5px">What versioning covers</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px">
+<li>Sequential versions, branches, update drafts and history</li>
+<li>Linked versions across RFP, proposal and service agreement</li>
+<li>Timesheet corrections; statement-of-work snapshots with Merkle-root proof checks</li>
+<li>Holds for legal, dispute, investigation and regulatory reasons, with access checks</li>
+</ul>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="#privacy">Previous: Privacy engineering</a><a href="#ai">Next: Responsible AI</a></p>
+</article>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Chapters" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Chapters</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
+<li><a href="#summary" style="color: #4E5A61">Executive summary</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Architecture and multi-tenancy</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Engineering patterns</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Privacy engineering</a></li>
+<li><a href="#moderation" style="color: #4E5A61">Moderation and accountability</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisation and files</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit trail</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versioning</a></li>
+<li><a href="#ai" style="color: #244B40; font-weight: 600">Responsible AI</a></li>
+<li><a href="#security" style="color: #4E5A61">Security engineering</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Decisions and lessons</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="ai" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 8</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Responsible AI and EU AI Act readiness</h2>
+<p style="margin: 0 0 24px">Where AI assists, the platform records it, shows it, and puts a person in charge of the outcome. The data model carries the flags that make this enforceable, and permissions use them to decide who sees what.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">AI-assisted work with human oversight</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="flex: 1 1 130px; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 12px">AI-assisted output<br><span style="color: #4E5A61">text, translation, evidence</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #244B40; padding: 12px">Record flagged<br><span style="color: #4E5A61">AI-assisted, automated decision, high-risk</span></li>
+<li style="flex: 1 1 130px; background: #244B40; color: #FFFFFF; padding: 12px">Human review<br><span style="color: #D7DED8">required by the flags</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #244B40; padding: 12px">Disclosure shown<br><span style="color: #4E5A61">AI-assisted, human reviewed</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #202A31; padding: 12px">Decision<br><span style="color: #4E5A61">owned by a person</span></li>
+</ol>
+<div style="margin-top: 12px; border-top: 1.5px solid #A8B5AA; padding-top: 10px; color: #3E4A51">RBAC and menu permissions filter AI-related features by these flags</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Dashed: the AI step. Solid: what the platform enforces around it. Machine translation follows the same review rule, set out in the internationalisation specification.</figcaption>
+</figure>
+<p style="margin: 0 0 18px">Flags and disclosure are the technical foundation. Classifying each AI system and settling provider and deployer roles is organisational work that builds on them.</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 15px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 6px">EU AI Act application dates</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 8px 14px 10px 0; font-weight: 600">From</th><th scope="col" style="padding: 8px 0 10px; font-weight: 600">What applies</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2 Feb 2025</td><td style="padding: 11px 0">Prohibited practices and AI literacy</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2 Aug 2025</td><td style="padding: 11px 0">General-purpose AI models</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2 Aug 2026</td><td style="padding: 11px 0">Transparency obligations (Article 50)</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2 Dec 2027</td><td style="padding: 11px 0">High-risk systems listed in Annex III</td></tr>
+<tr><td style="padding: 11px 14px 11px 0; white-space: nowrap">2 Aug 2028</td><td style="padding: 11px 0">High-risk systems under Annex I product law</td></tr>
+</tbody>
+</table>
+<p style="margin: 10px 0 0; font-size: 14px; color: #4E5A61">As amended by the Digital Omnibus on AI, Regulation (EU) 2026/1744. Checked December 2026.</p>
+</section>
+
+<section id="security" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 9</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Security engineering and ISO/IEC 27001 readiness</h2>
+<p style="margin: 0 0 24px">Security work ran on three levels: how code is written and shipped, how the running platform defends itself, and the operational evidence an auditor would ask for.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">From commit to production</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Developer<br><span style="color: #4E5A61">AI coding rules</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Commit and push hooks</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">CI<br><span style="color: #4E5A61">secret scanning</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Build</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Production</span>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">SSRF protection in PDF rendering</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Invitation rate limits, IP allowlist</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Redis timeouts</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">PII scrubbing in error monitoring</span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Top row: guardrails on the way to production. Lower row: protections in the running platform.</figcaption>
+</figure>
+<dl style="margin: 0; border-top: 1px solid #202A31; font-size: 16px">
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Pipeline review</dt><dd style="margin: 0; color: #3E4A51">A security review of the delivery pipeline, with a prioritised plan for test, quality, dependency, static-analysis and supply-chain gates</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Operational evidence</dt><dd style="margin: 0; color: #3E4A51">Named infrastructure accounts, staff and contractor offboarding, documented log retention, protection against log changes, health checks and handover documents</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Developer guardrails</dt><dd style="margin: 0; color: #3E4A51">Repository rules for people and AI coding agents, enforced by hooks before code leaves a laptop</dd></div>
+</dl>
+
+</section>
+
+<section id="lessons" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Chapter 10</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Engineering decisions and lessons</h2>
+<p style="margin: 0 0 24px">Writing the code was rarely the hard part. Deciding where each rule should live, so that no feature could get around it, took much more thought.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Consent, retention and erasure as one lifecycle</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Consent given<br><span style="color: #4E5A61">registration, seat, campaign</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Processing<br><span style="color: #4E5A61">restriction checked first</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Withdrawal or retention end</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Legal-hold check</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Erasure plan<br><span style="color: #D7DED8">anonymise, certify, audit</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Consent is more than a checkbox at sign-up. It stays attached to the data until the data is deleted.</figcaption>
+</figure>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Turn each legal requirement into a state the system can check</dt><dd style="margin: 0; color: #3E4A51">A right becomes a request with states, a deadline and an owner. A restriction becomes one service that every processing path asks before it runs.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Scope compliance records like business data</dt><dd style="margin: 0; color: #3E4A51">Rights requests, consents, holds and audit events use the same tenant boundaries as everything else, so isolation does not depend on each new feature.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Lock before you delete</dt><dd style="margin: 0; color: #3E4A51">Erasure and legal holds take an atomic lock, so a hold placed a moment earlier is never missed.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Keep personal data out of the tools that watch the system</dt><dd style="margin: 0; color: #3E4A51">Error monitoring and visitor logs are scrubbed, because observability is also a place where personal data leaks.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">AI metadata is where governance starts</dt><dd style="margin: 0; color: #3E4A51">The flags make oversight enforceable in code. Classification and risk management are built on top of them.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Technical controls and a management system are different things</dt><dd style="margin: 0; color: #3E4A51">Pipelines and guardrails produce evidence. Deciding which risks matter, and who owns them, is a management decision.</dd></div>
+</dl>
+</section>
+
+<section style="margin-bottom: 64px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">My responsibilities</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li style="margin-bottom: 6px">Technical direction as Chief Technology Officer</li>
+<li style="margin-bottom: 6px">End-to-end architecture and the tenant model</li>
+<li style="margin-bottom: 6px">Design and implementation lead for the compliance capabilities</li>
+<li style="margin-bottom: 6px">Leading and mentoring the engineering team</li>
+<li>Roadmap with product stakeholders; engineering hiring</li>
+</ul>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Technologies</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #244B40">Python, Django 5.2, DRF, PostgreSQL, Redis, Celery, RabbitMQ, AWS, Docker, JWT, RBAC, applied cryptography, Sentry, GitLab CI</p>
+</div>
+</section>
+
+<section style="padding: 32px 0 0; border-top: 1px solid #202A31">
+<h2 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px">Conclusion</h2>
+<p style="margin: 0 0 28px; font-size: 19px; color: #3E4A51">On a system like this, much of the work is designing the controls, watching how they behave in production and making accountability part of the architecture. If you need regulatory or security requirements turned into software that actually enforces them, that’s the work I can help with.</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="#versioning">Previous: Versioning</a><a href="{{ url('') }}#work">All case studies</a></p>
+</section>
+</article>
+</div>
+
+<section style="background: #244B40; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px">Regulation reaching your product?</h2>
+<p style="margin: 0; color: #DCE4DE">Start with a fixed-scope architecture assessment of your privacy, access and audit design, typically one to two weeks.</p>
+</div>
+<a href="{{ url('contact/') }}" style="background: #F5F3EE; color: #244B40; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 3px">Discuss a project</a>
+</div>
+</section>

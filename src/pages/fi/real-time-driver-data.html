@@ -1,0 +1,95 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 40px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('', lang='fi') }}#work">Tapauskuvaukset</a> <span style="color: #4E5A61">/ Reaaliaikainen data AWS:ssä</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 17ch">Reaaliaikaisen kuljettajadatan vastaanotto AWS:ssä</h1>
+<p style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 22px; color: #3E4A51; max-width: 36em">Serverless-putki, joka ottaa vastaan jatkuvan ajotapahtumien virran, tarkistaa ja rikastaa tapahtumat ja välittää ne eteenpäin muille palveluille ilman, että dataa katoaa tai sen järjestys sekoittuu.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7">
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Konteksti</dt><dd style="margin: 0; font-weight: 500">Data ja analytiikka, kuljettajadata</dd></div>
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Roolini</dt><dd style="margin: 0; font-weight: 500">Senior software engineer, AWS-arkkitehtuuri</dd></div>
+<div style="flex: 1 1 360px; padding: 16px 0"><dt style="font-size: 14px; color: #4E5A61">Keskeiset palvelut</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">API Gateway, Lambda, Kinesis, SQS, ECS, Aurora PostgreSQL</dd></div>
+</dl>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 56px">
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 36px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px">
+<p style="margin: 0 0 24px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px">Putken arkkitehtuuri</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch">
+<div style="padding: 0 10px 0 0"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Lähteet</p><div style="border: 1.5px solid #202A31; padding: 12px">Kuljettajien laitteet ja sovellukset<br><span style="color: #4E5A61">matkat, sijainti, nopeus, tapahtumat</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Vastaanotto</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">API Gateway<br><span style="color: #4E5A61">tunnistus, rajoitus</span></div><div style="border: 1.5px solid #244B40; padding: 12px">Lambda<br><span style="color: #4E5A61">tarkistus, normalisointi</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Virta</p><div style="background: #244B40; color: #FFFFFF; padding: 12px; height: calc(100% - 28px); box-sizing: border-box">Kinesis Data Streams<br><span style="color: #D7DED8">osioitu kuljettajittain, järjestetty, toistettavissa</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Käsittely</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">Lambda-kuluttajat<br><span style="color: #4E5A61">rikastus, koostaminen</span></div><div style="border: 1.5px solid #244B40; padding: 12px">SQS-jonot<br><span style="color: #4E5A61">puskuri kuluttajaa kohden, dead-letter-jono</span></div></div>
+<div style="padding: 0 0 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Tarjoilu</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">ECS-palvelut<br><span style="color: #4E5A61">Python-rajapinnat</span></div><div style="border: 1.5px solid #202A31; padding: 12px">Aurora PostgreSQL<br><span style="color: #4E5A61">matka- ja kuljettajatiedot</span></div></div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">CloudWatch-mittarit ja -hälytykset</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">IAM: vähimmät oikeudet funktiota kohden</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Salaus siirrossa ja levossa</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Uusintayritykset ja idempotentit kirjoitukset</span>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Data kulkee vasemmalta oikealle. Jokainen vaihe voi skaalautua ja vikaantua omillaan pysäyttämättä muita.</figcaption>
+</figure>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<nav aria-label="Tällä sivulla" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Tällä sivulla</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li><a href="#problem" style="color: #244B40; font-weight: 600">Ongelma</a></li>
+<li><a href="#design" style="color: #4E5A61">Miten putki toimii</a></li>
+<li><a href="#decisions" style="color: #4E5A61">Tekniset päätökset</a></li>
+<li><a href="#reliability" style="color: #4E5A61">Luotettavuus ja ylläpito</a></li>
+<li><a href="#role" style="color: #4E5A61">Roolini ja teknologiat</a></li>
+</ol>
+</nav>
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+<section id="problem" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Ongelma</h2>
+<p style="margin: 0 0 14px">Ajodataa tulee jatkuvana virtana monesta laitteesta yhtä aikaa. Se pitää ottaa vastaan nopeasti, tarkistaa, järjestää kuljettajittain ja saattaa analytiikan ja tuotepalveluiden käyttöön usein sekunneissa.</p>
+<p style="margin: 0">Suoraan tietokantaan kirjoittava pyyntö–vastaus-rajapinta sitoisi vastaanoton nopeuden hitaimpaan jatkojärjestelmään, ja dataa katoaisi aina, kun jokin pettää.</p>
+</section>
+
+<section id="design" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Miten putki toimii</h2>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #202A31">
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">1</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Vastaanotto</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">API Gateway tunnistaa laitteet ja rajoittaa niiden pyyntöjä. Lambda-funktio tarkistaa jokaisen viestin ja muuntaa sen yhteen tapahtumamuotoon.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">2</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Virta</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">Tapahtumat menevät Kinesikseen kuljettajan mukaan avainnettuina, joten kunkin kuljettajan tapahtumat pysyvät järjestyksessä ja ne voi toistaa.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">3</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Käsittely</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">Lambda-kuluttajat lukevat tapahtumia erissä, rikastavat ja koostavat ne ja julkaisevat työt SQS-jonoihin kullekin jatkopalvelulle.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">4</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Tarjoilu</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">ECS:ssä toimivat Python-palvelut hakevat työt jonoista ja tallentavat matka- ja kuljettajatiedot Aurora PostgreSQL:ään rajapintoja ja raportointia varten.</p></div></li>
+</ol>
+</section>
+
+<section id="decisions" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Tekniset päätökset</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Kinesis virralle, SQS töille</dt><dd style="margin: 0; color: #3E4A51">Kinesis pitää kunkin kuljettajan tapahtumat järjestyksessä ja antaa kuluttajien toistaa ne. SQS antaa jokaiselle jatkopalvelulle oman puskurin ja uusintakäytännön.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Tarkistus heti alussa</dt><dd style="margin: 0; color: #3E4A51">Virheelliset viestit hylätään ennen kuin ne pääsevät virtaan, joten jokainen kuluttaja voi luottaa tietomuotoon.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Idempotentit kirjoitukset</dt><dd style="margin: 0; color: #3E4A51">Virrat ja jonot toimittavat viestin vähintään kerran, joten jokainen kirjoitus on avainnettu niin, ettei kahdesti saapuva tapahtuma aiheuta ongelmia.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Serverless vaihtelevaan kuormaan</dt><dd style="margin: 0; color: #3E4A51">Lambda hoitaa ryöppyävän vastaanoton. Tasainen, tilallinen työ ajetaan ECS:ssä, jossa se on edullisempaa ja helpompaa ylläpitää.</dd></div>
+</dl>
+</section>
+
+<section id="reliability" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Luotettavuus ja ylläpito</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Dead-letter-jonot keräävät toistuvasti epäonnistuvat tapahtumat, joten yksi virheellinen tietue ei koskaan pysäytä virtaa.</li>
+<li style="margin-bottom: 8px">CloudWatch seuraa virran viivettä, virhemääriä ja jonojen pituutta, ja hälytykset tulevat ennen kuin jonot kasvavat.</li>
+<li>Jokaisella funktiolla ja palvelulla on vain tarvitsemansa IAM-oikeudet.</li>
+</ul>
+</section>
+
+<section id="role" style="margin-bottom: 40px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Roolini</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li style="margin-bottom: 6px">Vastasin palveluiden AWS-arkkitehtuurista</li>
+<li style="margin-bottom: 6px">Rakensin vastaanotto- ja käsittelyfunktiot Pythonilla</li>
+<li>Välimuisti- ja indeksointityö, joka piti rajapintojen vasteajat alle sekunnissa</li>
+</ul>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Teknologiat</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #244B40">Python, FastAPI, Flask, AWS API Gateway, Lambda, Kinesis, SQS, ECS, Aurora PostgreSQL, CloudWatch, IAM</p>
+</div>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="{{ url('', lang='fi') }}#work">Kaikki tapauskuvaukset</a><a href="{{ url('contact/', lang='fi') }}">Keskustellaan dataputkesta</a></p>
+</article>
+</div>

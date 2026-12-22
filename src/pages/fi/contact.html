@@ -1,0 +1,66 @@
+<div class="contact">
+<div class="contact__main">
+<h1>Kerro projektistasi</h1>
+<p class="intro">Lyhyt kuvaus kolmessa vaiheessa. Valinnaiset kentät on merkitty. Vastaan yhden arkipäivän kuluessa.</p>
+<noscript><p class="alert">Selaimesi JavaScript on pois päältä, joten kaikki kolme vaihetta näytetään kerralla.</p></noscript>
+<form id="brief" method="POST" action="{% if site.form_provider == 'forminit' %}https://forminit.com/f/{{ site.forminit_form_id }}{% else %}https://formsubmit.co/{{ site.email }}{% endif %}" data-endpoint="{% if site.form_provider == 'forminit' %}https://forminit.com/f/{{ site.forminit_form_id }}{% else %}{{ site.form_endpoint }}{% endif %}" data-provider="{{ site.form_provider }}" data-mail="{{ site.email }}" data-lang="fi" novalidate
+ data-step-names="Projekti|Laajuus ja aikataulu|Yhteystietosi" data-step-text="Vaihe {n}/3: {name}">
+<div class="progress" data-js-only hidden><p id="step-text" aria-live="polite"></p><div class="progress__bars" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
+<div id="errors" class="alert" role="alert" hidden></div>
+<input type="hidden" name="_subject" value="New project enquiry">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="reference" value="">
+<label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+
+<section data-step="1">
+<fieldset><legend>Millaista osaamista tarvitset?</legend><p class="hint">Valitse yksi tai useampi.</p><div class="choices"><label class="choice"><input type="checkbox" name="expertise" value="Backend-kehitys" checked><span>Backend-kehitys</span></label><label class="choice"><input type="checkbox" name="expertise" value="SaaS-arkkitehtuuri"><span>SaaS-arkkitehtuuri</span></label><label class="choice"><input type="checkbox" name="expertise" value="Tekoälyintegraatio"><span>Tekoälyintegraatio</span></label><label class="choice"><input type="checkbox" name="expertise" value="AI-first-kehitystyötapa"><span>AI-first-kehitystyötapa</span></label><label class="choice"><input type="checkbox" name="expertise" value="Tietoturva ja vaatimustenmukaisuus"><span>Tietoturva ja vaatimustenmukaisuus</span></label><label class="choice"><input type="checkbox" name="expertise" value="Arkkitehtuuriarviointi"><span>Arkkitehtuuriarviointi</span></label><label class="choice"><input type="checkbox" name="expertise" value="Tekninen johtaminen"><span>Tekninen johtaminen</span></label></div></fieldset>
+<fieldset><legend>Onko kyse uudesta kehityksestä vai modernisoinnista?</legend><div class="choices"><label class="choice"><input type="radio" name="stage" value="Uusi kehitys"><span>Uusi kehitys</span></label><label class="choice"><input type="radio" name="stage" value="Olemassa olevan järjestelmän modernisointi" checked><span>Olemassa olevan järjestelmän modernisointi</span></label><label class="choice"><input type="radio" name="stage" value="Olemassa olevan tuotteen laajentaminen"><span>Olemassa olevan tuotteen laajentaminen</span></label><label class="choice"><input type="radio" name="stage" value="En ole vielä varma"><span>En ole vielä varma</span></label></div></fieldset>
+<div class="actions" data-js-only hidden><button type="button" class="btn" data-next>Seuraava: laajuus ja aikataulu</button></div>
+</section>
+
+<section data-step="2">
+<div class="fields">
+<label class="field" style="flex-basis:100%">Mitä pitää rakentaa tai parantaa? <span class="help" id="desc-help">Muutama lause riittää: liiketoiminnan tavoite, kyseinen järjestelmä ja mikä ei nyt toimi.</span>
+<textarea name="description" rows="5" required minlength="10" aria-describedby="desc-help desc-err"></textarea>
+<span class="error" id="desc-err" hidden></span></label>
+<label class="field">Yhteistyömalli <span class="opt">Valinnainen</span><select name="engagement"><option value="">En ole vielä varma</option><option>Kartoituspuhelu</option><option>Tuntiperusteinen konsultointi</option><option>Kiinteä projekti</option><option>Kuukausisopimus</option><option>Arkkitehtuuriarviointi</option><option>Tekninen johtaminen</option></select></label>
+<label class="field">Työskentelytapa <span class="opt">Valinnainen</span><select name="way_of_working"><option value="">En ole vielä varma</option><option>Etänä</option><option>Paikan päällä pääkaupunkiseudulla</option><option>Hybridi</option></select></label>
+<label class="field">Toivottu aloitus <span class="opt">Valinnainen</span><select name="start"><option value="">En ole vielä varma</option><option>Mahdollisimman pian</option><option>Kuukauden sisällä</option><option>1–3 kuukauden kuluttua</option><option>Myöhemmin</option></select></label>
+<label class="field">Arvioitu kesto <span class="opt">Valinnainen</span><select name="duration"><option value="">En ole vielä varma</option><option>Alle kuukausi</option><option>1–3 kuukautta</option><option>3–6 kuukautta</option><option>Yli 6 kuukautta</option></select></label>
+<label class="field">Budjetti <span class="opt">Valinnainen</span><select name="budget"><option value="">En ole vielä varma</option><option>Alle 5 000 €</option><option>5 000–15 000 €</option><option>15 000–50 000 €</option><option>Yli 50 000 €</option></select></label>
+</div>
+<div class="actions" data-js-only hidden><button type="button" class="btn btn--ghost" data-prev>Edellinen</button><button type="button" class="btn" data-next>Seuraava: yhteystiedot</button></div>
+</section>
+
+<section data-step="3">
+<div class="fields">
+<label class="field">Nimi<input type="text" name="name" autocomplete="name" required aria-describedby="name-err"><span class="error" id="name-err" hidden></span></label>
+<label class="field">Yritys <span class="opt">Valinnainen</span><input type="text" name="company" autocomplete="organization"></label>
+<label class="field">Työsähköposti<input type="email" name="email" autocomplete="email" required aria-describedby="email-err"><span class="error" id="email-err" hidden></span></label>
+<label class="field">Puhelin <span class="opt">Valinnainen</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label class="field" style="flex-basis:100%">Maa <span class="opt">Valinnainen</span><input type="text" name="country" autocomplete="country-name" value="Suomi"></label>
+</div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required aria-describedby="consent-err"><span>Hyväksyn, että tietojani käytetään tähän yhteydenottoon vastaamiseen <a href="{{ url('privacy/', lang='fi') }}">tietosuojaselosteen</a> mukaisesti. Tietoja ei käytetä markkinointiin.</span></label>
+<span class="error" id="consent-err" hidden></span>
+<div class="actions"><button type="button" class="btn btn--ghost" data-prev data-js-only hidden>Edellinen</button><button type="submit" class="btn" id="send">Lähetä yhteydenotto</button></div>
+</section>
+</form>
+<div class="done" id="done" role="status" hidden tabindex="-1">
+<h2>Kiitos, viestisi on matkalla</h2>
+<p>Vastaan yhden arkipäivän kuluessa. Säilytä tämä viite, jos otat yhteyttä asiaan liittyen.</p>
+<p class="ref" id="ref"></p>
+<p><button type="button" class="btn btn--ghost" id="again">Aloita uusi yhteydenotto</button></p>
+</div>
+</div>
+<aside class="contact__aside" aria-label="Haluatko ottaa yhteyttä suoraan?">
+<h2>Haluatko ottaa yhteyttä suoraan?</h2>
+<dl class="card">
+<div><dt>Sähköposti</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+<div><dt>Puhelin</dt><dd><a href="tel:{{ site.phone }}">{{ site.phone_display }}</a></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="{{ site.linkedin }}">neha-pandey-dev</a></dd></div>
+<div><dt>Missä työskentelen</dt><dd>{{ site.city }}, Suomi. Paikan päällä Helsingissä, Espoossa ja Vantaalla; etänä koko Eurooppa.</dd></div>
+</dl>
+<p class="small">Jos haluat puhelun, valitse vaiheessa 2 ”Kartoituspuhelu”, niin ehdotan aikoja 30 minuutin videotapaamiselle.</p>
+</aside>
+</div>

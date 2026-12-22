@@ -1,0 +1,22 @@
+<div class="prose">
+<h1>Privacy notice</h1>
+<p class="lead">This notice explains what happens to personal data you send through this website. Last updated 22 December 2026.</p>
+<h2>Who is responsible</h2>
+<p>Neha Pandey, independent technology consultant, {{ site.city }}, Finland. Contact: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, <a href="tel:{{ site.phone }}">{{ site.phone_display }}</a>.</p>
+<h2>What I collect</h2>
+<p>Only what you enter in the project brief or send me by email or phone: your name, email address, and optionally your company, phone number and country, together with the details of your project. The website itself uses no cookies, analytics or tracking, and its fonts are served from this site, not from a third party.</p>
+<p>While you fill in the brief, your answers are saved in your own browser so they are not lost if you leave the page. They stay on your device and are removed when the enquiry is sent. You can also clear them by clearing your browser’s site data.</p>
+<h2>Why, and on what basis</h2>
+<p>To answer your enquiry and, if we decide to work together, to take steps before a contract (GDPR Article 6(1)(b)), based on the consent you give when you send the form. Your details are not used for marketing and are not sold or shared for any other purpose.</p>
+<h2>Who processes it</h2>
+<ul>
+{% if site.form_provider == 'forminit' %}<li>Forminit (forminit.com) receives the form, stores it on servers in Ireland in the EU and notifies me by email.</li>{% else %}<li>FormSubmit (formsubmit.co) receives the form and forwards it to my email.</li>{% endif %}
+<li>Google (Gmail) stores the email in my mailbox.</li>
+<li>GitHub (GitHub Pages) hosts the website and may record technical request data, such as IP addresses, for security.</li>
+</ul>
+<p>{% if site.form_provider == 'forminit' %}Form submissions are stored in the EU. Google and GitHub may process data outside the EU and EEA.{% else %}These providers may process data outside the EU and EEA.{% endif %}</p>
+<h2>How long it is kept</h2>
+<p>If we do not start working together, I delete the enquiry within 12 months. If we do, it is kept for as long as the engagement and the related accounting obligations require.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your data, restrict or object to its use, or withdraw your consent at any time by emailing <a href="mailto:{{ site.email }}">{{ site.email }}</a>. You can also complain to the Finnish Data Protection Ombudsman at <a href="https://tietosuoja.fi/en">tietosuoja.fi</a>.</p>
+</div>

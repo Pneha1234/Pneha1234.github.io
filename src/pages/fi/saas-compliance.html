@@ -1,0 +1,687 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 48px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('', lang='fi') }}#work">Tapauskuvaukset</a> <span style="color: #4E5A61">/ Vaatimustenmukaisuuden tekninen toteutus</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 17ch">Sääntelyvaatimukset osaksi monivuokralaista SaaS-alustaa</h1>
+<p style="margin: 0 0 36px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 24px; color: #3E4A51">Tietosuojan tekninen toteutus, tekoälyn hallinta ja tietoturva</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7">
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Alusta</dt><dd style="margin: 0; font-weight: 500">Eurooppalainen B2B-alusta freelancereiden hallintaan</dd></div>
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Roolini</dt><dd style="margin: 0; font-weight: 500">Teknologiajohtaja (CTO) ja tekninen arkkitehti</dd></div>
+<div style="flex: 1 1 180px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Ajanjakso</dt><dd style="margin: 0; font-weight: 500">2025–</dd></div>
+<div style="flex: 1 1 280px; padding: 16px 0"><dt style="font-size: 14px; color: #4E5A61">Keskeinen teknologia</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">Django 5.2, DRF, PostgreSQL, Celery, RabbitMQ</dd></div>
+</dl>
+<p style="margin: 24px 0 0; padding: 16px 20px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51; max-width: 60em"><strong style="font-weight: 600; color: #202A31">Miten tätä tapauskuvausta kannattaa lukea.</strong> Kuvaus käsittelee teknistä työtä: alustaan rakennettuja työnkulkuja, datakontrolleja ja tietoturvatoimia. Ohjelmisto tukee vaatimustenmukaisuutta, mutta se on vain yksi osa sitä organisaation ja juridisen työn rinnalla.</p>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Luvut" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Luvut</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px; color: #4E5A61">
+<li><a href="#summary" style="color: #244B40; font-weight: 600">Tiivistelmä</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Arkkitehtuuri ja monivuokralaisuus</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Tekniset mallit</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Tietosuojan tekninen toteutus</a></li>
+<li><a href="#moderation" style="color: #4E5A61">Moderointi ja vastuu</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisointi ja tiedostot</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit-loki</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versiointi</a></li>
+<li><a href="#ai" style="color: #4E5A61">Vastuullinen tekoäly</a></li>
+<li><a href="#security" style="color: #4E5A61">Tietoturvan tekninen toteutus</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Päätökset, rajat, opit</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="summary" style="margin-bottom: 72px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tiivistelmä</h2>
+<p style="margin: 0 0 16px">Alustalla yritykset, välittäjät ja markkinapaikat tekevät yhteistyötä freelancereiden kanssa eri puolilla Eurooppaa. Se säilyttää henkilötietoja, suostumuksia, arviointeja, sopimuksia ja liiketoimia monelle organisaatiolle yhtä aikaa, ja jokainen organisaatio saa nähdä vain omansa.</p>
+<p style="margin: 0 0 16px">Sääntelyä ei täytetä tietosuojaselosteella ja muutamalla tietokantalipulla. Oikeuspyynnöt vaativat varmennuksen ja tarkistuksen. Poistojen pitää huomioida oikeudelliset säilytysvelvoitteet. Audit-tietojen pitää näyttää, kuka teki mitä ja kenen puolesta. Tekoälyn avulle tarvitaan ihmisen vastuu.</p>
+<p style="margin: 0 0 28px">Suunnittelin ja johdin teknisen työn, joka muuttaa nämä vaatimukset sovelluksen toiminnaksi. Alla olevat luvut näyttävät miten, alue kerrallaan.</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 15.5px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 12px">Mitä rakennettiin, alueittain</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 0 16px 10px 0; font-weight: 600">Alue</th><th scope="col" style="padding: 0 0 10px; font-weight: 600">Tekninen työ</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Tietosuojan tekninen toteutus</th><td style="padding: 13px 0; color: #3E4A51">Oikeuspyyntöjen työnkulut, oikeudelliset säilytysvelvoitteet, suostumukset, säilytysajat, peittäminen</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Moderointi</th><td style="padding: 13px 0; color: #3E4A51">Tapausten elinkaari, tekoälyavusteinen näyttö ja ihmisen päätökset</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Tietojen suojaus</th><td style="padding: 13px 0; color: #3E4A51">Tokenisointiholvi, rajattu tiedostojen käyttö, DLP-skannaus</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Audit-loki</th><td style="padding: 13px 0; color: #3E4A51">Jäsennellyt, rajatut tapahtumat peukaloinnin paljastavassa tiivisteketjussa</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Versiointi</th><td style="padding: 13px 0; color: #3E4A51">Tilannekuvat, haarat ja säilytykset keskeisille liiketoiminta-asiakirjoille</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Vastuullinen tekoäly</th><td style="padding: 13px 0; color: #3E4A51">Tekoälyn käytön ilmoittaminen, ihmisen tarkistusvaatimukset, tekoälyn huomioivat käyttöoikeudet</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Tietoturvan tekninen toteutus</th><td style="padding: 13px 0; color: #3E4A51">Salaisuuksien skannaus, SSRF-suojaus, pyyntörajoitukset, kehittäjien suojaukset</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="architecture" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 1</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Arkkitehtuuri ja monivuokralaisuus</h2>
+<p style="margin: 0 0 24px">Vuokralaisten eristys on yhtä aikaa ohjelmistoarkkitehtuurin ja tietosuojan vaatimus. Jos vuokralainen pystyy lukemaan toisen oikeuspyynnön, suostumuksen tai audit-historian, kyse on sekä virheestä että henkilötietojen paljastumisesta. Siksi jokainen vaatimustenmukaisuuteen liittyvä tieto rajataan samalla tavalla kuin liiketoimintadata.</p>
+
+<figure style="margin: 0 0 20px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 12px">Pyyntö<br><span style="color: #4E5A61">JWT-tunnistautuminen</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Rajauksen ratkaisu<br><span style="color: #4E5A61">Alusta › Vuokralainen › Markkinapaikka › Yritys › Toimittaja</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Oikeuksien tarkistus<br><span style="color: #4E5A61">RBAC, rajattu tasoittain</span></div>
+<div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
+<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django-sovellukset<br><span style="color: #D7DED8">yli 40, rajatut kyselyt</span></div>
+</div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 2 1 380px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
+<p style="margin: 0 0 10px; font-size: 13.5px; color: #4E5A61">Vuokralaiskohtaiset vaatimustenmukaisuustiedot</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Oikeuspyynnöt</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Suostumukset</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Oikeudelliset säilytykset</span><span style="border: 1px solid #244B40; padding: 6px 10px; background: #F5F3EE">Audit-tapahtumat</span>
+</div>
+</div>
+<div style="flex: 1 1 220px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
+<p style="margin: 0 0 10px; font-size: 13.5px; color: #4E5A61">Taustaprosessit</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">Celery + RabbitMQ: kutsut, säilytysajat, oikeuspyynnöt</p>
+</div>
+</div>
+<figcaption style="margin-top: 18px; font-size: 14px; color: #4E5A61">Yksinkertaistettu. Jokainen pyyntö ratkaistaan yhteen rajaukseen, jota sekä oikeuksien tarkistus että jokainen kysely käyttävät.</figcaption>
+</figure>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #D8D2C7; font-size: 16px">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Vuokralaiskohtaiset oikeuspyynnöt, suostumukset, oikeudelliset säilytykset ja audit-tapahtumat</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Käyttäjät eivät voi käsitellä toisen vuokralaisen tietoja</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Virheilmoitukset, jotka eivät paljasta muiden vuokralaisten tietoja</span></li>
+</ul>
+</section>
+
+<section id="privacy" style="margin-bottom: 40px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 3</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tietosuojan tekninen toteutus ja GDPR-työnkulut</h2>
+<p style="margin: 0 0 24px">Rekisteröidyn pyynnön käsittely vaatii enemmän kuin rivien poistamista. Jokainen pyyntö kulkee varmennuksen, tarkistuksen ja toteutuksen läpi, ja sen määräaikaa seurataan ensimmäisestä päivästä.</p>
+
+<figure style="margin: 0 0 32px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px">
+<p style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Oikeuspyynnön elinkaari</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<li style="flex: 1 1 120px; border: 1.5px solid #202A31; padding: 12px"><span style="color: #4E5A61">1</span><br>Pyynnön jättäminen</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">2</span><br>Henkilöllisyyden varmennus</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">3</span><br>Moderaattorin tarkistus</li>
+<li style="flex: 1 1 120px; border: 1.5px solid #244B40; padding: 12px"><span style="color: #4E5A61">4</span><br>Toteutus oikeuden mukaan</li>
+<li style="flex: 1 1 120px; background: #244B40; color: #FFFFFF; padding: 12px"><span style="color: #D7DED8">5</span><br>Vienti tai valmistuminen</li>
+</ol>
+<div style="margin-top: 12px; border: 1px dashed #A8B5AA; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #3E4A51">Määräaikaa seurataan kaikissa vaiheissa, ja jatkoajat käsitellään tarvittaessa</div>
+<figcaption style="margin-top: 16px; font-size: 14px; color: #4E5A61">Jokainen vaihe kirjataan vuokralaiskohtaisena audit-tapahtumana.</figcaption>
+</figure>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 32px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 12px">Mitä rakennettiin kullekin oikeudelle</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 0 14px 10px 0; font-weight: 600">GDPR-artikla</th><th scope="col" style="padding: 0 0 10px; font-weight: 600">Mitä rakennettiin</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">15 ja 20 art.<br><span style="font-weight: 400; color: #4E5A61">Pääsy tietoihin, siirrettävyys</span></th><td style="padding: 13px 0; vertical-align: top">Tieto- ja siirtopaketit, jotka voi viedä useassa muodossa</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">16 art.<br><span style="font-weight: 400; color: #4E5A61">Oikaisu</span></th><td style="padding: 13px 0; vertical-align: top">Oikaisurekisteri, joka kirjaa jokaisen korjauspyynnön</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">17 art.<br><span style="font-weight: 400; color: #4E5A61">Poistaminen</span></th><td style="padding: 13px 0; vertical-align: top">Tallennetut poistosuunnitelmat, kenttien anonymisointi, säilytysaikojen integraatio, poistotodistukset ja säilytysvelvoitteiden tarkistus</td></tr>
+<tr><th scope="row" style="text-align: left; padding: 13px 14px 13px 0; font-weight: 500; vertical-align: top">18 art.<br><span style="font-weight: 400; color: #4E5A61">Käsittelyn rajoittaminen</span></th><td style="padding: 13px 0; vertical-align: top">Rajoitustiedot ja yksi keskitetty rajoituspalvelu, joka estää automaattisen käsittelyn kaikilla poluilla</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 22px">Oikeudelliset säilytykset ennen poistoa</h3>
+<p style="margin: 0 0 18px">17 artiklan 3 kohdan e alakohta sallii oikeusvaateisiin tarvittavien tietojen säilyttämisen. Alustassa voimassa oleva oikeudellinen säilytys estää poiston, eivätkä tarkistus ja poisto voi kilpailla keskenään.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Poistopyyntö</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Atominen lukitus</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Onko tällä vuokralaisella ja henkilöllä voimassa oleva säilytys?</span>
+</div>
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 260px; border-left: 3px solid #202A31; padding: 8px 12px; background: #F5F3EE"><strong style="font-weight: 500">Kyllä:</strong> poisto estetään, palautetaan karsittu viesti</div>
+<div style="flex: 1 1 260px; border-left: 3px solid #244B40; padding: 8px 12px; background: #F5F3EE"><strong style="font-weight: 500">Ei:</strong> poistosuunnitelma ajetaan, kentät anonymisoidaan, todistus annetaan</div>
+</div>
+</figure>
+
+<details style="border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7; padding: 16px 0">
+<summary style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px">Suostumukset, säilytysajat, peittäminen ja muu tietosuojatyö</summary>
+<ul style="list-style: none; margin: 16px 0 0; padding: 0; font-size: 15.5px">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Suostumukset ja niiden peruminen rekisteröitymiselle, yrityspaikoille ja kampanjoille, yhdistettynä poistoon</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Säilytyskäytännöt ja niiden arviointi, anonymisointi, kenttien peittäminen, tokenisointi, k-anonymiteetti, hallittu paljastaminen</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0; border-bottom: 1px solid #EAE5DC"><span>Poisto ja säilytysajat arviointitiedoille ja yrittäjyysilmoituksille sekä hakuhistorian säilytysrajat</span></li>
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0"><span>Henkilötiedot poistetaan virheseurannasta ja kävijöiden IP-osoitteista, ja tietosuojaseloste on tarkistettu koodin toimintaa vasten</span></li>
+</ul>
+</details>
+</section>
+<p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600"><span style="color: #4E5A61; font-weight: 400">Jatkuu yhdeksällä teknisellä mallilla</span><a href="#patterns">Seuraavaksi: Tekniset mallit</a></p>
+</article>
+</div>
+<div id="patterns">
+<section style="background: #202A31; color: #F5F3EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">
+<p style="margin: 0 0 8px; font-size: 14px; color: #A9B2B7">Luku 2</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch">Alustan taustalla olevat yhdeksän teknistä mallia</h2>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Neljänkymmenen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi jokaisen ominaisuuden on kuljettava. Nämä ovat ne paikat.</p>
+
+<figure style="margin: 0; border: 1px solid #3A464E; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 17px; color: #F5F3EE">Kokonaiskuva</p>
+<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">40 liiketoimintasovellusta <span style="color: #A9B2B7">tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit</span></div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓ <span style="font-size: 12.5px">vain liittimien kautta</span></p>
+<div style="background: #F5F3EE; color: #202A31; padding: 14px 16px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">Vaatimustenmukaisuuden liittimet: ainoa reitti kuhunkin moduuliin</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+<span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Elinkaari</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Audit</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Versiointi</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Suostumus</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Oikeudellinen säilytys</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Säilytys</span>
+<span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Oikeudet</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Peittäminen</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">RBAC</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Periytyminen</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Työntekijäluokitus</span><span style="border: 1px solid #244B40; padding: 7px 6px; text-align: center">Entiteetin elinkaari</span>
+</div>
+</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓</p>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; color: #C9CFD2">
+<span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">elinkaaret</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">audit-loki</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">versiointi</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">suostumus</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">oikeudelliset säilytykset</span><span style="border: 1px solid #5B6870; padding: 9px 6px; text-align: center">säilytys, oikeudet</span>
+</div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; font-family: Inter, sans-serif; font-size: 13.5px">
+<span style="flex: 1 1 300px; border-left: 3px solid #A8B5AA; padding: 6px 12px; color: #DCE4DE">Jokainen luku rajataan: Alusta › Vuokralainen › Markkinapaikka › Asiakas › Toimittaja</span>
+<span style="flex: 1 1 300px; border-left: 3px solid #A8B5AA; padding: 6px 12px; color: #DCE4DE">Jokainen muutos tarkistetaan repositorion säännöillä, hookeilla ja katselmoinnilla</span>
+</div>
+</figure>
+<nav aria-label="Patterns" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 10px; font-size: 14.5px">
+<a href="#p1" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Liitinjulkisivu</a>
+<a href="#p2" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Yksi säilytys, jokainen poisto</a>
+<a href="#p3" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Poistettavissa oleva audit-näyttö</a>
+<a href="#p4" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Vuokralaisten eristyssäännöt</a>
+<a href="#p5" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Elinkaariohjattu tila</a>
+<a href="#p6" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Pehmeä poisto sääntönä</a>
+<a href="#p7" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Tekniset suojaukset</a>
+<a href="#p8" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Koodatut, käännetyt virheet</a>
+<a href="#p9" style="color: #F5F3EE; border: 1px solid #5B6870; padding: 7px 12px; text-decoration: none; border-radius: 2px">Valmiusrekisteri</a>
+</nav>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 80px">
+
+<article id="p1" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Arkkitehtuuri</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Yksi reitti kuhunkin vaatimustenmukaisuusmoduuliin</h3>
+<p style="margin: 0 0 12px">Kaksitoista liitintä on ainoa tapa, jolla liiketoimintakoodi pääsee suostumuksiin, audit-lokiin, säilytykseen, säilytysvelvoitteisiin ja muihin vaatimustenmukaisuusmoduuleihin. Liiketoimintasovellukset kutsuvat liitintä. Ne eivät koskaan tuo moduulia suoraan käyttöön eivätkä koske sen tauluihin.</p>
+<p style="margin: 0; color: #3E4A51">Näin moduulit voivat muuttua koskematta 40 sovellukseen, ja jokainen läpileikkaava sääntö on yhdessä paikassa.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px 0; align-items: center">
+<span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Liiketoimintakoodi</span><span></span><span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Liitin</span><span></span><span style="font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Moduuli</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Koulutus</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Suostumus</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">suostumus</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Työhistoria</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Audit</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">audit-loki</span>
+<span style="border: 1.5px solid #202A31; padding: 9px 10px">Organisaatiot</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Elinkaari</span><span aria-hidden="true" style="text-align: center; color: #4E5A61">→</span><span style="border: 1.5px solid #A8B5AA; padding: 9px 10px">elinkaaret</span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Liiketoimintakoodi ei koskaan käytä vaatimustenmukaisuusmoduulia suoraan.</figcaption>
+</figure>
+</article>
+
+<article id="p2" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Tietosuoja</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Yksi oikeudellinen säilytys suojaa jokaisen poiston</h3>
+<p style="margin: 0 0 12px">Oikeuspyyntöön perustuva poisto, suostumuksen peruminen, tilin poistaminen ja käytöstä poisto kulkevat kaikki saman säilytystarkistuksen läpi ennen kuin mitään tuhoavaa ajetaan.</p>
+<p style="margin: 0; color: #3E4A51">Estetty toiminto kirjoittaa oman audit-tapahtumansa, ja virhe sisältää vain entiteetin ja säilytyksen tunnisteet. Asiaviitteet ja oikeusperuste eivät koskaan poistu säilytystiedosta.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Poistaminen</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Peruminen</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Poisto</span><span style="border: 1.5px solid #202A31; padding: 8px; text-align: center">Käytöstä poisto</span>
+</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #4E5A61; font-family: Inter, sans-serif">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px; text-align: center">Oikeus-, säilytys- ja suostumusliittimet</div>
+<p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #4E5A61; font-family: Inter, sans-serif">↓</p>
+<div style="background: #244B40; color: #FFFFFF; padding: 11px 10px; text-align: center">Säilytystarkistus tälle entiteetille ja vuokralaiselle</div>
+<div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="border-left: 3px solid #202A31; background: #F5F3EE; padding: 9px 12px"><strong style="font-weight: 500">Säilytys voimassa</strong><br><span style="color: #3E4A51">estetty, kirjattu, minimaalinen virhe</span></div>
+<div style="border-left: 3px solid #244B40; background: #F5F3EE; padding: 9px 12px"><strong style="font-weight: 500">Ei säilytystä</strong><br><span style="color: #3E4A51">tuhoava vaihe ajetaan</span></div>
+</div>
+</figure>
+</article>
+
+<article id="p3" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Vastuu</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Audit-näyttö, jonka voi silti poistaa</h3>
+<p style="margin: 0 0 12px">Useimmat järjestelmät joutuvat valitsemaan muuttumattomien lokien ja poistettavien henkilötietojen välillä. Tässä säilytysajan päättyminen voi poistaa tapahtumia, mutta niiden tiivisteet säilyvät aukkotietueessa, joten ketjun varmennus menee yhä läpi aukon yli.</p>
+<ul style="margin: 0; padding-left: 20px; color: #3E4A51; font-size: 16px">
+<li style="margin-bottom: 6px">Ketjut ovat entiteettikohtaisia, joten mikään yksittäinen rivi ei muodostu koko alustan kirjoituspullonkaulaksi.</li>
+<li style="margin-bottom: 6px">Uudet kentät tulevat mukaan tiivisteeseen vain, jos ne ovat olemassa, joten ketjun lisääminen ei mitätöinyt aiempaa historiaa.</li>
+<li>Tapahtumat kirjoitetaan commitin jälkeen, joten peruttu muutos ei jätä audit-riviä.</li>
+</ul>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Ennen säilytysajan päättymistä</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E1<br><span style="color: #4E5A61">h1</span></span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E2<br><span style="color: #4E5A61">edellinen h1</span></span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E3<br><span style="color: #4E5A61">edellinen h2</span></span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">E4<br><span style="color: #D7DED8">edellinen h3</span></span>
+</div>
+<p style="margin: 18px 0 10px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Kun säilytysaika poistaa E2:n ja E3:n</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">E1<br><span style="color: #4E5A61">h1</span></span>
+<span style="flex: 2 1 0; min-width: 0; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 8px">Aukkotietue<br><span style="color: #4E5A61">säilyttää h2:n ja h3:n</span></span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">E4<br><span style="color: #D7DED8">edellinen h3</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Henkilötiedot ovat poissa, mutta voit silti todistaa, ettei mikään muu muuttunut.</figcaption>
+</figure>
+</article>
+
+<article id="p4" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Tietoturva</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Vuokralaisten eristys valvottuina sääntöinä</h3>
+<p style="margin: 0 0 12px">Kaksi mallia kattaa jokaisen tietomallin: tyhjä vuokralainen, jossa tyhjä arvo tarkoittaa koko alustaa koskevaa riviä, ja ohitusketju, jossa tarkin asetus voittaa. Yhteinen apufunktio korvaa käsin kirjoitetut suodattimet.</p>
+<p style="margin: 0; color: #3E4A51">Tärkein sääntö on, että oikeuksien tarkistus ja datan suodatus ovat kaksi eri vaihetta. Tieto siitä, että käyttäjä kuuluu organisaatioon X, ei rajaa kyselyn palauttamia rivejä, joten koodin on tehtävä molemmat. Kymmenen eristyssääntöä tarkistetaan koodissa, muun muassa: ei globaaleja kyselyjä, vuokralainen mukana välimuistiavaimissa ja pakolliset eristystestit.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Tyhjä vuokralainen</p>
+<div style="border: 1px solid #D8D2C7; padding: 8px; margin-bottom: 6px">vuokralainen = tyhjä <span style="color: #4E5A61">alustan rivi</span></div>
+<div style="border: 1px solid #D8D2C7; padding: 8px; margin-bottom: 6px">vuokralainen = X <span style="color: #4E5A61">X:n rivi</span></div>
+<div style="background: #244B40; color: #FFFFFF; padding: 8px">X näkee X:n ja alustan, ei koskaan Y:tä</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Ohitusketju</p>
+<div style="border: 1.5px solid #244B40; padding: 7px 8px">Asiakas</div>
+<div style="border: 1.5px solid #A8B5AA; padding: 7px 8px; margin: 4px 0 0 10px">Markkinapaikka</div>
+<div style="border: 1.5px solid #A8B5AA; padding: 7px 8px; margin: 4px 0 0 20px">Vuokralainen</div>
+<div style="border: 1px dashed #4E5A61; padding: 7px 8px; margin: 4px 0 0 30px">Alustan oletus</div>
+</div>
+</div>
+<div style="margin-top: 18px; display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 8px">Pyyntö</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1.4 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 8px">Portti<br><span style="color: #4E5A61">X:n jäsen?</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1.4 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 8px">Suodatin<br><span style="color: #D7DED8">rivit vuokralaisen mukaan</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 8px">Data</span>
+</div>
+</figure>
+</article>
+
+<article id="p5" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Arkkitehtuuri</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Tilamuutokset määriteltyinä datana</h3>
+<p style="margin: 0 0 12px">Mitä tiloja on, kuka saa siirtää entiteetin tilasta toiseen, minkä ehtojen pitää täyttyä ja mitä siitä seuraa, tallennetaan elinkaarimäärityksiksi sen sijaan, että ne olisivat hajallaan näkymissä. Jokaisella määrityksellä ja tilalla on tietosuoja- ja tekoälylippuja, esimerkiksi sisältääkö se henkilötietoja tai saako sitä käsitellä.</p>
+<p style="margin: 0; color: #3E4A51">Uuden entiteetin tuominen hallinnan piiriin tarkoittaa yhden määrityksen lisäämistä. Jokaisen ehtotarkistuksen tulos kirjataan audit-lokiin, ja versioita luodaan vain, kun entiteetti on aktiivinen.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; gap: 6px; align-items: stretch; margin-bottom: 16px">
+<span style="flex: 1 1 0; border: 1.5px solid #202A31; padding: 9px; text-align: center">Luonnos</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; background: #244B40; color: #FFFFFF; padding: 9px; text-align: center">Aktiivinen</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; border: 1.5px solid #A8B5AA; padding: 9px; text-align: center">Arkistoitu</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">1</span>Käyttäjän roolien tarkistus</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">2</span>Jokaisen ehdon arviointi ja tuloksen kirjaus</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; border: 1px solid #D8D2C7; padding: 8px 10px"><span style="color: #4E5A61">3</span>Tilan asettaminen ja onnistumistoimintojen ajo</li>
+<li style="display: grid; grid-template-columns: 22px 1fr; background: #244B40; color: #FFFFFF; padding: 8px 10px"><span style="color: #D7DED8">4</span>Audit-tapahtuma, sitten versiokäytäntö</li>
+</ol>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Epäonnistunut ehto palauttaa koodatun virheen, jonka käyttäjä voi lukea omalla kielellään.</figcaption>
+</figure>
+</article>
+
+<article id="p6" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Vastuu</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Pehmeä poisto sääntönä, todellinen poisto harkiten</h3>
+<p style="margin: 0 0 12px">Tavallinen poisto merkitsee tietueen poistetuksi. Tavalliset kyselyt piilottavat sen, mutta ylläpito-, audit- ja palautuspolut pääsevät siihen yhä käsiksi.</p>
+<p style="margin: 0; color: #3E4A51">Todellinen poisto GDPR- tai säilytysperusteella on erillinen, auditoitu polku, joka päättyy todistukseen. Näin voi aina vastata kysymykseen siitä, kuka poisti mitä ja miksi.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Tavallinen poisto</p>
+<div style="border: 1.5px solid #202A31; padding: 8px">Poistopyyntö</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 8px">Merkitty poistetuksi</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #A8B5AA; padding: 8px">Piilotettu kyselyistä, säilytetään auditointia varten</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px">Todellinen poisto</p>
+<div style="border: 1.5px solid #202A31; padding: 8px">Poistosuunnitelma</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 8px">Säilytystarkistus, anonymisointi</div>
+<p aria-hidden="true" style="margin: 4px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="background: #244B40; color: #FFFFFF; padding: 8px">Todistus ja audit-tapahtuma</div>
+</div>
+</div>
+</figure>
+</article>
+
+<article id="p7" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Toimitus</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Suojaukset, jotka pitävät 40 sovellusta yhtenäisinä</h3>
+<p style="margin: 0 0 12px">104 teknistä sääntöä kymmenellä alueella rajapintasuunnittelusta ja tietokannan käytöstä tietoturvaan, käännöksiin ja vuokralaisten eristykseen tarkistetaan jokaisessa commitissa ja pushissa. Osa estää muutoksen ja osa vain varoittaa, ja säännön ohittaminen vaatii kirjallisen perustelun.</p>
+<p style="margin: 0; color: #3E4A51">Hookit pysäyttävät riskialttiit git-toiminnot, ja jokainen muutos käy ennen pushia läpi haastavan katselmoinnin logiikan, pääsyn ja tuotantoriskin osalta. Samat säännöt koskevat ihmisiä ja tekoälykoodausagentteja.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<li style="border: 1.5px solid #202A31; padding: 9px 10px">Koodin kirjoitus <span style="color: #4E5A61">ihmiset tai tekoälyagentit</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Commit <span style="color: #4E5A61">säännöt lisätyille riveille</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Push <span style="color: #4E5A61">säännöt commiteille, suojaavat hookit</span></li>
+<li style="border: 1.5px solid #244B40; padding: 9px 10px">Katselmointi ennen pushia <span style="color: #4E5A61">käytännöt, logiikka, pääsy, tuotanto</span></li>
+<li style="background: #244B40; color: #FFFFFF; padding: 9px 10px">Merge request</li>
+</ol>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">API</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Arkkitehtuuri</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Liiketoiminta</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Selkeä koodi</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Tietokanta</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">i18n</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Suorituskyky</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Tietoturva</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Vuokralaisten eristys</span><span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 4px 8px">Testaus</span>
+</div>
+</figure>
+</article>
+
+<article id="p8" style="display: flex; flex-wrap: wrap-reverse; flex-direction: row-reverse; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Kansainvälistäminen</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Koodatut virheet käyttäjän kielellä</h3>
+<p style="margin: 0 0 12px">Jokaisella rajapintavirheellä on pysyvä koodi, HTTP-tila ja viestipohja, joka näytetään pyynnön kielellä ja tarvittaessa englanniksi.</p>
+<p style="margin: 0; color: #3E4A51">Pohjissa käytetään vain nimettyjä paikkamerkkejä, joten käännösten ylläpidossa muokattu viesti ei pääse käsiksi sovelluksen olioihin. Säännöt estävät kääntämättömän tekstin lisäämisen: koodit nimikkeiden sijaan, raakamuotoiset päivämäärät ja luvut, ei kovakoodattua englantia.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="border: 1.5px solid #202A31; padding: 9px 10px">Palvelu nostaa koodatun virheen</div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px">Haku käännösluettelosta pyynnön kielellä<br><span style="color: #4E5A61">ei vielä julkaistu: englanninkielinen pohja</span></div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<pre style="margin: 0; background: #202A31; color: #F5F3EE; padding: 14px; font-size: 12.5px; white-space: pre-wrap">{ "error": {
+    "code": "…",
+    "message": "…",
+    "params": { … } } }</pre>
+</figure>
+</article>
+
+<article id="p9" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0 24px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Suorituskyky</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Valmiusrekisteri uudelleenlaskennan sijaan</h3>
+<p style="margin: 0 0 12px">Ennen kuin kauppa voi edetä, monen vaatimuksen pitää täyttyä tarjouspyynnöissä, tarjouksissa, sopimuksissa, tuntikirjauksissa ja laskutuksessa. Jokaisen moduulin kysyminen jokaisella pyynnöllä toimi yksittäiselle entiteetille, mutta oli liian hidasta siirtymälle, jonka pitää tarkistaa kaikki sen takana oleva uudelleen.</p>
+<p style="margin: 0; color: #3E4A51">Rekisteri tallentaa yhden tuloksen vuokralaista, kohdetta, markkinapaikkaa ja vaatimusta kohden sekä sen, kuka tuloksen laski ja milloin se vanhenee. Kaupan portti lukee tarvitsemansa tulokset ja laskee uudelleen vain vanhentuneet.</p>
+</div>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; font-size: 12px">
+<span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Tarjouspyyntö</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Tarjous</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Sopimus</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Tuntikirjaus</span><span style="border: 1.5px solid #202A31; padding: 7px 4px; text-align: center">Laskutus</span>
+</div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓ <span style="font-family: Inter, sans-serif; font-size: 12px">rekisteröidyt tarkistukset</span></p>
+<div style="border: 1.5px solid #244B40; padding: 9px 10px">Tulosrivit<br><span style="color: #4E5A61">vuokralainen · kohde · markkinapaikka · vaatimus</span><br><span style="color: #4E5A61">vastaus, laskija, vanhenee</span></div>
+<p aria-hidden="true" style="margin: 5px 0; text-align: center; color: #4E5A61">↓</p>
+<div style="display: flex; gap: 6px; align-items: stretch">
+<span style="flex: 1 1 0; border: 1.5px solid #244B40; padding: 9px 10px">Tämän kaupan vaatimukset</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span><span style="flex: 1 1 0; background: #244B40; color: #FFFFFF; padding: 9px 10px">Kaupan portti</span>
+</div>
+</figure>
+</article>
+
+<p style="margin: 40px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600; max-width: 800px"><a href="#architecture">Edellinen: Arkkitehtuuri ja monivuokralaisuus</a><a href="#privacy">Seuraava: Tietosuojan tekninen toteutus</a></p>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Luvut" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Luvut</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
+<li><a href="#summary" style="color: #4E5A61">Tiivistelmä</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Arkkitehtuuri ja monivuokralaisuus</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Tekniset mallit</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Tietosuojan tekninen toteutus</a></li>
+<li><a href="#moderation" style="color: #244B40; font-weight: 600">Moderointi ja vastuu</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisointi ja tiedostot</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit-loki</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versiointi</a></li>
+<li><a href="#ai" style="color: #4E5A61">Vastuullinen tekoäly</a></li>
+<li><a href="#security" style="color: #4E5A61">Tietoturvan tekninen toteutus</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Päätökset, rajat, opit</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="moderation" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 4</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Moderointi ja ihmisen vastuu</h2>
+<p style="margin: 0 0 24px">Tekoäly auttaa keräämään ja järjestämään näyttöä. Arkaluonteiset päätökset ovat ihmisten vastuulla: henkilöllisyys, tosiasialliset edunsaajat ja laiton sisältö menevät aina ihmisen tarkistettaviksi.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Päätöspolku</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<li style="border: 1.5px solid #202A31; padding: 10px 12px"><span style="color: #4E5A61">1</span><br>Pyynnön jättäminen</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">2</span><br>Tapaus avataan, SLA:ta seurataan</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">3</span><br>Riskiarvio</li>
+<li style="background: #244B40; color: #FFFFFF; padding: 10px 12px"><span style="color: #D7DED8">4</span><br>Ihmisen tarkistus, pakollinen arkaluonteisissa tapauksissa</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">5</span><br>Päätös ja perustekoodi</li>
+<li style="border: 1.5px solid #244B40; padding: 10px 12px"><span style="color: #4E5A61">6</span><br>Ilmoitus pyynnön jättäjälle</li>
+</ol>
+<p style="margin: 22px 0 8px; font-family: Inter, sans-serif; font-size: 13.5px; color: #4E5A61">Tekoälyn apu, erillään päätöksestä</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; padding: 10px 12px; background: #F5F3EE">Näytön kerääminen</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; padding: 10px 12px; background: #F5F3EE">Luotettavuus, alennettu</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; padding: 10px 0; color: #3E4A51">syöte riskiarviolle ja tarkistajalle; päätös jää ihmiselle</span>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Yksinkertaistettu. Näyttö poistetaan pehmeästi eikä koskaan kokonaan.</figcaption>
+</figure>
+<p style="margin: 0 0 8px; font-weight: 600; font-size: 15.5px">Mitä työnkulku tekee</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px">
+<li>Pyynnön, tapauksen ja päätöksen elinkaari SLA-seurannalla</li>
+<li>Perustekoodit ja päätösilmoitukset pyynnön jättäjälle</li>
+<li>Tekoälyavusteinen näyttö alennetulla luotettavuudella</li>
+<li>Pakollinen ihmisen tarkistus arkaluonteisille tapaustyypeille</li>
+<li>Alkuperäinen näyttö tallennetaan ennen kuin yksikään tekoälyvaihe ajetaan</li>
+<li>Epäonnistunut tekoälykutsu ei koskaan pysäytä tapausta: se menee ihmiselle merkittynä tapaukseksi, jossa ei ole tekoälyn näyttöä</li>
+<li>Moderointinäytön pehmeä poisto</li>
+</ul>
+</section>
+
+<section id="protection" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 5</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tokenisointi, tiedostot ja liitteiden tietoturva</h2>
+<p style="margin: 0 0 24px">Tokenisointi pitää arkaluonteiset arvot poissa tavallisista tauluista ja näkymistä. Vain hallittu ja rajoitettu polku voi muuttaa tokenin takaisin arvoksi.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Tokenisointiholvi</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Arkaluonteinen arvo</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Salaus<br><span style="color: #4E5A61">todennettu, versioidut avaimet, kierrätys</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Token-viite</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Hallittu detokenisointi<br><span style="color: #D7DED8">rajoitettu, aikaikkunoitu</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Avaimet on versioitu, ja niitä voi kierrättää. Tokenit siivotaan oikeuspyyntöön perustuvan poiston yhteydessä.</figcaption>
+</figure>
+
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Liitteen elinkaari</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="flex: 1 1 110px; border: 1.5px solid #202A31; padding: 10px">Lataus</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Eheystarkistus</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Osapuolikohtainen pääsy</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">DLP-skannaus ja moderointi</li>
+<li style="flex: 1 1 110px; border: 1.5px solid #244B40; padding: 10px">Tallennus, yksilölliset avaimet</li>
+<li style="flex: 1 1 110px; background: #244B40; color: #FFFFFF; padding: 10px">Säilytys, poisto</li>
+</ol>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Jokainen tiedosto kulkee saman polun, ja jokainen käyttökerta kirjataan.</figcaption>
+</figure>
+<p style="margin: 0 0 24px">Tiedostoissa on alustan arkaluonteisinta dataa. Yksilölliset tallennusavaimet, eheystarkistus latauksessa, osapuolikohtainen pääsy, DLP-kuviohaku, moderointipalvelu, vain rasterimuotoiset julkiset kuvat ja vain alustan sisäiset PDF-resurssit toimivat yhdessä, ja jokainen käyttökerta kirjataan.</p>
+</section>
+
+<section id="audit" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 6</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Audit-loki ja näyttö</h2>
+<p style="margin: 0 0 20px">Sovelluslokit kertovat, mitä järjestelmä teki. Audit-loki kertoo, kuka toimi, missä roolissa, kenen puolesta, mikä muuttui ja miksi sekä minkä vuokralaisen, markkinapaikan ja yrityksen sisällä.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Entiteettikohtainen tiivisteketju</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Tapahtuma 1<br><span style="color: #4E5A61">tiiviste A</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Tapahtuma 2<br><span style="color: #4E5A61">edellinen A, tiiviste B</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Tapahtuma 3<br><span style="color: #D7DED8">edellinen B, tiiviste C</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Kryptografinen tiiviste kanonisesta sisällöstä. Tietueita ei voi päivittää tai poistaa tietomallin kautta. Varmennus löytää muutetut sisällöt ja katkenneet linkit. Yksinkertaistettu kuva.</figcaption>
+</figure>
+<details style="border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7; padding: 16px 0; margin-bottom: 20px">
+<summary style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px">Miten tapahtumat kirjoitetaan ja luetaan</summary>
+<ul style="margin: 14px 0 0; padding-left: 20px; font-size: 15.5px">
+<li>Taustaprosessi kirjoittaa entiteetti- ja toimintotapahtumat vasta, kun tietokantatransaktio on vahvistettu, joten peruttu muutos ei jätä audit-tietuetta. Tarvittaessa tapahtuman voi tallentaa heti.</li>
+<li>Tapahtumissa on toimija ja rooli, entiteetti ja malli, tilannekuvat ennen ja jälkeen, kenen puolesta toimittiin, muutoksen syy, rajaus, tapahtumatyyppi, korrelaatiotunniste ja jäsennelty perustekoodi.</li>
+<li>Historia- ja muutosrajapinnat, asynkroniset JSON-raporttiviennit, oikeuspyyntöjen otteet, säilytysajan ehdokkaat ja arkistointi, jokainen tarkistettuna kutsujan rajausta vasten tapahtuma kerrallaan.</li>
+</ul>
+</details>
+</section>
+
+<section id="versioning" style="margin-bottom: 40px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 7</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Liiketoimintaolioiden versiointi</h2>
+<p style="margin: 0 0 24px">Versiointi vastaa eri kysymykseen kuin audit-loki: miltä tämä tarjous, sopimus tai tuntikirjaus näytti versiossa 3? Jokaisesta uudesta versiosta syntyy myös audit-tapahtuma, joten historia ja vastuu pysyvät yhdessä.</p>
+<figure style="margin: 0 0 24px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Yksi päivitys, kaksi tietuetta</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px">
+<span style="border: 1.5px solid #202A31; padding: 10px 12px">Liiketoimintaolion päivitys</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 280px; border-left: 3px solid #A8B5AA; padding: 4px 0 4px 14px">
+<p style="margin: 0 0 6px; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Versiotilannekuva</p>
+<p style="margin: 0; color: #3E4A51">Muuttumaton JSON, versio N, haaran tunniste</p>
+
+</div>
+<div style="flex: 1 1 280px; border-left: 3px solid #244B40; padding: 4px 0 4px 14px">
+<p style="margin: 0 0 6px; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px">Audit-tapahtuma</p>
+<p style="margin: 0; color: #3E4A51">Kuka, milloin, miksi, kenen puolesta</p>
+<p style="margin: 8px 0 0; color: #3E4A51">Kryptografinen tiiviste, linkitetty entiteetin edelliseen tapahtumaan</p>
+</div>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Versiointi säilyttää olion historian, ja audit-loki kirjaa, kuka vastaa kustakin muutoksesta.</figcaption>
+</figure>
+<p style="margin: 0 0 8px; font-weight: 600; font-size: 15.5px">Mitä versiointi kattaa</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px">
+<li>Peräkkäiset versiot, haarat, päivitysluonnokset ja historia</li>
+<li>Toisiinsa linkitetyt versiot tarjouspyynnöstä tarjoukseen ja palvelusopimukseen</li>
+<li>Tuntikirjausten korjaukset sekä työselvitysten tilannekuvat Merkle-juuren todisteineen</li>
+<li>Säilytykset oikeudellisista, riita-, tutkinta- ja viranomaissyistä käyttöoikeustarkistuksin</li>
+</ul>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="#privacy">Edellinen: Tietosuojan tekninen toteutus</a><a href="#ai">Seuraava: Vastuullinen tekoäly</a></p>
+</article>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<nav aria-label="Luvut" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Luvut</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
+<li><a href="#summary" style="color: #4E5A61">Tiivistelmä</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Arkkitehtuuri ja monivuokralaisuus</a></li>
+<li><a href="#patterns" style="color: #4E5A61">Tekniset mallit</a></li>
+<li><a href="#privacy" style="color: #4E5A61">Tietosuojan tekninen toteutus</a></li>
+<li><a href="#moderation" style="color: #4E5A61">Moderointi ja vastuu</a></li>
+<li><a href="#protection" style="color: #4E5A61">Tokenisointi ja tiedostot</a></li>
+<li><a href="#audit" style="color: #4E5A61">Audit-loki</a></li>
+<li><a href="#versioning" style="color: #4E5A61">Versiointi</a></li>
+<li><a href="#ai" style="color: #244B40; font-weight: 600">Vastuullinen tekoäly</a></li>
+<li><a href="#security" style="color: #4E5A61">Tietoturvan tekninen toteutus</a></li>
+<li><a href="#lessons" style="color: #4E5A61">Päätökset ja opit</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+
+<section id="ai" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 8</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Vastuullinen tekoäly ja valmius EU:n tekoälysäädökseen</h2>
+<p style="margin: 0 0 24px">Kun tekoäly avustaa, alusta kirjaa sen, näyttää sen ja antaa lopputuloksen ihmisen vastuulle. Tietomallissa ovat liput, joilla tämä valvotaan, ja käyttöoikeudet käyttävät niitä päättäessään, kuka näkee mitä.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Tekoälyavusteinen työ ihmisen valvonnassa</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="flex: 1 1 130px; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 12px">Tekoälyavusteinen tuotos<br><span style="color: #4E5A61">teksti, käännös, näyttö</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #244B40; padding: 12px">Tietue merkitään<br><span style="color: #4E5A61">tekoälyavusteinen, automaattinen päätös, suuri riski</span></li>
+<li style="flex: 1 1 130px; background: #244B40; color: #FFFFFF; padding: 12px">Ihmisen tarkistus<br><span style="color: #D7DED8">lippujen vaatimana</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #244B40; padding: 12px">Ilmoitus näytetään<br><span style="color: #4E5A61">tekoälyavusteinen, ihmisen tarkistama</span></li>
+<li style="flex: 1 1 130px; border: 1.5px solid #202A31; padding: 12px">Päätös<br><span style="color: #4E5A61">ihmisen vastuulla</span></li>
+</ol>
+<div style="margin-top: 12px; border-top: 1.5px solid #A8B5AA; padding-top: 10px; color: #3E4A51">RBAC- ja valikko-oikeudet suodattavat tekoälyyn liittyviä ominaisuuksia näiden lippujen perusteella</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Katkoviiva: tekoälyvaihe. Yhtenäinen viiva: mitä alusta valvoo sen ympärillä. Konekäännös noudattaa samaa tarkistussääntöä, joka on kirjattu kansainvälistämisen määrittelyyn.</figcaption>
+</figure>
+<p style="margin: 0 0 18px">Liput ja ilmoitukset ovat tekninen perusta. Kunkin tekoälyjärjestelmän luokittelu sekä tarjoajan ja käyttöönottajan roolien määrittely on organisaation työtä, joka rakentuu niiden päälle.</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 15px">
+<caption style="text-align: left; font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; padding-bottom: 6px">EU:n tekoälysäädöksen soveltamispäivät</caption>
+<thead><tr style="text-align: left; border-bottom: 1px solid #202A31"><th scope="col" style="padding: 8px 14px 10px 0; font-weight: 600">Alkaen</th><th scope="col" style="padding: 8px 0 10px; font-weight: 600">Mitä sovelletaan</th></tr></thead>
+<tbody>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2.2.2025</td><td style="padding: 11px 0">Kielletyt käytännöt ja tekoälylukutaito</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2.8.2025</td><td style="padding: 11px 0">Yleiskäyttöiset tekoälymallit</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2.8.2026</td><td style="padding: 11px 0">Läpinäkyvyysvelvoitteet (50 artikla)</td></tr>
+<tr style="border-bottom: 1px solid #D8D2C7"><td style="padding: 11px 14px 11px 0; white-space: nowrap">2.12.2027</td><td style="padding: 11px 0">Liitteessä III luetellut suuririskiset järjestelmät</td></tr>
+<tr><td style="padding: 11px 14px 11px 0; white-space: nowrap">2.8.2028</td><td style="padding: 11px 0">Liitteen I tuotelainsäädännön alaiset suuririskiset järjestelmät</td></tr>
+</tbody>
+</table>
+<p style="margin: 10px 0 0; font-size: 14px; color: #4E5A61">Tekoälyä koskevalla digitaalisella omnibus-asetuksella (EU) 2026/1744 muutettuna. Tarkistettu joulukuussa 2026.</p>
+</section>
+
+<section id="security" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 9</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tietoturvan tekninen toteutus ja ISO/IEC 27001 -valmius</h2>
+<p style="margin: 0 0 24px">Tietoturvatyötä tehtiin kolmella tasolla: miten koodi kirjoitetaan ja toimitetaan, miten käynnissä oleva alusta puolustaa itseään ja millaista toiminnallista näyttöä auditoija kysyisi.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Commitista tuotantoon</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Kehittäjä<br><span style="color: #4E5A61">tekoälykoodauksen säännöt</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Commit- ja push-hookit</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">CI<br><span style="color: #4E5A61">salaisuuksien skannaus</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Koonti</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Tuotanto</span>
+</div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">SSRF-suojaus PDF-renderöinnissä</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Kutsujen rajoitukset, sallittujen IP-osoitteiden lista</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Redis-aikakatkaisut</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Henkilötietojen poisto virheseurannasta</span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Ylärivi: suojaukset matkalla tuotantoon. Alarivi: suojaukset käynnissä olevassa alustassa.</figcaption>
+</figure>
+<dl style="margin: 0; border-top: 1px solid #202A31; font-size: 16px">
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Toimitusputken katselmointi</dt><dd style="margin: 0; color: #3E4A51">Toimitusputken tietoturvakatselmointi ja priorisoitu suunnitelma testi-, laatu-, riippuvuus-, staattisen analyysin ja toimitusketjun porteille</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Toiminnallinen näyttö</dt><dd style="margin: 0; color: #3E4A51">Nimetyt infrastruktuuritilit, työntekijöiden ja alihankkijoiden poistumisprosessi, dokumentoidut lokien säilytysajat, lokien muutossuojaus, terveystarkistukset ja luovutusdokumentit</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Kehittäjien suojaukset</dt><dd style="margin: 0; color: #3E4A51">Repositorion säännöt ihmisille ja tekoälykoodausagenteille, joita hookit valvovat ennen kuin koodi lähtee kannettavalta</dd></div>
+</dl>
+
+</section>
+
+<section id="lessons" style="margin-bottom: 72px">
+<p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 10</p>
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tekniset päätökset ja opit</h2>
+<p style="margin: 0 0 24px">Koodin kirjoittaminen oli harvoin vaikein osa. Paljon enemmän pohdintaa vaati sen päättäminen, missä kukin sääntö on, jotta mikään ominaisuus ei voi kiertää sitä.</p>
+<figure style="margin: 0 0 28px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<p style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px">Suostumus, säilytys ja poisto yhtenä elinkaarena</p>
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Suostumus annettu<br><span style="color: #4E5A61">rekisteröityminen, paikka, kampanja</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Käsittely<br><span style="color: #4E5A61">rajoitus tarkistetaan ensin</span></span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Peruminen tai säilytysajan päättyminen</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Säilytystarkistus</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Poistosuunnitelma<br><span style="color: #D7DED8">anonymisointi, todistus, kirjaus</span></span>
+</div>
+<figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Suostumus on enemmän kuin valintaruutu rekisteröitymisessä. Se pysyy datan mukana, kunnes data poistetaan.</figcaption>
+</figure>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Jokainen lakivaatimus tilaksi, jonka järjestelmä voi tarkistaa</dt><dd style="margin: 0; color: #3E4A51">Oikeudesta tulee pyyntö, jolla on tilat, määräaika ja omistaja. Rajoituksesta tulee yksi palvelu, jolta jokainen käsittelypolku kysyy ennen ajoa.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Vaatimustenmukaisuustiedot rajataan kuten liiketoimintadata</dt><dd style="margin: 0; color: #3E4A51">Oikeuspyynnöt, suostumukset, säilytykset ja audit-tapahtumat käyttävät samoja vuokralaisrajoja kuin kaikki muu, joten eristys ei riipu jokaisesta uudesta ominaisuudesta.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Lukitse ennen poistoa</dt><dd style="margin: 0; color: #3E4A51">Poisto ja oikeudelliset säilytykset ottavat atomisen lukon, joten hetkeä aiemmin asetettu säilytys ei koskaan jää huomaamatta.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Pidä henkilötiedot poissa järjestelmää valvovista työkaluista</dt><dd style="margin: 0; color: #3E4A51">Virheseurannasta ja kävijälokeista poistetaan henkilötiedot, koska myös valvontatyökalut ovat paikka, josta henkilötietoja vuotaa.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Tekoälyn metatiedoista hallinta alkaa</dt><dd style="margin: 0; color: #3E4A51">Liput tekevät valvonnasta koodissa toteutettavaa. Luokittelu ja riskienhallinta rakennetaan niiden päälle.</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Tekniset kontrollit ja johtamisjärjestelmä ovat eri asioita</dt><dd style="margin: 0; color: #3E4A51">Toimitusputket ja suojaukset tuottavat näyttöä. Sen päättäminen, mitkä riskit ovat merkittäviä ja kuka niistä vastaa, on johdon päätös.</dd></div>
+</dl>
+</section>
+
+<section style="margin-bottom: 64px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Vastuuni</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li style="margin-bottom: 6px">Tekninen suunta teknologiajohtajana (CTO)</li>
+<li style="margin-bottom: 6px">Kokonaisarkkitehtuuri ja vuokralaismalli</li>
+<li style="margin-bottom: 6px">Vaatimustenmukaisuusominaisuuksien suunnittelun ja toteutuksen johtaminen</li>
+<li style="margin-bottom: 6px">Kehitystiimin johtaminen ja mentorointi</li>
+<li>Tiekartta tuotteen sidosryhmien kanssa; kehittäjien rekrytointi</li>
+</ul>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Teknologiat</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #244B40">Python, Django 5.2, DRF, PostgreSQL, Redis, Celery, RabbitMQ, AWS, Docker, JWT, RBAC, sovellettu kryptografia, Sentry, GitLab CI</p>
+</div>
+</section>
+
+<section style="padding: 32px 0 0; border-top: 1px solid #202A31">
+<h2 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px">Lopuksi</h2>
+<p style="margin: 0 0 28px; font-size: 19px; color: #3E4A51">Tällaisessa järjestelmässä suuri osa työstä on kontrollien suunnittelua, niiden toiminnan seuraamista tuotannossa ja vastuun rakentamista osaksi arkkitehtuuria. Jos tarvitset sääntely- tai tietoturvavaatimukset muutettuina ohjelmistoksi, joka oikeasti valvoo niitä, siinä voin auttaa.</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="#versioning">Edellinen: Versiointi</a><a href="{{ url('', lang='fi') }}#work">Kaikki tapauskuvaukset</a></p>
+</section>
+</article>
+</div>
+
+<section style="background: #244B40; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px">Koskeeko sääntely tuotettasi?</h2>
+<p style="margin: 0; color: #DCE4DE">Aloita kiinteän laajuuden arkkitehtuuriarvioinnilla, joka käy läpi tietosuojan, pääsynhallinnan ja auditoinnin suunnittelun. Se kestää yleensä 1–2 viikkoa.</p>
+</div>
+<a href="{{ url('contact/', lang='fi') }}" style="background: #F5F3EE; color: #244B40; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 3px">Keskustellaan projektista</a>
+</div>
+</section>

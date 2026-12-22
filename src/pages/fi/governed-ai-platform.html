@@ -1,0 +1,168 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 48px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('', lang='fi') }}#work">Tapauskuvaukset</a> <span style="color: #4E5A61">/ Tekoälyalustan arkkitehtuuri</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 16ch">Hallitun tekoälyalustan suunnittelu monivuokralaiseen SaaS-palveluun</h1>
+<p style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 22px; color: #3E4A51; max-width: 34em">Turvallinen, ihmisen ohjaama arkkitehtuuri, joka tuo erikoistuneen tekoälyn vaativiin liiketoiminnan työnkulkuihin.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<blockquote style="flex: 999 1 480px; margin: 0; padding: 22px 26px; background: #244B40; color: #FFFFFF; font-family: Manrope, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.45">Liiketoiminta-alusta on edelleen tietojen virallinen lähde. Tekoäly auttaa ihmisiä kirjoittamaan, tarkistamaan ja ymmärtämään tietoa. Se ei tee liiketoimintapäätöksiä eikä muuta virallisia tietoja omin päin.</blockquote>
+<dl style="flex: 1 1 280px; margin: 0; font-size: 15px; border-top: 4px solid #202A31">
+<div style="padding: 10px 0; border-bottom: 1px solid #D8D2C7"><dt style="color: #4E5A61; font-size: 13.5px">Tyyppi</dt><dd style="margin: 0; font-weight: 500">Anonymisoitu arkkitehtuurin tapauskuvaus</dd></div>
+<div style="padding: 10px 0; border-bottom: 1px solid #D8D2C7"><dt style="color: #4E5A61; font-size: 13.5px">Konteksti</dt><dd style="margin: 0; font-weight: 500">Monivuokralainen B2B SaaS -alusta</dd></div>
+<div style="padding: 10px 0"><dt style="color: #4E5A61; font-size: 13.5px">Tila</dt><dd style="margin: 0; font-weight: 500">Arkkitehtuurisuunnitelma ja tekninen lähestymistapa</dd></div>
+</dl>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<nav aria-label="Sections" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">Tällä sivulla</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li><a href="#overview" style="color: #244B40; font-weight: 600">Yleiskuva</a></li>
+<li><a href="#challenge" style="color: #4E5A61">Tekninen haaste</a></li>
+<li><a href="#principles" style="color: #4E5A61">Arkkitehtuurin periaatteet</a></li>
+<li><a href="#architecture" style="color: #4E5A61">Järjestelmän arkkitehtuuri</a></li>
+<li><a href="#components" style="color: #4E5A61">Keskeiset komponentit</a></li>
+<li><a href="#governance" style="color: #4E5A61">Tietoturva, tietosuoja, hallinta</a></li>
+<li><a href="#hitl" style="color: #4E5A61">Ihminen päätöksenteossa</a></li>
+<li><a href="#evaluation" style="color: #4E5A61">Luotettavuus ja arviointi</a></li>
+<li><a href="#decisions" style="color: #4E5A61">Tärkeimmät tekniset päätökset</a></li>
+<li><a href="#roadmap" style="color: #4E5A61">Toteutuksen tiekartta</a></li>
+<li><a href="#tradeoffs" style="color: #4E5A61">Opit ja kompromissit</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+<section id="overview" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Yleiskuva</h2>
+<p style="margin: 0 0 14px">Monia organisaatioita palveleva B2B-alusta halusi tekoälyn avuksi arjen työnkulkuihin: asiakirjojen luonnosteluun, lähetysten tarkistamiseen ja monimutkaisten tietojen selittämiseen. Suunnittelin arkkitehtuurin, joka tekee tämän mahdolliseksi heikentämättä vuokralaisten eristystä, tietosuojaa tai ihmisen vastuuta.</p>
+<p style="margin: 0; padding: 14px 18px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51">Tämä sivu kuvaa arkkitehtuurisuunnitelman. Merkinnät kertovat, onko osa konsepti, suunniteltu ominaisuus, ehdotettu toteutusvaihe vai tuleva kehityskohde. Tuotantolukuja ei esitetä.</p>
+</section>
+
+<section id="challenge" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Tekninen haaste</h2>
+<p style="margin: 0 0 14px">Chat-ikkunan lisääminen SaaS-tuotteeseen on helppoa. Sellaisen tekoälyn lisääminen ei ole, joka kunnioittaa käyttäjän vuokralaista, ei koskaan näe enempää dataa kuin tehtävä vaatii, on auditoitavissa eikä koskaan muuta sopimusta tai laskua huomaamatta.</p>
+<ul style="margin: 0; padding-left: 20px">
+<li>Jokaisen vuokralaisen datan pitää pysyä näkymättömissä kaikilta muilta, myös kehotteiden sisällä.</li>
+<li>Mallien tarjoajilla on katkoja, ne muuttuvat ja maksavat, joten alusta ei voi olla riippuvainen yhdestä.</li>
+<li>Ehdotuksesta ei saa tulla liiketoimintatietoa ennen kuin ihminen hyväksyy sen.</li>
+<li>Laatu pitää mitata ennen kuin muutos päätyy käyttäjille.</li>
+</ul>
+</section>
+
+<section id="principles" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Arkkitehtuurin periaatteet</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Viralliset tiedot pysyvät virallisina</dt><dd style="margin: 0; color: #3E4A51">Tekoäly kirjoittaa ehdotuksia. Vain ihminen voi viedä ehdotuksen tietoihin.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Oikeudet ratkaistaan palvelimella</dt><dd style="margin: 0; color: #3E4A51">Alusta päättää, mitä käyttäjä saa nähdä, ennen kuin kontekstia rakennetaan. Malli ei koskaan päätä sitä.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Vain tarpeellinen konteksti</dt><dd style="margin: 0; color: #3E4A51">Jokainen tehtävä saa vain tarvitsemansa kentät, ja henkilötietoja vähennetään ensin.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Kaikki versioitu</dt><dd style="margin: 0; color: #3E4A51">Asiantuntijoiden ohjeilla, tietolähteillä ja arvioinneilla on versiot, kuten koodilla.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Yksi alusta</dt><dd style="margin: 0; color: #3E4A51">Komponentit ovat moduuleja olemassa olevan alustan sisällä ja jakavat sen tunnistautumisen, vuokralaismallin ja audit-lokin.</dd></div>
+</dl>
+</section>
+
+<section id="architecture" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Järjestelmän arkkitehtuuri</h2>
+<figure style="margin: 0 0 16px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="border: 1.5px solid #202A31; padding: 12px 14px; text-align: center">Käyttöliittymät</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="border: 1.5px solid #244B40; padding: 12px 14px; text-align: center">Tekoälysovelluskerros<br><span style="color: #4E5A61">vuorovaikutus, työnkulkujen ohjaus</span></div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="background: #F5F3EE; border: 1.5px solid #244B40; padding: 14px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">Tekoälyn hallinta- ja suorituskerros</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Käytäntöjen ratkaisija</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Asiantuntijarekisteri</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Kontekstin rakentaja</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Mallien yhdyskäytävä</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Ehdotusrekisteri</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Arviointikehys</span>
+</div>
+</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="border: 1.5px solid #244B40; padding: 12px 14px; text-align: center">Alustan yhteinen infrastruktuuri</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="background: #244B40; color: #FFFFFF; padding: 12px 14px; text-align: center">Viralliset liiketoimintatiedot</div>
+</div>
+<div style="flex: 1 1 170px; min-width: 0; border-left: 3px solid #A8B5AA; padding-left: 14px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 2px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px">Läpileikkaavat kontrollit</p>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Tunnistautuminen ja valtuutus</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Vuokralaisten eristys</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Tietosuoja</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Ihmisen valvonta</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Audit-loki ja säilytys</span>
+</div>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Arkkitehtuurikonsepti. Hallintakerros on joukko moduuleja alustan sisällä eikä erillisiä palveluja. Ehdotus päätyy tietoihin vasta, kun ihminen hyväksyy sen.</figcaption>
+</figure>
+</section>
+
+<section id="components" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Keskeiset komponentit</h2>
+<div style="border-top: 1px solid #202A31">
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Käytäntöjen ratkaisija <span style="font-weight: 400; color: #4E5A61">päättää, mitkä tekoälytoiminnot ovat sallittuja</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Muuntaa käyttäjän, roolin, vuokralaisen ja ominaisuuksien käytännöt sallittujen toimintojen listaksi ennen kuin mitään muuta ajetaan, joten kielletty pyyntö ei koskaan päädy kontekstin rakentamiseen tai mallille.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Asiantuntijarekisteri <span style="font-weight: 400; color: #4E5A61">erikoistuneet asiantuntijat, versioituina</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Jokaisella asiantuntijalla on ohjeet, sallitut työkalut, tietolähteet ja arviointisarja, jotka julkaistaan muuttumattomana versiona. Paluu taaksepäin tarkoittaa edellisen version valitsemista.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Kontekstin rakentaja <span style="font-weight: 400; color: #4E5A61">oikea data, eikä enempää</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Hakee vain tietoja, jotka käyttäjä saa jo nähdä, karsii kentät tehtäväkohtaisesti ja merkitsee haetun sisällön dataksi eikä ohjeiksi, mikä rajoittaa kehoteinjektioita.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Mallien yhdyskäytävä <span style="font-weight: 400; color: #4E5A61">yksi hallittu reitti mallien tarjoajille</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Reititys, aikakatkaisut, uusintayritykset, budjetit ja varareitit ovat yhdessä paikassa, joten tarjoajan katko tai hinnanmuutos tarkoittaa asetusmuutosta eikä koske liiketoimintakoodiin.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Ehdotusrekisteri <span style="font-weight: 400; color: #4E5A61">jokainen ehdotus ja mitä sille tapahtui</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Tallentaa jokaisen ehdotuksen asiantuntijaversioineen, syöteviitteineen, tiloineen ja katselmoijan päätöksineen. Idempotenssiavaimet ja optimistinen lukitus estävät ehdotuksen viemisen kahdesti tai uudemman tiedon päälle.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Arviointikehys <span style="font-weight: 400; color: #4E5A61">laatuportit ennen julkaisua</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Tarkistaa tarkkuuden, turvallisuuden, tietosuojan ja regressiot kiinteitä testijoukkoja vasten ennen kuin asiantuntijaversio julkaistaan.</p></details>
+</div>
+</section>
+
+<section id="governance" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Tietoturva, tietosuoja ja hallinta</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Vuokralaisrajaus ratkaistaan palvelimella, ja sitä sovelletaan yhtä lailla hakuun, tallennukseen ja lokeihin.</li>
+<li style="margin-bottom: 8px">Ehdotukset ja kehotteet noudattavat alustan säilytyssääntöjä. Poistot ja oikeudelliset säilytysvelvoitteet koskevat niitä kuten muitakin henkilötietoja.</li>
+<li style="margin-bottom: 8px">Ulkoisiin työkaluihin päästään MCP-tyyppisten rajapintojen kautta työkalukohtaisin oikeuksin, ei koskaan käyttäjän täysillä tunnuksilla.</li>
+<li>Kutsut mallien tarjoajille sisältävät vain karsittua kontekstia, ja tarjoajan valinta on hallittu asetus.</li>
+</ul>
+</section>
+
+<section id="hitl" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Ihminen päätöksenteossa</h2>
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 10px 12px">Ehdotus luodaan</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Näytetään lähteineen</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Ihminen hyväksyy, muokkaa tai hylkää</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Tieto päivitetään, päätös kirjataan</span>
+</div>
+<figcaption style="margin-top: 14px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Suunniteltu ominaisuus. Hylkäykset ja muokkaukset palautuvat arviointijoukkoihin.</figcaption>
+</figure>
+</section>
+
+<section id="evaluation" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Luotettavuus ja arviointi</h2>
+<p style="margin: 0">Yhdyskäytävä eristää tarjoajien viat, joten hidas malli heikentää yhtä ominaisuutta eikä koko alustaa. Uusien asiantuntijaversioiden pitää läpäistä arviointisarjansa ennen julkaisua, ja rekisteriin kirjatut katselmoijien päätökset näyttävät, missä laatu heikkenee.</p>
+</section>
+
+<section id="decisions" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Tärkeimmät tekniset päätökset</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Ehdotukset erillään virallisista tiedoista</dt><dd style="margin: 4px 0 0; color: #3E4A51">Erillinen rekisteri tekee tekoälyn tuotoksista katselmoitavia, peruttavia ja auditoitavia koskematta tietojen rakenteisiin.</dd></div>
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Moduulit alustan sisällä</dt><dd style="margin: 4px 0 0; color: #3E4A51">Kun alustan vuokralaismalli, tunnistautuminen ja audit-loki käytetään uudelleen, vaikeimpia kontrolleja ei tarvitse toteuttaa uudestaan.</dd></div>
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Asiantuntijat versioituna asetuksena</dt><dd style="margin: 4px 0 0; color: #3E4A51">Ohjeet muuttuvat usein. Kun niitä käsitellään julkaisuina, jokaisen muutoksen voi testata ja perua.</dd></div>
+</dl>
+</section>
+
+<section id="roadmap" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Toteutuksen tiekartta</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #244B40; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Vaihe 1, ehdotettu</p><p style="margin: 0; font-weight: 600">Perusta</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Käytäntöjen ratkaisija, kontekstin rakentaja, mallien yhdyskäytävä ja ehdotusrekisteri</p></li>
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #A8B5AA; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Vaihe 2, ehdotettu</p><p style="margin: 0; font-weight: 600">Asiantuntijat ja arviointi</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Versioitu asiantuntijarekisteri arviointiportein</p></li>
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #D8D2C7; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Vaihe 3, tuleva kehitys</p><p style="margin: 0; font-weight: 600">Työkalut ja integraatiot</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Hallitut ulkoiset työkalut MCP-tyyppisten rajapintojen kautta</p></li>
+</ol>
+</section>
+
+<section id="tradeoffs" style="margin-bottom: 40px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Opit ja kompromissit</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Ihmisen katselmointi lisää käyttäjälle vaiheen, joten sitä vaaditaan vain tuotoksille, joilla on seurauksia.</li>
+<li style="margin-bottom: 8px">Kun mallille annetaan vähemmän kontekstia, vastaukset voivat heiketä. Arviointi näyttää, missä hieman laajempi konteksti on tietosuojan hinnan arvoinen.</li>
+<li>Yhdessä alustassa pysyminen rajoittaa itsenäistä skaalautumista, mutta vastineeksi tietoturvalla on yksi totuuden lähde.</li>
+</ul>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="{{ url('', lang='fi') }}#work">Kaikki tapauskuvaukset</a><a href="{{ url('contact/', lang='fi') }}">Keskustellaan tekoälyarkkitehtuurin arvioinnista</a></p>
+</article>
+</div>
