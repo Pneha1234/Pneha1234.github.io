@@ -37,7 +37,7 @@ FINTECH = {
 "API contracts agreed with product teams up front let four teams work at the same time.": "Tuotetiimien kanssa etukäteen sovitut rajapintasopimukset antoivat neljän tiimin työskennellä samanaikaisesti.",
 "Reviews as mentoring": "Katselmoinnit mentorointina",
 "Design reviews were also how I mentored junior developers and spread shared coding practices.": "Suunnittelukatselmoinneissa myös mentoroin nuorempia kehittäjiä ja levitin yhteisiä koodauskäytäntöjä.",
-"False-positive fraud flags fell by about 20% after the rules work, a result of the four teams’ combined work.": "Virheelliset petoshälytykset vähenivät sääntötyön jälkeen noin 20 % neljän tiimin yhteisen työn tuloksena.",
+"False-positive fraud flags fell by about 20% after the rules work, a result of the four teams’ combined work. This was measured as false-positive flags per 1,000 transactions, compared over the months before and after the rules change.": "Virheelliset petoshälytykset vähenivät sääntötyön jälkeen noin 20 % neljän tiimin yhteisen työn tuloksena. Tulos mitattiin virheellisinä hälytyksinä tuhatta maksutapahtumaa kohden, ja sääntömuutosta edeltäviä ja sen jälkeisiä kuukausia verrattiin keskenään.",
 "A delivery structure of four coordinated teams shipping fintech microservices.": "Neljän yhteensovitetun tiimin toimitusmalli fintech-mikropalveluille.",
 "Discuss a payments backend": "Keskustellaan maksujen backendistä",
 }
@@ -124,8 +124,8 @@ FINTECH.update({
  "Johdin toimitusta neljässä tiimissä, joissa oli yhteensä 22 kehittäjää, suunnittelin rajapintoja ja integroin petostentunnistuksen säännöt tapahtumien valvontaputkeen.",
 "Python and FastAPI microservices, with fraud rules applied to each transaction inside the monitoring pipeline.":
  "Python- ja FastAPI-mikropalvelut, joissa petossäännöt sovelletaan jokaiseen tapahtumaan valvontaputken sisällä.",
-"About 20% fewer false-positive fraud flags, the result of the four teams’ combined work. Fewer legitimate payments held for manual review.":
- "Noin 20 % vähemmän virheellisiä petosmerkintöjä neljän tiimin yhteisen työn tuloksena. Harvempi oikea maksu jää odottamaan käsin tehtävää tarkistusta.",
+"About 20% fewer false-positive fraud flags per 1,000 transactions, the result of the four teams’ combined work. Fewer legitimate payments held for manual review.":
+ "Noin 20 % vähemmän virheellisiä petosmerkintöjä tuhatta maksutapahtumaa kohden neljän tiimin yhteisen työn tuloksena. Harvempi oikea maksu jää odottamaan käsin tehtävää tarkistusta.",
 })
 HEALTH.update({
 "Appointments, prescriptions and payments had to work as one system without being tangled together.":
@@ -146,4 +146,9 @@ RT.update({
  "API Gateway, Lambda, kuljettajittain osioitu Kinesis, SQS ja dead-letter-jonot, ECS sekä Aurora PostgreSQL.",
 "Each stage scales and fails on its own, a bad record never blocks the stream, and API responses come back in under one second.":
  "Jokainen vaihe skaalautuu ja vikaantuu omana kokonaisuutenaan, virheellinen tietue ei koskaan pysäytä virtaa, ja rajapinta vastaa alle sekunnissa.",
+})
+COMMON.update({
+"Back to top": "Takaisin ylös",
+"About 15 minutes to read. The summary above is the short version; use the chapter list to jump to any part.": "Lukuaika noin 15 minuuttia. Yllä oleva tiivistelmä on lyhyt versio; lukuluettelosta pääset suoraan mihin tahansa osaan.",
+"About 6 minutes to read. The summary above is the short version; use the list of sections to jump to any part.": "Lukuaika noin 6 minuuttia. Yllä oleva tiivistelmä on lyhyt versio; osioluettelosta pääset suoraan mihin tahansa osaan.",
 })

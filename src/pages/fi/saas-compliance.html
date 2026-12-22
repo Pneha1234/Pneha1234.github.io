@@ -8,7 +8,7 @@
 <div style="flex: 1 1 180px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Ajanjakso</dt><dd style="margin: 0; font-weight: 500">2025–</dd></div>
 <div style="flex: 1 1 280px; padding: 16px 0"><dt style="font-size: 14px; color: #4E5A61">Keskeinen teknologia</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">Django 5.2, DRF, PostgreSQL, Celery, RabbitMQ</dd></div>
 </dl>
-<p style="margin: 24px 0 0; padding: 16px 20px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51; max-width: 60em"><strong style="font-weight: 600; color: #202A31">Miten tätä tapauskuvausta kannattaa lukea.</strong> Kuvaus käsittelee teknistä työtä: alustaan rakennettuja työnkulkuja, datakontrolleja ja tietoturvatoimia. Ohjelmisto tukee vaatimustenmukaisuutta, mutta se on vain yksi osa sitä organisaation ja juridisen työn rinnalla.</p>
+<p style="margin: 24px 0 0; padding: 16px 20px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51; max-width: 60em"><strong style="font-weight: 600; color: #202A31">Miten tätä tapauskuvausta kannattaa lukea.</strong> Kuvaus käsittelee teknistä työtä: alustaan rakennettuja työnkulkuja, datakontrolleja ja tietoturvatoimia. Ohjelmisto tukee vaatimustenmukaisuutta, mutta se on vain yksi osa sitä organisaation ja juridisen työn rinnalla. Oma osuuteni oli tekniset kontrollit ja valmius vaatimustenmukaisuuteen, ei oikeudellinen neuvonta tai sertifiointi.</p>
 </section>
 
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
@@ -32,6 +32,8 @@
 
 <article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
 <section id="glance" aria-labelledby="glance-h" style="margin-bottom: 56px; border: 1px solid #D8D2C7; background: #FFFFFF; padding: 28px 30px"><h2 id="glance-h" style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 22px">Lyhyesti</h2><dl style="margin: 0"><div style="padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Ongelma</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Monivuokralainen alusta säilyttää henkilötietoja, sopimuksia ja suostumuksia monelle organisaatiolle. Sen piti täyttää GDPR:n, EU:n tekoälysäädöksen ja tietoturvan vaatimukset hidastamatta tuotekehitystä.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Oma osuuteni</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Suunnittelin arkkitehtuurin ja vaatimustenmukaisuuden mallin ja rakensin keskeiset osat itse. Laajempi kehitystiimi rakensi tuoteominaisuudet sen päälle.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Tekninen ratkaisu</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Django, DRF, PostgreSQL, Celery ja RabbitMQ. Vaatimustenmukaisuuden logiikka on yhteisten liittimien takana, ja mukana on tokenisointiholvi, peukaloinnin paljastava audit-loki ja automaattiset tarkistukset jokaisessa muutoksessa.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Liiketoiminnan tulos</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Vaatimustenmukaisuuden säännöt ovat yhdessä paikassa sen sijaan, että ne toistuisivat jokaisessa sovelluksessa. Tuoteominaisuudet käyttävät samoja yksityisyyden suojauksia, ja arkaluonteisista toimista jää audit-merkintä, jonka voi näyttää asiakkaille ja auditoijille.</dd></div></dl></section>
+<p style="margin: -40px 0 56px; font-size: 14.5px; color: #4E5A61">Lukuaika noin 15 minuuttia. Yllä oleva tiivistelmä on lyhyt versio; lukuluettelosta pääset suoraan mihin tahansa osaan.</p>
+
 
 <section id="summary" style="margin-bottom: 72px">
 <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Tiivistelmä</h2>
@@ -51,7 +53,7 @@
 <tr><th scope="row" style="text-align: left; padding: 13px 16px 13px 0; font-weight: 500">Tietoturvan tekninen toteutus</th><td style="padding: 13px 0; color: #3E4A51">Salaisuuksien skannaus, SSRF-suojaus, pyyntörajoitukset, kehittäjien suojaukset</td></tr>
 </tbody>
 </table>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="architecture" style="margin-bottom: 72px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 1</p>
@@ -87,7 +89,7 @@
 <li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Käyttäjät eivät voi käsitellä toisen vuokralaisen tietoja</span></li>
 <li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid #D8D2C7"><span>Virheilmoitukset, jotka eivät paljasta muiden vuokralaisten tietoja</span></li>
 </ul>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="privacy" style="margin-bottom: 40px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 3</p>
@@ -141,7 +143,7 @@
 <li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 10px 0"><span>Henkilötiedot poistetaan virheseurannasta ja kävijöiden IP-osoitteista, ja tietosuojaseloste on tarkistettu koodin toimintaa vasten</span></li>
 </ul>
 </details>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 <p style="margin: 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 600"><span style="color: #4E5A61; font-weight: 400">Jatkuu yhdeksällä teknisellä mallilla</span><a href="#patterns">Seuraavaksi: Tekniset mallit</a></p>
 </article>
 </div>
@@ -457,7 +459,7 @@
 <li>Epäonnistunut tekoälykutsu ei koskaan pysäytä tapausta: se menee ihmiselle merkittynä tapaukseksi, jossa ei ole tekoälyn näyttöä</li>
 <li>Moderointinäytön pehmeä poisto</li>
 </ul>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="protection" style="margin-bottom: 72px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 5</p>
@@ -487,7 +489,7 @@
 <figcaption style="margin-top: 16px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Lataukset kulkevat yhteistä polkua, ja tiedostojen käyttö kirjataan.</figcaption>
 </figure>
 <p style="margin: 0 0 24px">Tiedostoissa on alustan arkaluonteisinta dataa. Yksilölliset tallennusavaimet, eheystarkistus latauksessa, osapuolikohtainen pääsy, DLP-kuviohaku, moderointipalvelu, vain rasterimuotoiset julkiset kuvat ja vain alustan sisäiset PDF-resurssit toimivat yhdessä, ja tiedostojen käyttö kirjataan.</p>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="audit" style="margin-bottom: 72px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 6</p>
@@ -510,7 +512,7 @@
 <li>Historia- ja muutosrajapinnat, asynkroniset JSON-raporttiviennit, oikeuspyyntöjen otteet, säilytysajan ehdokkaat ja arkistointi, jokainen tarkistettuna kutsujan rajausta vasten tapahtuma kerrallaan.</li>
 </ul>
 </details>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="versioning" style="margin-bottom: 40px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 7</p>
@@ -542,7 +544,7 @@
 <li>Tuntikirjausten korjaukset sekä työselvitysten tilannekuvat Merkle-juuren todisteineen</li>
 <li>Säilytykset oikeudellisista, riita-, tutkinta- ja viranomaissyistä käyttöoikeustarkistuksin</li>
 </ul>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 <p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="#privacy">Edellinen: Tietosuojan tekninen toteutus</a><a href="#ai">Seuraava: Vastuullinen tekoäly</a></p>
 </article>
 </div>
@@ -596,7 +598,7 @@
 </tbody>
 </table>
 <p style="margin: 10px 0 0; font-size: 14px; color: #4E5A61">Tekoälyä koskevalla digitaalisella omnibus-asetuksella (EU) 2026/1744 muutettuna. Tarkistettu joulukuussa 2026.</p>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="security" style="margin-bottom: 72px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 9</p>
@@ -625,7 +627,7 @@
 <div style="display: grid; grid-template-columns: minmax(0, 14em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Kehittäjien suojaukset</dt><dd style="margin: 0; color: #3E4A51">Repositorion säännöt ihmisille ja tekoälykoodausagenteille, joita hookit valvovat ennen kuin koodi lähtee kannettavalta</dd></div>
 </dl>
 
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section id="lessons" style="margin-bottom: 72px">
 <p style="margin: 0 0 6px; font-size: 14px; color: #4E5A61">Luku 10</p>
@@ -650,7 +652,7 @@
 <div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Tekoälyn metatiedoista hallinta alkaa</dt><dd style="margin: 0; color: #3E4A51">Liput tekevät valvonnasta koodissa toteutettavaa. Luokittelu ja riskienhallinta rakennetaan niiden päälle.</dd></div>
 <div style="padding: 18px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-family: Manrope, sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 4px">Tekniset kontrollit ja johtamisjärjestelmä ovat eri asioita</dt><dd style="margin: 0; color: #3E4A51">Toimitusputket ja suojaukset tuottavat näyttöä. Sen päättäminen, mitkä riskit ovat merkittäviä ja kuka niistä vastaa, on johdon päätös.</dd></div>
 </dl>
-</section>
+<p style="margin: 20px 0 0; font-size: 14px"><a href="#main" style="color: #4E5A61">Takaisin ylös</a></p></section>
 
 <section style="margin-bottom: 64px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 340px; min-width: 0">

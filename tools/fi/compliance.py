@@ -5,8 +5,8 @@ COMP = {
 "Platform": "Alusta", "European B2B freelance management platform": "Eurooppalainen B2B-alusta freelancereiden hallintaan",
 "Chief Technology Officer and technical architect": "Teknologiajohtaja (CTO) ja tekninen arkkitehti", "2025 to present": "2025–",
 "Core stack": "Keskeinen teknologia", "How to read this case study.": "Miten tätä tapauskuvausta kannattaa lukea.",
-"It describes engineering work: the workflows, data controls and security measures built into the platform. Software supports compliance, but it is one part of it, alongside organisational and legal work.":
- "Kuvaus käsittelee teknistä työtä: alustaan rakennettuja työnkulkuja, datakontrolleja ja tietoturvatoimia. Ohjelmisto tukee vaatimustenmukaisuutta, mutta se on vain yksi osa sitä organisaation ja juridisen työn rinnalla.",
+"It describes engineering work: the workflows, data controls and security measures built into the platform. Software supports compliance, but it is one part of it, alongside organisational and legal work. My part was the technical controls and compliance readiness, not legal advice or certification.":
+ "Kuvaus käsittelee teknistä työtä: alustaan rakennettuja työnkulkuja, datakontrolleja ja tietoturvatoimia. Ohjelmisto tukee vaatimustenmukaisuutta, mutta se on vain yksi osa sitä organisaation ja juridisen työn rinnalla. Oma osuuteni oli tekniset kontrollit ja valmius vaatimustenmukaisuuteen, ei oikeudellinen neuvonta tai sertifiointi.",
 "Executive summary": "Tiivistelmä", "Architecture and multi-tenancy": "Arkkitehtuuri ja monivuokralaisuus", "Engineering patterns": "Tekniset mallit",
 "Privacy engineering": "Tietosuojan tekninen toteutus", "Moderation and accountability": "Moderointi ja vastuu", "Tokenisation and files": "Tokenisointi ja tiedostot",
 "Audit trail": "Audit-loki", "Versioning": "Versiointi", "Responsible AI": "Vastuullinen tekoäly", "Security engineering": "Tietoturvan tekninen toteutus",

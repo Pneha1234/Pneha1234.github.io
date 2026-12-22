@@ -28,8 +28,8 @@
     "path": "ai-first-engineering/",
     "title_en": "AI-first software engineering consultant in Finland | Neha Pandey",
     "description_en": "Help introducing AI coding agents without losing engineering discipline: written rules, guardrails, review agents and human approval before every merge. AI-generated code is untrusted until reviewed.",
-    "title_fi": "AI-first-ohjelmistokehitys: tekoälykoodausagentit ja kurinalainen varmennus | Neha Pandey",
-    "description_fi": "Miten Neha Pandey rakentaa ohjelmistoja tekoälykoodausagenttien kanssa: kirjatut säännöt, suojaukset, katselmointiagentit ja ihmisen katselmointi."
+    "title_fi": "Tekoälyavusteinen ohjelmistokehitys ja konsultointi Suomessa | Neha Pandey",
+    "description_fi": "Apua tekoälykoodausagenttien käyttöönottoon ilman, että laatu kärsii: kirjatut säännöt, suojaukset, katselmointiagentit ja ihmisen hyväksyntä ennen jokaista mergeä. Python- ja Django-konsultointia pääkaupunkiseudulla."
   },
   {
     "id": "real-time-driver-data",
@@ -60,7 +60,7 @@
     "path": "contact/",
     "title_en": "Contact Neha Pandey | Start a project brief",
     "description_en": "Tell me about your software, SaaS, AI or compliance project in three short steps, book a free 30-minute call, or contact me directly. I reply within one business day.",
-    "title_fi": "Ota yhteyttä | Neha Pandey",
+    "title_fi": "Ota yhteyttä | Ohjelmisto- ja tekoälykonsultti Neha Pandey",
     "description_fi": "Kerro ohjelmisto-, SaaS-, tekoäly- tai vaatimustenmukaisuusprojektistasi kolmessa lyhyessä vaiheessa, varaa maksuton 30 minuutin puhelu tai ota yhteyttä suoraan. Vastaan yhden arkipäivän kuluessa."
   },
   {
