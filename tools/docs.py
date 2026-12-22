@@ -23,7 +23,12 @@ section{break-inside:avoid}
 def page(title, lang, body):
     return f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head><body>{body}</body></html>'
 
-CONTACT = ('<div class="contact"><span>{email}</span><span>{phone}</span><span>nehapandey.fi</span>'
+VERSION = {'en': 'Version 1.1, December 2026', 'fi': 'Versio 1.1, joulukuu 2026'}
+
+def web(site):
+    return site['base_url'].split('://',1)[-1].rstrip('/')
+
+CONTACT = ('<div class="contact"><span>{email}</span><span>{phone}</span><span>{web}</span>'
            '<span>linkedin.com/in/neha-pandey-dev</span><span>github.com/Pneha1234</span><span>{city}</span></div>')
 
 CAP2 = {
@@ -31,7 +36,7 @@ CAP2 = {
   role='Independent software engineering and AI consultant', place='Vantaa, Finland',
   tagline='Thoughtful engineering. Practical outcomes.',
   lead='I help companies build, modernise and scale backend systems, SaaS platforms and AI features, and I build privacy, security and AI governance into the software itself rather than bolting them on later.',
-  glance='At a glance', stats=[('7+ years','Python backend engineering in production'),('20+ engineers','led across cross-functional teams'),('Multi-tenant SaaS','a large platform I architected'),('Finland + EU','on-site in the Helsinki region, remote across Europe')],
+  glance='At a glance', stats=[('7+ years','Python backend engineering in production'),('22 engineers','across four fintech teams I led'),('Multi-tenant SaaS','a large platform I architected'),('Finland + EU','on-site in the Helsinki region, remote across Europe')],
   h_help='What I help with', help=[('Software engineering','Build and modernise production backends: APIs, integrations and data models that are tested and documented.'),
    ('SaaS architecture','Scale a SaaS platform securely, with a clear tenant and access model and a staged modernisation plan.'),
    ('AI engineering','Put AI to work in real business workflows, with evaluation, human oversight and an audit trail.'),
@@ -42,17 +47,17 @@ CAP2 = {
    ('Fractional CTO and technical leadership','Monthly retainer','Architecture decisions, engineering processes, team leadership and delivery oversight.')],
   h_how='How I work', how=['A short discovery call, then a written proposal with scope, deliverables, price and how changes are handled.','Work happens in your repository and through your review and release process.','AI speeds up the work, but I stay responsible for it. AI-generated code is untrusted until it is reviewed and verified, and I review and merge every change myself.','You keep control of your code, data, credentials, AI providers and release approvals.'],
   h_exp='Selected experience', exp=[('Multi-tenant B2B SaaS, Europe','Architecture and engineering leadership; a multi-level tenant model, privacy engineering, audit trails and responsible AI built into the product.'),
-   ('Fintech payments platform','Led four teams (22 engineers); designed APIs and fraud-detection rules, with about 20% fewer false-positive flags per 1,000 transactions as a team result.'),
+   ('Fintech payments platform','Led four teams (22 engineers); fraud rules cut false-positive flags per 1,000 transactions by about 20%.'),
    ('Real-time data on AWS','Serverless ingestion with API Gateway, Lambda, Kinesis and SQS, feeding services on ECS and Aurora PostgreSQL.'),
    ('Healthcare platform','Core workflows and data model for appointments, prescriptions and payments.')],
   h_tech='Technology', tech=['Python, Django, FastAPI, Flask','PostgreSQL, Redis, Celery, RabbitMQ','AWS: ECS, Lambda, API Gateway, SQS, Kinesis, Aurora','Docker, CI/CD, OAuth2 and JWT','LLMs, RAG, AI agents, MCP, evaluation'],
   h_cred='Recognition', cred=['Verisk Way To Go Award, 2022 (twice)','Speaker, Google DevFest 2021','Open-source contributor, Canonical cloud-init','AI Agents Intensive, Google and Kaggle, 2025'],
-  h_contact='Contact', cta='Start with a short call. Send a brief at nehapandey.fi/contact or email me.'),
+  h_contact='Contact', cta='Start with a short call. Send a brief at {web}/contact or email me.'),
  'fi': dict(title='Neha Pandey, osaamiskuvaus', lang='fi',
   role='Itsenäinen ohjelmistokehityksen ja tekoälyn konsultti', place='Vantaa',
   tagline='Harkittua ohjelmistotyötä. Käytännön tuloksia.',
   lead='Autan yrityksiä rakentamaan, uudistamaan ja skaalaamaan backend-järjestelmiä, SaaS-alustoja ja tekoälyominaisuuksia. Rakennan tietosuojan, tietoturvan ja tekoälyn hallinnan osaksi itse ohjelmistoa sen sijaan, että ne lisättäisiin jälkikäteen.',
-  glance='Lyhyesti', stats=[('7+ vuotta','Python-backend-kehitystä tuotannossa'),('20+ kehittäjää','johdettuna monialaisissa tiimeissä'),('Monivuokralainen SaaS','suunnittelemani laaja alusta'),('Suomi + EU','paikan päällä pääkaupunkiseudulla, etänä koko Euroopassa')],
+  glance='Lyhyesti', stats=[('7+ vuotta','Python-backend-kehitystä tuotannossa'),('22 kehittäjää','johtamissani neljässä fintech-tiimissä'),('Monivuokralainen SaaS','suunnittelemani laaja alusta'),('Suomi + EU','paikan päällä pääkaupunkiseudulla, etänä koko Euroopassa')],
   h_help='Missä autan', help=[('Ohjelmistokehitys','Tuotannon backendit rakennettuina ja uudistettuina: testatut ja dokumentoidut rajapinnat, integraatiot ja tietomallit.'),
    ('SaaS-arkkitehtuuri','SaaS-alusta, joka kasvaa turvallisesti: selkeä vuokralais- ja käyttöoikeusmalli sekä vaiheistettu uudistussuunnitelma.'),
    ('Tekoälykehitys','Tekoäly osaksi oikeita liiketoiminnan prosesseja arvioinnin, ihmisen valvonnan ja kirjausketjun kanssa.'),
@@ -68,7 +73,7 @@ CAP2 = {
    ('Terveydenhuollon alusta','Ajanvarausten, reseptien ja maksujen keskeiset työnkulut ja tietomalli.')],
   h_tech='Teknologiat', tech=['Python, Django, FastAPI, Flask','PostgreSQL, Redis, Celery, RabbitMQ','AWS: ECS, Lambda, API Gateway, SQS, Kinesis, Aurora','Docker, CI/CD, OAuth2 ja JWT','LLM-mallit, RAG, tekoälyagentit, MCP, arviointi'],
   h_cred='Tunnustukset', cred=['Verisk Way To Go -palkinto 2022 (kahdesti)','Puhuja, Google DevFest 2021','Avoimen lähdekoodin kehittäjä, Canonical cloud-init','AI Agents Intensive, Google ja Kaggle, 2025'],
-  h_contact='Yhteystiedot', cta='Aloitetaan lyhyellä puhelulla. Lähetä kuvaus osoitteessa nehapandey.fi/fi/contact tai sähköpostilla.'),
+  h_contact='Yhteystiedot', cta='Aloitetaan lyhyellä puhelulla. Lähetä kuvaus osoitteessa {web}/fi/contact tai sähköpostilla.'),
 }
 CAP_CSS = """
 @font-face{font-family:Inter;src:url(../assets/fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
@@ -79,7 +84,7 @@ CAP_CSS = """
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,sans-serif;color:#202A31;font-size:8.2pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:210mm;height:296mm;overflow:hidden;display:grid;grid-template-columns:64mm 1fr;grid-template-rows:auto 1fr auto}
-header{grid-column:1/-1;background:#F5F3EE;padding:10mm 14mm 7mm;border-bottom:1px solid #D8D2C7;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+header{grid-column:1/-1;background:#F5F3EE;padding:8mm 14mm 5mm;border-bottom:1px solid #D8D2C7;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
 .wm{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:21pt;margin:0;line-height:1}
 .role{margin:4px 0 0;font-size:9.5pt;color:#3E4A51}
 .tag{font-family:Manrope,sans-serif;font-weight:600;color:#244B40;font-size:9.5pt;text-align:right;margin:0}
@@ -93,7 +98,7 @@ main{padding:7mm 13mm 4mm 10mm}
 .lead{font-family:Manrope,sans-serif;font-weight:500;font-size:10.4pt;line-height:1.42;margin:0 0 4.5mm;color:#202A31}
 h2{font-family:Manrope,sans-serif;font-weight:700;font-size:10.5pt;color:#244B40;margin:0 0 3mm;display:flex;align-items:center;gap:8px}
 h2::after{content:"";flex:1;height:1px;background:#D8D2C7}
-.block{margin-bottom:4.2mm}
+.block{margin-bottom:3.6mm}
 .help{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 6mm}
 .help div{border-left:2.5px solid #244B40;padding-left:3mm}.help b{display:block;font-size:8.9pt}
 .help div:last-child{grid-column:1/-1;border-left-color:#202A31;background:#F5F3EE;padding:2.5mm 3mm}
@@ -102,11 +107,11 @@ h2::after{content:"";flex:1;height:1px;background:#D8D2C7}
 .ways b{display:block;font-family:Manrope,sans-serif;font-size:8.9pt;line-height:1.3;margin-bottom:2px}.ways i{display:block;font-style:normal;color:#244B40;font-weight:600;font-size:7.9pt;margin-bottom:3px}
 ul.how{margin:0;padding-left:4mm}ul.how li{margin-bottom:2px}
 .exp div{display:grid;grid-template-columns:38mm 1fr;gap:4mm;padding:2px 0 4px;border-bottom:1px solid #EAE5DC}.exp b{font-size:8.7pt}
-footer{grid-column:1/-1;border-top:1px solid #D8D2C7;padding:4mm 14mm;display:flex;justify-content:space-between;font-size:7.8pt;color:#4E5A61;background:#F5F3EE}
+footer{grid-column:1/-1;border-top:1px solid #D8D2C7;padding:2.8mm 14mm;display:flex;justify-content:space-between;gap:6mm;font-size:7.6pt;color:#4E5A61;background:#F5F3EE}
 footer b{color:#244B40}
 html[lang=fi] body{font-size:7.85pt}
 html[lang=fi] .lead{font-size:9.9pt;margin-bottom:3.5mm}
-html[lang=fi] .block{margin-bottom:3.4mm}
+html[lang=fi] .block{margin-bottom:3mm}
 """
 def capability(lang, site):
     c = CAP2[lang]
@@ -120,13 +125,13 @@ def capability(lang, site):
       f'<aside><section><h3>{c["glance"]}</h3>{stats}</section>'
       f'<section><h3>{c["h_tech"]}</h3><ul>{tech}</ul></section>'
       f'<section><h3>{c["h_cred"]}</h3><ul>{cred}</ul></section>'
-      f'<section><h3>{c["h_contact"]}</h3><p class="c">{site["email"]}<br>{site["phone_display"]}<br>nehapandey.fi<br>linkedin.com/in/neha-pandey-dev</p></section></aside>'
+      f'<section><h3>{c["h_contact"]}</h3><p class="c">{site["email"]}<br>{site["phone_display"]}<br>{web(site)}<br>linkedin.com/in/neha-pandey-dev</p></section></aside>'
       f'<main><p class="lead">{c["lead"]}</p>'
       f'<div class="block"><h2>{c["h_help"]}</h2><div class="help">{helps}</div></div>'
       f'<div class="block"><h2>{c["h_ways"]}</h2><div class="ways">{ways}</div></div>'
       f'<div class="block"><h2>{c["h_how"]}</h2><ul class="how">{how}</ul></div>'
       f'<div class="block exp"><h2>{c["h_exp"]}</h2>{exp}</div></main>'
-      f'<footer><span>{c["cta"]}</span><b>nehapandey.fi</b></footer></div>')
+      f'<footer><span>{c["cta"].format(web=web(site))}</span><span>{VERSION[lang]}</span><b>{web(site)}</b></footer></div>')
     return f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{c["title"]}</title><style>{CAP_CSS}</style></head><body>{body}</body></html>'
 
 def cv(site):
@@ -157,8 +162,8 @@ def cv(site):
       'Python, Flask, REST APIs, SQLAlchemy')]
     jh = ''.join(f'<section><h3>{t}</h3><p class="meta">{m}</p><ul>' + ''.join(f'<li>{b}</li>' for b in bl) + f'</ul><p class="meta">{tech}</p></section>' for t, m, bl, tech in jobs)
     body = ('<h1>NEHA PANDEY</h1><p class="role">Software engineer and CTO. Independent technology consultant, Finland.</p>'
-            + CONTACT.format(email=site['email'], phone=site['phone_display'], city='Vantaa, Finland')
-            + '<h2>Summary</h2><p class="lead">Software engineer with more than seven years of experience designing and delivering backend systems and cloud architecture, from individual contributor to technical architect and engineering leader. I own system architecture end to end, have led cross-functional teams of 20+ engineers, and work with product on roadmap and hiring decisions. Strong in AWS, Python (FastAPI, Django, Flask) and applied generative AI.</p>'
+            + CONTACT.format(email=site['email'], phone=site['phone_display'], web=web(site), city='Vantaa, Finland') + '<p style="margin:2mm 0 0;font-size:8pt;color:#4E5A61">Updated December 2026</p>'
+            + '<h2>Summary</h2><p class="lead">Software engineer with more than seven years of experience designing and delivering backend systems and cloud architecture, from individual contributor to technical architect and engineering leader. I own system architecture end to end, have led four cross-functional teams of 22 engineers, and work with product on roadmap and hiring decisions. Strong in AWS, Python (FastAPI, Django, Flask) and applied generative AI.</p>'
             + '<h2>Experience</h2>' + jh
             + '<div class="two"><div><h2>Skills</h2><p><strong>Core:</strong> Python, Django, DRF, FastAPI, Flask, PostgreSQL, Redis, REST API design, AWS (ECS, Lambda, API Gateway, SQS, RDS), Docker, OAuth2/JWT, system design, microservices, Git, pytest.</p><p><strong>Also:</strong> C# (.NET), GraphQL, DynamoDB, Kafka, asyncio, Sentry, CI/CD, AWS (SNS, Kinesis, CloudFormation, KMS, Secrets Manager), LLMs (OpenAI, Hugging Face), prompt engineering, vector databases, AI coding agents, Agile.</p></div>'
             + '<div><h2>Achievements</h2><ul><li>Verisk Way To Go Award, February and June 2022</li><li>Speaker, DevFest 2021 (Google Developer Group), on the Factory design pattern</li><li>Open-source contributor, Canonical cloud-init</li><li>Women Developer Academy, Women Techmakers, 2021</li><li>First Winter Nepal AI School, 2018</li><li>AI Agents Intensive, Google and Kaggle, December 2025</li><li>Generative AI with Large Language Models, Coursera, March 2024</li></ul></div></div>'
