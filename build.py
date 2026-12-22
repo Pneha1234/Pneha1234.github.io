@@ -119,7 +119,14 @@ def main():
         f.write(redirect.format(t='Neha Pandey', u=base + '/#about'))
 
     with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
+        ai = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+              'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'DuckAssistBot', 'MistralAI-User']
+        f.write("# Search engines and AI assistants are welcome to read and recommend this site.\n")
+        for bot in ai:
+            f.write(f"User-agent: {bot}\nAllow: /\nDisallow: /admin/\n\n")
         f.write(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {base}/sitemap.xml\n")
+    with open(os.path.join(OUT, 'llms.txt'), 'w') as f:
+        f.write(LLMS.format(base=base, email=site['email'], phone=site['phone_display'], linkedin=site['linkedin'], github=site['github'], booking=site.get('booking_url', base + '/contact/')))
     with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n')
         today = datetime.date.today().isoformat()
@@ -132,6 +139,46 @@ def main():
     with open(os.path.join(OUT, '.nojekyll'), 'w') as f:
         f.write('')
     print(f'Built {len(sitemap)} pages into _site/' + (' (preview links)' if PREVIEW else ''))
+
+
+LLMS = """# Neha Pandey
+
+> Independent software engineering and AI consultant based in Vantaa, Finland. Python and Django backend development, multi-tenant SaaS architecture, AI engineering, AI-first software delivery and privacy, security and AI governance built into software. Available on-site in Helsinki, Espoo and Vantaa and remotely across Europe. Works in English; the website and documents are also in Finnish.
+
+Neha has 7+ years of production Python backend experience, is CTO of a European B2B SaaS platform, and previously led four fintech teams (22 engineers). Her consulting practice is independent of that role.
+
+## Services
+
+- [Software engineering]({base}/#services): build and modernise production backends, APIs and integrations (Python, Django, FastAPI, PostgreSQL, AWS)
+- [SaaS architecture]({base}/#services): multi-tenant design, tenant isolation, access models and staged modernisation
+- [AI engineering]({base}/#services): LLM features, AI agents and retrieval with evaluation, human oversight and audit trails
+- [AI-first software engineering]({base}/ai-first-engineering/): introducing AI coding agents with written rules, guardrails, review agents and human approval
+- [Security and technology governance]({base}/#services): GDPR, EU AI Act and security requirements implemented as technical controls (not legal advice or certification)
+- Ways to start: architecture and technology assessment (fixed price, typically one to two weeks), software and AI development (hourly or per project), fractional CTO and technical leadership (monthly retainer)
+
+## Case studies
+
+- [Engineering compliance into a multi-tenant SaaS platform]({base}/case-studies/saas-compliance/)
+- [Designing a governed AI platform for a multi-tenant SaaS]({base}/case-studies/governed-ai-platform/)
+- [Fewer false fraud flags on a multi-currency eWallet]({base}/case-studies/fintech-ewallet/)
+- [Ingesting real-time driver data on AWS]({base}/case-studies/real-time-driver-data/)
+- [One system for appointments, prescriptions and payments]({base}/case-studies/healthcare-platform/)
+
+## Contact
+
+- [Project brief form]({base}/contact/)
+- [Book a free 30-minute call]({booking})
+- Email: {email}
+- Phone: {phone}
+- LinkedIn: {linkedin}
+- GitHub: {github}
+
+## Optional
+
+- [Suomeksi (Finnish version)]({base}/fi/)
+- [Capability statement (PDF)]({base}/assets/docs/neha-pandey-capability-statement.pdf)
+- [Privacy notice]({base}/privacy/)
+"""
 
 
 def jsonld_for(p, site, base, lang):
