@@ -29,7 +29,7 @@ COMP = {
  "Vuokralaisten eristys on yhtä aikaa ohjelmistoarkkitehtuurin ja tietosuojan vaatimus. Jos vuokralainen pystyy lukemaan toisen oikeuspyynnön, suostumuksen tai audit-historian, kyse on sekä virheestä että henkilötietojen paljastumisesta. Siksi jokainen vaatimustenmukaisuuteen liittyvä tieto rajataan samalla tavalla kuin liiketoimintadata.",
 "Request": "Pyyntö", "JWT authentication": "JWT-tunnistautuminen", "Scope resolution": "Rajauksen ratkaisu",
 "Platform › Tenant › Marketplace › Company › Vendor": "Alusta › Vuokralainen › Markkinapaikka › Yritys › Toimittaja",
-"Permission check": "Oikeuksien tarkistus", "RBAC, scoped per level": "RBAC, rajattu tasoittain", "Django apps": "Django-sovellukset", "40+, scoped queries": "yli 40, rajatut kyselyt",
+"Permission check": "Oikeuksien tarkistus", "RBAC, scoped per level": "RBAC, rajattu tasoittain", "Django apps": "Django-sovellukset", "scoped queries": "rajatut kyselyt",
 "Tenant-scoped compliance records": "Vuokralaiskohtaiset vaatimustenmukaisuustiedot", "Rights requests": "Oikeuspyynnöt", "Consent records": "Suostumukset", "Legal holds": "Oikeudelliset säilytykset", "Audit events": "Audit-tapahtumat",
 "Background workers": "Taustaprosessit", "Celery + RabbitMQ: invitations, retention, rights requests": "Celery + RabbitMQ: kutsut, säilytysajat, oikeuspyynnöt",
 "Simplified. Each request is resolved to one scope, and the permission check and every query use that scope.": "Yksinkertaistettu. Jokainen pyyntö ratkaistaan yhteen rajaukseen, jota sekä oikeuksien tarkistus että jokainen kysely käyttävät.",
@@ -59,9 +59,9 @@ COMP = {
 "Personal data scrubbed from error monitoring and visitor IP addresses; privacy notice checked against what the code does": "Henkilötiedot poistetaan virheseurannasta ja kävijöiden IP-osoitteista, ja tietosuojaseloste on tarkistettu koodin toimintaa vasten",
 "Continues with nine engineering patterns": "Jatkuu yhdeksällä teknisellä mallilla", "Next: Engineering patterns": "Seuraavaksi: Tekniset mallit",
 "Nine engineering patterns behind the platform": "Alustan taustalla olevat yhdeksän teknistä mallia",
-"Compliance holds up in a platform of 40 apps only if the rules live in a few places that features have to pass through. These are those places.":
- "Neljänkymmenen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi ominaisuuksien on kuljettava. Nämä ovat ne paikat.",
-"The whole picture": "Kokonaiskuva", "40 business apps": "40 liiketoimintasovellusta", "RFPs, proposals, agreements, timesheets, invoicing, profiles": "tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit",
+"Compliance holds up in a platform with many apps only if the rules live in a few places that features have to pass through. These are those places.":
+ "Monen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi ominaisuuksien on kuljettava. Nämä ovat ne paikat.",
+"The whole picture": "Kokonaiskuva", "Business apps": "Liiketoimintasovellukset", "RFPs, proposals, agreements, timesheets, invoicing, profiles": "tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit",
 "only through connectors": "vain liittimien kautta", "Compliance connectors: the only door into each module": "Vaatimustenmukaisuuden liittimet: ainoa reitti kuhunkin moduuliin",
 "Lifecycle": "Elinkaari", "Audit": "Audit", "Consent": "Suostumus", "Legal hold": "Oikeudellinen säilytys", "Retention": "Säilytys", "Rights": "Oikeudet", "Masking": "Peittäminen",
 "Inheritance": "Periytyminen", "Worker class.": "Työntekijäluokitus", "Entity lifecycle": "Entiteetin elinkaari", "lifecycles": "elinkaaret", "audit trail": "audit-loki", "versioning": "versiointi",
@@ -72,9 +72,9 @@ COMP = {
 "Tenant isolation rules": "Vuokralaisten eristyssäännöt", "Lifecycle-driven state": "Elinkaariohjattu tila", "Soft delete by rule": "Pehmeä poisto sääntönä",
 "Engineering guardrails": "Tekniset suojaukset", "Coded, translated errors": "Koodatut, käännetyt virheet", "Readiness ledger": "Valmiusrekisteri",
 "One door into each compliance module": "Yksi reitti kuhunkin vaatimustenmukaisuusmoduuliin",
-"Twelve connectors are the only way business code reaches consent, audit, retention, holds and the other compliance modules. Business apps call a connector. They never import a compliance module or touch its tables.":
- "Kaksitoista liitintä on ainoa tapa, jolla liiketoimintakoodi pääsee suostumuksiin, audit-lokiin, säilytykseen, säilytysvelvoitteisiin ja muihin vaatimustenmukaisuusmoduuleihin. Liiketoimintasovellukset kutsuvat liitintä. Ne eivät koskaan tuo moduulia suoraan käyttöön eivätkä koske sen tauluihin.",
-"That means the modules can change without touching 40 apps, and each cross-cutting rule lives in one place.": "Näin moduulit voivat muuttua koskematta 40 sovellukseen, ja jokainen läpileikkaava sääntö on yhdessä paikassa.",
+"Connectors are the only way business code reaches consent, audit, retention, holds and the other compliance modules. Business apps call a connector. They never import a compliance module or touch its tables.":
+ "Liittimet ovat ainoa tapa, jolla liiketoimintakoodi pääsee suostumuksiin, audit-lokiin, säilytykseen, säilytysvelvoitteisiin ja muihin vaatimustenmukaisuusmoduuleihin. Liiketoimintasovellukset kutsuvat liitintä. Ne eivät koskaan tuo moduulia suoraan käyttöön eivätkä koske sen tauluihin.",
+"That means the modules can change without touching every app, and each cross-cutting rule lives in one place.": "Näin moduulit voivat muuttua koskematta jokaiseen sovellukseen, ja jokainen läpileikkaava sääntö on yhdessä paikassa.",
 "Business code": "Liiketoimintakoodi", "Connector": "Liitin", "Module": "Moduuli", "Education": "Koulutus", "Work history": "Työhistoria", "Organisations": "Organisaatiot",
 "Business code never imports a compliance module directly.": "Liiketoimintakoodi ei koskaan käytä vaatimustenmukaisuusmoduulia suoraan.",
 "Privacy": "Tietosuoja", "One legal hold protects every delete": "Yksi oikeudellinen säilytys suojaa jokaisen poiston",
@@ -112,9 +112,9 @@ COMP = {
 "Real erasure, for GDPR or retention reasons, is a separate, audited path that ends with a certificate for the data covered by the erasure plan. So you can always answer the question of who deleted what, and why.": "Todellinen poisto GDPR- tai säilytysperusteella on erillinen, auditoitu polku, joka päättyy todistukseen poistosuunnitelman kattamista tiedoista. Näin voi aina vastata kysymykseen siitä, kuka poisti mitä ja miksi.",
 "Everyday delete": "Tavallinen poisto", "Delete request": "Poistopyyntö", "Marked deleted": "Merkitty poistetuksi", "Hidden from queries, kept for audit": "Piilotettu kyselyistä, säilytetään auditointia varten",
 "Genuine erasure": "Todellinen poisto", "Erasure plan": "Poistosuunnitelma", "Hold check, anonymise": "Säilytystarkistus, anonymisointi", "Certificate and audit event": "Todistus ja audit-tapahtuma",
-"Guardrails that keep 40 apps consistent": "Suojaukset, jotka pitävät 40 sovellusta yhtenäisinä",
-"104 engineering rules in ten areas, from API design and database use to security, translation and tenant isolation, are checked on every commit and push. Some block a change and some only warn, and overriding one needs a written reason.":
- "104 teknistä sääntöä kymmenellä alueella rajapintasuunnittelusta ja tietokannan käytöstä tietoturvaan, käännöksiin ja vuokralaisten eristykseen tarkistetaan jokaisessa commitissa ja pushissa. Osa estää muutoksen ja osa vain varoittaa, ja säännön ohittaminen vaatii kirjallisen perustelun.",
+"Guardrails that keep every app consistent": "Suojaukset, jotka pitävät jokaisen sovelluksen yhtenäisenä",
+"Engineering rules covering API design and database use, security, translation and tenant isolation are checked on every commit and push. Some block a change and some only warn, and overriding one needs a written reason.":
+ "Tekniset säännöt, jotka kattavat rajapintasuunnittelun, tietokannan käytön, tietoturvan, käännökset ja vuokralaisten eristyksen, tarkistetaan jokaisessa commitissa ja pushissa. Osa estää muutoksen ja osa vain varoittaa, ja säännön ohittaminen vaatii kirjallisen perustelun.",
 "Hooks stop risky git operations, and every change gets an adversarial pre-push review for logic, access and production risk. The same rules apply to people and to AI coding agents.":
  "Hookit pysäyttävät riskialttiit git-toiminnot, ja jokainen muutos käy ennen pushia läpi haastavan katselmoinnin logiikan, pääsyn ja tuotantoriskin osalta. Samat säännöt koskevat ihmisiä ja tekoälykoodausagentteja.",
 "Write code": "Koodin kirjoitus", "people or AI agents": "ihmiset tai tekoälyagentit", "Commit": "Commit", "rules on staged lines": "säännöt lisätyille riveille", "Push": "Push",

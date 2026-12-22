@@ -65,7 +65,7 @@
 <div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
 <div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Permission check<br><span style="color: #4E5A61">RBAC, scoped per level</span></div>
 <div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
-<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django apps<br><span style="color: #D7DED8">40+, scoped queries</span></div>
+<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django apps<br><span style="color: #D7DED8">scoped queries</span></div>
 </div>
 <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px">
 <div style="flex: 2 1 380px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
@@ -149,11 +149,11 @@
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">
 <p style="margin: 0 0 8px; font-size: 14px; color: #A9B2B7">Chapter 2</p>
 <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch">Nine engineering patterns behind the platform</h2>
-<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Compliance holds up in a platform of 40 apps only if the rules live in a few places that features have to pass through. These are those places.</p>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Compliance holds up in a platform with many apps only if the rules live in a few places that features have to pass through. These are those places.</p>
 
 <figure style="margin: 0; border: 1px solid #3A464E; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <p style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 17px; color: #F5F3EE">The whole picture</p>
-<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">40 business apps <span style="color: #A9B2B7">RFPs, proposals, agreements, timesheets, invoicing, profiles</span></div>
+<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">Business apps <span style="color: #A9B2B7">RFPs, proposals, agreements, timesheets, invoicing, profiles</span></div>
 <p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓ <span style="font-size: 12.5px">only through connectors</span></p>
 <div style="background: #F5F3EE; color: #202A31; padding: 14px 16px">
 <p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">Compliance connectors: the only door into each module</p>
@@ -191,8 +191,8 @@
 <div style="flex: 1 1 360px; min-width: 0">
 <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Architecture</p>
 <h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">One door into each compliance module</h3>
-<p style="margin: 0 0 12px">Twelve connectors are the only way business code reaches consent, audit, retention, holds and the other compliance modules. Business apps call a connector. They never import a compliance module or touch its tables.</p>
-<p style="margin: 0; color: #3E4A51">That means the modules can change without touching 40 apps, and each cross-cutting rule lives in one place.</p>
+<p style="margin: 0 0 12px">Connectors are the only way business code reaches consent, audit, retention, holds and the other compliance modules. Business apps call a connector. They never import a compliance module or touch its tables.</p>
+<p style="margin: 0; color: #3E4A51">That means the modules can change without touching every app, and each cross-cutting rule lives in one place.</p>
 </div>
 <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px 0; align-items: center">
@@ -343,8 +343,8 @@
 <article id="p7" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
 <div style="flex: 1 1 360px; min-width: 0">
 <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Delivery</p>
-<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Guardrails that keep 40 apps consistent</h3>
-<p style="margin: 0 0 12px">104 engineering rules in ten areas, from API design and database use to security, translation and tenant isolation, are checked on every commit and push. Some block a change and some only warn, and overriding one needs a written reason.</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Guardrails that keep every app consistent</h3>
+<p style="margin: 0 0 12px">Engineering rules covering API design and database use, security, translation and tenant isolation are checked on every commit and push. Some block a change and some only warn, and overriding one needs a written reason.</p>
 <p style="margin: 0; color: #3E4A51">Hooks stop risky git operations, and every change gets an adversarial pre-push review for logic, access and production risk. The same rules apply to people and to AI coding agents.</p>
 </div>
 <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">

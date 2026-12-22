@@ -65,7 +65,7 @@
 <div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
 <div style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 12px">Oikeuksien tarkistus<br><span style="color: #4E5A61">RBAC, rajattu tasoittain</span></div>
 <div aria-hidden="true" style="flex: none; display: flex; align-items: center; color: #4E5A61; font-family: Inter, sans-serif">→</div>
-<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django-sovellukset<br><span style="color: #D7DED8">yli 40, rajatut kyselyt</span></div>
+<div style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 12px">Django-sovellukset<br><span style="color: #D7DED8">rajatut kyselyt</span></div>
 </div>
 <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 18px">
 <div style="flex: 2 1 380px; border-top: 1.5px solid #A8B5AA; padding-top: 12px">
@@ -149,11 +149,11 @@
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 64px">
 <p style="margin: 0 0 8px; font-size: 14px; color: #A9B2B7">Luku 2</p>
 <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch">Alustan taustalla olevat yhdeksän teknistä mallia</h2>
-<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Neljänkymmenen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi ominaisuuksien on kuljettava. Nämä ovat ne paikat.</p>
+<p style="margin: 0 0 40px; font-size: 19px; color: #C9CFD2; max-width: 40em">Monen sovelluksen alustassa vaatimustenmukaisuus pitää vain, jos säännöt ovat muutamassa paikassa, joiden läpi ominaisuuksien on kuljettava. Nämä ovat ne paikat.</p>
 
 <figure style="margin: 0; border: 1px solid #3A464E; padding: 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <p style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 17px; color: #F5F3EE">Kokonaiskuva</p>
-<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">40 liiketoimintasovellusta <span style="color: #A9B2B7">tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit</span></div>
+<div style="border: 1.5px solid #C9CFD2; padding: 14px 16px; text-align: center">Liiketoimintasovellukset <span style="color: #A9B2B7">tarjouspyynnöt, tarjoukset, sopimukset, tuntikirjaukset, laskutus, profiilit</span></div>
 <p aria-hidden="true" style="margin: 6px 0; text-align: center; color: #A9B2B7; font-family: Inter, sans-serif">↓ <span style="font-size: 12.5px">vain liittimien kautta</span></p>
 <div style="background: #F5F3EE; color: #202A31; padding: 14px 16px">
 <p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">Vaatimustenmukaisuuden liittimet: ainoa reitti kuhunkin moduuliin</p>
@@ -191,8 +191,8 @@
 <div style="flex: 1 1 360px; min-width: 0">
 <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Arkkitehtuuri</p>
 <h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Yksi reitti kuhunkin vaatimustenmukaisuusmoduuliin</h3>
-<p style="margin: 0 0 12px">Kaksitoista liitintä on ainoa tapa, jolla liiketoimintakoodi pääsee suostumuksiin, audit-lokiin, säilytykseen, säilytysvelvoitteisiin ja muihin vaatimustenmukaisuusmoduuleihin. Liiketoimintasovellukset kutsuvat liitintä. Ne eivät koskaan tuo moduulia suoraan käyttöön eivätkä koske sen tauluihin.</p>
-<p style="margin: 0; color: #3E4A51">Näin moduulit voivat muuttua koskematta 40 sovellukseen, ja jokainen läpileikkaava sääntö on yhdessä paikassa.</p>
+<p style="margin: 0 0 12px">Liittimet ovat ainoa tapa, jolla liiketoimintakoodi pääsee suostumuksiin, audit-lokiin, säilytykseen, säilytysvelvoitteisiin ja muihin vaatimustenmukaisuusmoduuleihin. Liiketoimintasovellukset kutsuvat liitintä. Ne eivät koskaan tuo moduulia suoraan käyttöön eivätkä koske sen tauluihin.</p>
+<p style="margin: 0; color: #3E4A51">Näin moduulit voivat muuttua koskematta jokaiseen sovellukseen, ja jokainen läpileikkaava sääntö on yhdessä paikassa.</p>
 </div>
 <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 8px 0; align-items: center">
@@ -343,8 +343,8 @@
 <article id="p7" style="display: flex; flex-wrap: wrap; gap: 40px 56px; padding: 56px 0; border-bottom: 1px solid #D8D2C7; align-items: center">
 <div style="flex: 1 1 360px; min-width: 0">
 <p style="margin: 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #244B40">Toimitus</p>
-<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Suojaukset, jotka pitävät 40 sovellusta yhtenäisinä</h3>
-<p style="margin: 0 0 12px">104 teknistä sääntöä kymmenellä alueella rajapintasuunnittelusta ja tietokannan käytöstä tietoturvaan, käännöksiin ja vuokralaisten eristykseen tarkistetaan jokaisessa commitissa ja pushissa. Osa estää muutoksen ja osa vain varoittaa, ja säännön ohittaminen vaatii kirjallisen perustelun.</p>
+<h3 style="margin: 0 0 12px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2">Suojaukset, jotka pitävät jokaisen sovelluksen yhtenäisenä</h3>
+<p style="margin: 0 0 12px">Tekniset säännöt, jotka kattavat rajapintasuunnittelun, tietokannan käytön, tietoturvan, käännökset ja vuokralaisten eristyksen, tarkistetaan jokaisessa commitissa ja pushissa. Osa estää muutoksen ja osa vain varoittaa, ja säännön ohittaminen vaatii kirjallisen perustelun.</p>
 <p style="margin: 0; color: #3E4A51">Hookit pysäyttävät riskialttiit git-toiminnot, ja jokainen muutos käy ennen pushia läpi haastavan katselmoinnin logiikan, pääsyn ja tuotantoriskin osalta. Samat säännöt koskevat ihmisiä ja tekoälykoodausagentteja.</p>
 </div>
 <figure style="flex: 1 1 420px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 26px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
