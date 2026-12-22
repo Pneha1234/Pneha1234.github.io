@@ -124,6 +124,14 @@ textarea{resize:vertical}
   .site-header__inner{padding:12px 20px}
 }
 @media (max-width:760px){
+  #top{padding-top:40px!important;padding-bottom:56px!important;gap:40px!important}
+  #top p[style*="font-size: 21px"]{font-size:17.5px!important;margin-bottom:24px!important}
+  #top p[style*="margin: 0 0 28px; font-size: 15px"]{margin-bottom:16px!important}
+  #top > div:first-child{display:flex;flex-direction:column}
+  #top > div:first-child > *{order:3}
+  #top > div:first-child > p:first-child,#top > div:first-child > h1{order:1}
+  #top > div:first-child > h1{margin-bottom:22px!important}
+  #top > div:first-child > div:last-child{order:2;margin-bottom:28px}
   body{font-size:16px}
   /* section gutters */
   main [style*="max-width: 1200px"],main [style*="padding: 0 40px"]{padding-left:20px!important;padding-right:20px!important}
