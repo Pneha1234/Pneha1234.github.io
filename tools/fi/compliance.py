@@ -236,3 +236,14 @@ COMP = {
 "Delivery": "Toimitus", "Pre-push review": "Katselmointi ennen pushia", "Tenant isolation": "Vuokralaisten eristys", "Human review": "Ihmisen tarkistus",
 "prev h1": "edellinen h1", "prev h2": "edellinen h2", "prev h3": "edellinen h3",
 }
+
+COMP.update({
+"A multi-tenant platform holds personal data, contracts and consent records for many organisations. It had to meet GDPR, EU AI Act and information-security requirements without slowing down product work.":
+ "Monivuokralainen alusta säilyttää henkilötietoja, sopimuksia ja suostumuksia monelle organisaatiolle. Sen piti täyttää GDPR:n, EU:n tekoälysäädöksen ja tietoturvan vaatimukset hidastamatta tuotekehitystä.",
+"I designed the architecture and the compliance model, and built the core pieces myself. The wider development team built product features on top of it.":
+ "Suunnittelin arkkitehtuurin ja vaatimustenmukaisuuden mallin ja rakensin keskeiset osat itse. Laajempi kehitystiimi rakensi tuoteominaisuudet sen päälle.",
+"Django, DRF, PostgreSQL, Celery and RabbitMQ. Compliance logic sits behind shared connectors, with a tokenisation vault, a tamper-evident audit trail and automated checks on every change.":
+ "Django, DRF, PostgreSQL, Celery ja RabbitMQ. Vaatimustenmukaisuuden logiikka on yhteisten liittimien takana, ja mukana on tokenisointiholvi, peukaloinnin paljastava audit-loki ja automaattiset tarkistukset jokaisessa muutoksessa.",
+"Compliance rules live in one place instead of being repeated in every app. Product features reuse the same privacy controls, and sensitive actions leave an audit record that can be shown to customers and auditors.":
+ "Vaatimustenmukaisuuden säännöt ovat yhdessä paikassa sen sijaan, että ne toistuisivat jokaisessa sovelluksessa. Tuoteominaisuudet käyttävät samoja yksityisyyden suojauksia, ja arkaluonteisista toimista jää audit-merkintä, jonka voi näyttää asiakkaille ja auditoijille.",
+})

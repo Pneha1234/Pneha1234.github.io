@@ -21,9 +21,10 @@
 
 <section data-step="2">
 <div class="fields">
-<label class="field" style="flex-basis:100%">Mitä pitää rakentaa tai parantaa? <span class="help" id="desc-help">Muutama lause riittää: liiketoiminnan tavoite, kyseinen järjestelmä ja mikä ei nyt toimi.</span>
+<label class="field" style="flex-basis:100%">Mitä pitää rakentaa tai parantaa? <span class="help" id="desc-help">Muutama lause riittää. Kerro mielellään, mitä olet rakentamassa tai parantamassa, millainen tekninen ongelma on ja mikä ei nyt toimi.</span>
 <textarea name="description" rows="5" required minlength="10" aria-describedby="desc-help desc-err"></textarea>
 <span class="error" id="desc-err" hidden></span></label>
+<label class="field" style="flex-basis:100%">Käytetyt teknologiat <span class="opt">Valinnainen</span><input type="text" name="technologies" placeholder="Esimerkiksi Python, Django, PostgreSQL, AWS"></label>
 <label class="field">Yhteistyömalli <span class="opt">Valinnainen</span><select name="engagement"><option value="">En ole vielä varma</option><option>Kartoituspuhelu</option><option>Tuntiperusteinen konsultointi</option><option>Kiinteä projekti</option><option>Kuukausisopimus</option><option>Arkkitehtuuriarviointi</option><option>Tekninen johtaminen</option></select></label>
 <label class="field">Työskentelytapa <span class="opt">Valinnainen</span><select name="way_of_working"><option value="">En ole vielä varma</option><option>Etänä</option><option>Paikan päällä pääkaupunkiseudulla</option><option>Hybridi</option></select></label>
 <label class="field">Toivottu aloitus <span class="opt">Valinnainen</span><select name="start"><option value="">En ole vielä varma</option><option>Mahdollisimman pian</option><option>Kuukauden sisällä</option><option>1–3 kuukauden kuluttua</option><option>Myöhemmin</option></select></label>
@@ -61,6 +62,13 @@
 <div><dt>LinkedIn</dt><dd><a href="{{ site.linkedin }}">neha-pandey-dev</a></dd></div>
 <div><dt>Missä työskentelen</dt><dd>{{ site.city }}, Suomi. Paikan päällä Helsingissä, Espoossa ja Vantaalla; etänä koko Eurooppa.</dd></div>
 </dl>
-<p class="small">Jos haluat puhelun, valitse vaiheessa 2 ”Kartoituspuhelu”, niin ehdotan aikoja 30 minuutin videotapaamiselle.</p>
+<p><a class="btn btn--ghost" href="{{ site.booking_url }}">Varaa 30 minuutin puhelu</a></p>
+<p class="small">Valitse sinulle sopiva aika. Puhelu on maksuton ja pidetään Google Meetissä.</p>
+<h2>Mitä seuraavaksi tapahtuu</h2>
+<ol class="small">
+<li>Vastaan yhden arkipäivän kuluessa.</li>
+<li>Käymme lyhyen puhelun, jossa selvitämme ongelman.</li>
+<li>Lähetän kirjallisen tarjouksen, jossa on laajuus, aikataulu ja hinta.</li>
+</ol>
 </aside>
 </div>

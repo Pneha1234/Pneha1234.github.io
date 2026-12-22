@@ -28,7 +28,7 @@ for page, table in TABLES.items():
         left.append(txt); return m.group(0)
     out = re.sub(r'>([^<>]+)<', rep, s)
     out = re.sub(r"\{\{ url\('((?!assets)[^']*)'\) \}\}", r"{{ url('\1', lang='fi') }}", out)
-    out = out.replace('aria-label="On this page"', 'aria-label="Tällä sivulla"').replace('aria-label="Chapters"', 'aria-label="Luvut"')
+    out = out.replace('aria-label="On this page"', 'aria-label="Tällä sivulla"').replace('aria-label="Chapters"', 'aria-label="Luvut"').replace('aria-label="Chapters, part 2"', 'aria-label="Luvut, osa 2"').replace('aria-label="Chapters, part 3"', 'aria-label="Luvut, osa 3"')
     open(os.path.join(ROOT, 'src/pages/fi', page + '.html'), 'w', encoding='utf-8').write(out)
     real = [x for x in left if re.search('[a-z]{3}', x)]
     print(page, 'untranslated:', len(real)); [print('   ', x[:110]) for x in real[:60]]

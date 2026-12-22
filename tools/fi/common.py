@@ -107,3 +107,43 @@ RT = {
 "Brought API response times under one second through caching and indexing": "Sain rajapintojen vasteajat alle sekuntiin välimuistin ja indeksoinnin avulla",
 "Discuss a data pipeline": "Keskustellaan dataputkesta",
 }
+
+# Review round 2: "At a glance" summaries
+COMMON.update({
+"At a glance": "Lyhyesti",
+"The problem": "Ongelma",
+"My contribution": "Oma osuuteni",
+"Technical solution": "Tekninen ratkaisu",
+"Business outcome": "Liiketoiminnan tulos",
+"Intended outcome": "Tavoiteltu tulos",
+})
+FINTECH.update({
+"Fraud rules flagged too many legitimate transactions, holding up payments. Four teams were building payment microservices in parallel.":
+ "Petossäännöt merkitsivät liian monta oikeaa tapahtumaa epäilyttäviksi, mikä viivästytti maksuja. Neljä tiimiä rakensi maksujen mikropalveluja rinnakkain.",
+"I led delivery across four teams of 22 engineers, designed APIs and integrated fraud-detection rules into the transaction monitoring pipeline.":
+ "Johdin toimitusta neljässä tiimissä, joissa oli yhteensä 22 kehittäjää, suunnittelin rajapintoja ja integroin petostentunnistuksen säännöt tapahtumien valvontaputkeen.",
+"Python and FastAPI microservices, with fraud rules applied to each transaction inside the monitoring pipeline.":
+ "Python- ja FastAPI-mikropalvelut, joissa petossäännöt sovelletaan jokaiseen tapahtumaan valvontaputken sisällä.",
+"About 20% fewer false-positive fraud flags, the result of the four teams’ combined work. Fewer legitimate payments held for manual review.":
+ "Noin 20 % vähemmän virheellisiä petosmerkintöjä neljän tiimin yhteisen työn tuloksena. Harvempi oikea maksu jää odottamaan käsin tehtävää tarkistusta.",
+})
+HEALTH.update({
+"Appointments, prescriptions and payments had to work as one system without being tangled together.":
+ "Ajanvarausten, reseptien ja maksujen piti toimia yhtenä järjestelmänä ilman, että ne kietoutuvat toisiinsa.",
+"I built the workflows for appointments, consultations, prescriptions and payments, integrated payment gateways and a Viber chatbot, and designed the data model.":
+ "Rakensin työnkulut ajanvarauksille, konsultaatioille, resepteille ja maksuille, integroin maksupalvelut ja Viber-chatbotin sekä suunnittelin tietomallin.",
+"Python, Flask, REST APIs and SQLAlchemy on one relational data model.":
+ "Python, Flask, REST-rajapinnat ja SQLAlchemy yhden relaatiotietomallin päällä.",
+"A live platform covering the whole patient journey, from booking to payment, on a data model built to grow with the patient base.":
+ "Tuotannossa oleva alusta, joka kattaa koko potilaan polun ajanvarauksesta maksuun, ja tietomalli, joka kasvaa potilasmäärän mukana.",
+})
+RT.update({
+"A constant stream of driving events had to be accepted quickly, validated, kept in order per driver and passed to downstream services within seconds, without losing data.":
+ "Jatkuva ajotapahtumien virta piti ottaa vastaan nopeasti, tarkistaa, pitää kuljettajakohtaisesti järjestyksessä ja välittää eteenpäin sekunneissa ilman, että dataa katoaa.",
+"I owned the AWS architecture of the services and built the ingestion and processing functions in Python.":
+ "Vastasin palvelujen AWS-arkkitehtuurista ja rakensin vastaanotto- ja käsittelyfunktiot Pythonilla.",
+"API Gateway, Lambda, Kinesis partitioned by driver, SQS with dead-letter queues, ECS and Aurora PostgreSQL.":
+ "API Gateway, Lambda, kuljettajittain osioitu Kinesis, SQS ja dead-letter-jonot, ECS sekä Aurora PostgreSQL.",
+"Each stage scales and fails on its own, a bad record never blocks the stream, and API responses come back in under one second.":
+ "Jokainen vaihe skaalautuu ja vikaantuu omana kokonaisuutenaan, virheellinen tietue ei koskaan pysäytä virtaa, ja rajapinta vastaa alle sekunnissa.",
+})

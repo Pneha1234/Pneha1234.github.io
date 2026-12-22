@@ -31,6 +31,7 @@
 </nav>
 
 <article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+<section id="glance" aria-labelledby="glance-h" style="margin-bottom: 56px; border: 1px solid #D8D2C7; background: #FFFFFF; padding: 28px 30px"><h2 id="glance-h" style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 22px">At a glance</h2><dl style="margin: 0"><div style="padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">The problem</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">A multi-tenant platform holds personal data, contracts and consent records for many organisations. It had to meet GDPR, EU AI Act and information-security requirements without slowing down product work.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">My contribution</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">I designed the architecture and the compliance model, and built the core pieces myself. The wider development team built product features on top of it.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Technical solution</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Django, DRF, PostgreSQL, Celery and RabbitMQ. Compliance logic sits behind shared connectors, with a tokenisation vault, a tamper-evident audit trail and automated checks on every change.</dd></div><div style="border-top: 1px solid #EAE5DC; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 24px"><dt style="flex: 0 0 170px; font-weight: 600; color: #244B40">Business outcome</dt><dd style="flex: 1 1 320px; margin: 0; color: #3E4A51">Compliance rules live in one place instead of being repeated in every app. Product features reuse the same privacy controls, and sensitive actions leave an audit record that can be shown to customers and auditors.</dd></div></dl></section>
 
 <section id="summary" style="margin-bottom: 72px">
 <h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.015em">Executive summary</h2>
@@ -405,7 +406,7 @@
 </div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
 
-<nav aria-label="Chapters" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<nav aria-label="Chapters, part 2" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
 <p style="margin: 0 0 10px; font-weight: 600">Chapters</p>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
 <li><a href="#summary" style="color: #4E5A61">Executive summary</a></li>
@@ -547,7 +548,7 @@
 </div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
 
-<nav aria-label="Chapters" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<nav aria-label="Chapters, part 3" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
 <p style="margin: 0 0 10px; font-weight: 600">Chapters</p>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px">
 <li><a href="#summary" style="color: #4E5A61">Executive summary</a></li>

@@ -92,3 +92,23 @@ AIFIRST = {
 "I read the diff, ask for one change, and check that the export never includes another team’s data.": "Luen muutoksen, pyydän yhden korjauksen ja tarkistan, ettei vienti koskaan sisällä toisen tiimin tietoja.",
 "I merge the change. The report lists what was tested and what was not, for example very large exports, which we test on staging.": "Yhdistän muutoksen. Raportti kertoo, mitä testattiin ja mitä ei, esimerkiksi hyvin suuret viennit, jotka testaamme testiympäristössä.",
 }
+
+AIFIRST.update({
+"Who is responsible for what": "Kuka vastaa mistäkin",
+"AI agents do a lot of the typing. The decisions, and the accountability for them, stay with people.":
+ "Tekoälyagentit kirjoittavat suuren osan koodista. Päätökset ja vastuu niistä pysyvät ihmisillä.",
+"Who does what": "Kuka tekee mitä", "Stage": "Vaihe", "Who is responsible": "Vastuu",
+"Human-led": "Ihmisen johtama", "Human-led, with AI help": "Ihmisen johtama, tekoälyn avustama",
+"Implementation": "Toteutus", "AI agents, working to written rules": "Tekoälyagentit kirjattujen sääntöjen mukaan",
+"Testing": "Testaus", "Automated tests, then human review": "Automaattiset testit, sitten ihmisen tarkistus",
+"Security": "Tietoturva", "Enforced by guardrails and checks": "Suojaukset ja tarkistukset valvovat",
+"Code review": "Koodikatselmointi", "Review agents first; a person is accountable": "Ensin katselmointiagentit, vastuu on ihmisellä",
+"Release": "Julkaisu", "Human-controlled": "Ihmisen hallitsema",
+"In practice this means:": "Käytännössä tämä tarkoittaa:",
+"Specialist agents for different jobs, such as planning, implementation and tests.": "Erikoistuneet agentit eri tehtäviin, kuten suunnitteluun, toteutukseen ja testeihin.",
+"Tests written alongside the code, not afterwards.": "Testit kirjoitetaan koodin rinnalla, ei jälkikäteen.",
+"Independent review agents that only read and report.": "Itsenäiset katselmointiagentit, jotka vain lukevat ja raportoivat.",
+"Engineering rules kept in the repository, checked automatically.": "Tekniset säännöt pidetään repositoriossa ja tarkistetaan automaattisesti.",
+"Security and dependency checks before anything is pushed.": "Tietoturva- ja riippuvuustarkistukset ennen kuin mitään pushataan.",
+"A person approves every merge.": "Ihminen hyväksyy jokaisen mergen.",
+})

@@ -81,3 +81,26 @@ AIP = {
 "The platform updates the record and logs the decision in the suggestion ledger and the audit trail.": "Alusta päivittää tiedon ja kirjaa päätöksen ehdotusrekisteriin ja audit-lokiin.",
 "Illustrative scenario for the architecture design. It is not a description of a workflow running in production.": "Havainnollistava esimerkki arkkitehtuurisuunnitelmasta. Se ei kuvaa tuotannossa toimivaa työnkulkua.",
 }
+
+AIP.update({
+"What it means for the business": "Mitä se tarkoittaa liiketoiminnalle",
+"A B2B platform wanted AI help in everyday work without weakening tenant isolation, privacy or human accountability.":
+ "B2B-alusta halusi tekoälyn avuksi arjen työhön heikentämättä vuokralaisten eristystä, yksityisyyttä tai ihmisen vastuuta.",
+"I designed the architecture and the engineering approach.": "Suunnittelin arkkitehtuurin ja teknisen lähestymistavan.",
+"A model gateway, tenant-safe context, a separate suggestion ledger, evaluation gates and human approval before any record changes.":
+ "Mallien yhdyskäytävä, vuokralaiskohtaisesti turvallinen konteksti, erillinen ehdotusrekisteri, arviointiportit ja ihmisen hyväksyntä ennen kuin mikään tietue muuttuu.",
+"Faster drafting and checking for users, while the platform stays the system of record. This is a design, so no production results are claimed.":
+ "Nopeampaa luonnostelua ja tarkistamista käyttäjille, ja alusta pysyy tietojen ensisijaisena lähteenä. Kyseessä on suunnitelma, joten tuotantotuloksia ei väitetä.",
+"The architecture is designed so that the business gets the benefits of AI without taking on new risk:":
+ "Arkkitehtuuri on suunniteltu niin, että liiketoiminta saa tekoälyn hyödyt ottamatta uusia riskejä:",
+"People spend less time drafting documents and checking submissions.": "Asiakirjojen luonnosteluun ja hakemusten tarkistamiseen kuluu vähemmän aikaa.",
+"AI never changes a contract, invoice or other record on its own, so a wrong suggestion costs a rejected draft, not a wrong record.":
+ "Tekoäly ei koskaan muuta sopimusta, laskua tai muuta tietuetta omin päin, joten väärä ehdotus maksaa hylätyn luonnoksen, ei väärää tietuetta.",
+"Model providers can be switched or combined through configuration, so an outage or a price change does not mean rebuilding features.":
+ "Mallitoimittajia voi vaihtaa tai yhdistellä asetuksilla, joten katkos tai hinnanmuutos ei tarkoita ominaisuuksien uudelleenrakentamista.",
+"Every suggestion and every human decision is recorded, which helps when customers or auditors ask how AI is used.":
+ "Jokainen ehdotus ja jokainen ihmisen päätös tallennetaan, mikä auttaa, kun asiakkaat tai auditoijat kysyvät, miten tekoälyä käytetään.",
+"Each tenant’s data stays invisible to every other tenant, including inside prompts.":
+ "Jokaisen vuokralaisen data pysyy näkymättömänä kaikille muille vuokralaisille myös kehotteiden sisällä.",
+"These are design goals, not measured results.": "Nämä ovat suunnittelun tavoitteita, eivät mitattuja tuloksia.",
+})
