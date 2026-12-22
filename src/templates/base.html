@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
+{% if page.id == '404' %}<meta name="robots" content="noindex">{% endif %}
 <link rel="canonical" href="{{ page.canonical }}">
 {% for alt in page.alternates %}<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.href }}">
 {% endfor %}{% if page.alternates %}<link rel="alternate" hreflang="x-default" href="{{ page.alternates[0].href }}">

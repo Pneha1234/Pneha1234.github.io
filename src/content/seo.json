@@ -2,73 +2,73 @@
   {
     "id": "home",
     "path": "",
-    "title_en": "Neha Pandey | Python, Django and AI consultant in Helsinki, Finland",
-    "description_en": "Independent software engineering and AI consultant in the Helsinki region. Python and Django backend development, SaaS architecture, AI engineering and GDPR-ready systems. On-site in Helsinki, Espoo and Vantaa, remote across Europe.",
+    "title_en": "Neha Pandey | Python, Django and AI consultant, Helsinki",
+    "description_en": "Independent Python, Django and AI consultant in the Helsinki region: backend development, SaaS architecture and GDPR-ready systems. Remote across Europe.",
     "title_fi": "Neha Pandey | Python-, Django- ja tekoälykonsultti, Helsinki",
-    "description_fi": "Itsenäinen ohjelmistokehityksen ja tekoälyn konsultti pääkaupunkiseudulla. Python- ja Django-backendit, SaaS-arkkitehtuuri, tekoälykehitys ja GDPR-valmiit järjestelmät. Paikan päällä Helsingissä, Espoossa ja Vantaalla, etänä koko Eurooppa."
+    "description_fi": "Itsenäinen Python-, Django- ja tekoälykonsultti pääkaupunkiseudulla: backend-kehitys, SaaS-arkkitehtuuri ja GDPR-valmiit järjestelmät."
   },
   {
     "id": "saas-compliance",
     "path": "case-studies/saas-compliance/",
-    "title_en": "Case study: Engineering compliance into a multi-tenant SaaS platform | Neha Pandey",
-    "description_en": "How GDPR, EU AI Act and ISO/IEC 27001 requirements became workflows, data controls and tenant boundaries in a Django SaaS platform: privacy engineering, audit trails, legal holds and nine engineering patterns.",
-    "title_fi": "Tapauskuvaus: Sääntelyvaatimukset osaksi monivuokralaista SaaS-alustaa | Neha Pandey",
-    "description_fi": "Miten GDPR:n, EU:n tekoälysäädöksen ja ISO/IEC 27001:n vaatimuksista tuli työnkulkuja, datakontrolleja ja vuokralaisrajoja Django-pohjaisessa SaaS-alustassa."
+    "title_en": "Compliance engineering in a SaaS platform | Neha Pandey",
+    "description_en": "How GDPR, EU AI Act and ISO/IEC 27001 requirements became workflows, data controls and tenant boundaries in a multi-tenant Django SaaS platform.",
+    "title_fi": "Vaatimustenmukaisuus SaaS-alustassa | Neha Pandey",
+    "description_fi": "Miten GDPR:n, EU:n tekoälysäädöksen ja ISO/IEC 27001:n vaatimuksista tuli työnkulkuja ja datakontrolleja Django-pohjaisessa SaaS-alustassa."
   },
   {
     "id": "governed-ai-platform",
     "path": "case-studies/governed-ai-platform/",
-    "title_en": "Case study: Designing a governed AI platform for a multi-tenant SaaS | Neha Pandey",
-    "description_en": "An architecture where AI suggests and people decide: tenant-safe context, a model gateway, a suggestion ledger, evaluation gates and human-in-the-loop review for a B2B SaaS platform.",
-    "title_fi": "Tapauskuvaus: Hallitun tekoälyalustan suunnittelu monivuokralaiseen SaaS-palveluun | Neha Pandey",
+    "title_en": "Governed AI platform for B2B SaaS | Neha Pandey",
+    "description_en": "An architecture where AI suggests and people decide: tenant-safe context, a model gateway, a suggestion ledger and human review for a B2B SaaS platform.",
+    "title_fi": "Hallittu tekoälyalusta B2B SaaS -palveluun | Neha Pandey",
     "description_fi": "Arkkitehtuuri, jossa tekoäly ehdottaa ja ihminen päättää: rajattu konteksti, mallien yhdyskäytävä, ehdotusrekisteri ja arviointiportit."
   },
   {
     "id": "ai-first-engineering",
     "path": "ai-first-engineering/",
-    "title_en": "AI-first software engineering consultant in Finland | Neha Pandey",
-    "description_en": "Help introducing AI coding agents without losing engineering discipline: written rules, guardrails, review agents and human approval before every merge. AI-generated code is untrusted until reviewed.",
-    "title_fi": "Tekoälyavusteinen ohjelmistokehitys ja konsultointi Suomessa | Neha Pandey",
-    "description_fi": "Apua tekoälykoodausagenttien käyttöönottoon ilman, että laatu kärsii: kirjatut säännöt, suojaukset, katselmointiagentit ja ihmisen hyväksyntä ennen jokaista mergeä. Python- ja Django-konsultointia pääkaupunkiseudulla."
+    "title_en": "AI-first software engineering in Finland | Neha Pandey",
+    "description_en": "Introduce AI coding agents without losing engineering discipline: written rules, guardrails, review agents and human approval before every merge.",
+    "title_fi": "Tekoälyavusteinen ohjelmistokehitys Suomessa | Neha Pandey",
+    "description_fi": "Tekoälykoodausagentit käyttöön ilman, että laatu kärsii: kirjatut säännöt, suojaukset, katselmointiagentit ja ihmisen hyväksyntä ennen jokaista mergeä."
   },
   {
     "id": "real-time-driver-data",
     "path": "case-studies/real-time-driver-data/",
-    "title_en": "Case study: Ingesting real-time driver data on AWS (Kinesis, Lambda, SQS) | Neha Pandey",
-    "description_en": "A serverless AWS pipeline with API Gateway, Lambda, Kinesis Data Streams, SQS and ECS that validates, orders and delivers a continuous stream of driving events.",
-    "title_fi": "Tapauskuvaus: Reaaliaikaisen kuljettajadatan vastaanotto AWS:ssä | Neha Pandey",
+    "title_en": "Real-time data pipeline on AWS | Neha Pandey",
+    "description_en": "A serverless AWS pipeline with API Gateway, Lambda, Kinesis, SQS and ECS that validates, orders and delivers a continuous stream of driving events.",
+    "title_fi": "Reaaliaikainen dataputki AWS:ssä | Neha Pandey",
     "description_fi": "Serverless-putki API Gatewaylla, Lambdalla, Kinesiksellä, SQS:llä ja ECS:llä, joka tarkistaa, järjestää ja välittää jatkuvan ajotapahtumien virran."
   },
   {
     "id": "fintech-ewallet",
     "path": "case-studies/fintech-ewallet/",
-    "title_en": "Case study: Fewer false fraud flags on a multi-currency eWallet | Neha Pandey",
-    "description_en": "Leading four teams and 22 engineers on a Python and FastAPI payments backend, and integrating fraud-detection rules into transaction monitoring.",
-    "title_fi": "Tapauskuvaus: Vähemmän virheellisiä petoshälytyksiä e-lompakossa | Neha Pandey",
-    "description_fi": "Neljän tiimin ja 22 kehittäjän johtaminen Python- ja FastAPI-maksubackendissä sekä petostentunnistussääntöjen integrointi maksujen valvontaan."
+    "title_en": "Fewer false fraud flags in an eWallet | Neha Pandey",
+    "description_en": "Leading four teams and 22 engineers on a Python and FastAPI payments backend, and moving fraud-detection rules into transaction monitoring.",
+    "title_fi": "Vähemmän virheellisiä petoshälytyksiä | Neha Pandey",
+    "description_fi": "Neljän tiimin ja 22 kehittäjän johtaminen Python- ja FastAPI-maksubackendissä sekä petossääntöjen integrointi maksujen valvontaan."
   },
   {
     "id": "healthcare-platform",
     "path": "case-studies/healthcare-platform/",
-    "title_en": "Case study: One system for appointments, prescriptions and payments | Neha Pandey",
+    "title_en": "Healthcare platform: booking to payment | Neha Pandey",
     "description_en": "Building the core workflows and relational data model of a healthcare platform with Python and Flask, from booking to payment.",
-    "title_fi": "Tapauskuvaus: Yksi järjestelmä ajanvarauksille, resepteille ja maksuille | Neha Pandey",
+    "title_fi": "Terveysalusta ajanvarauksesta maksuun | Neha Pandey",
     "description_fi": "Terveydenhuollon alustan keskeiset työnkulut ja relaatiotietomalli Pythonilla ja Flaskilla ajanvarauksesta maksuun."
   },
   {
     "id": "contact",
     "path": "contact/",
     "title_en": "Contact Neha Pandey | Start a project brief",
-    "description_en": "Tell me about your software, SaaS, AI or compliance project in three short steps, book a free 30-minute call, or contact me directly. I reply within one business day.",
-    "title_fi": "Ota yhteyttä | Ohjelmisto- ja tekoälykonsultti Neha Pandey",
-    "description_fi": "Kerro ohjelmisto-, SaaS-, tekoäly- tai vaatimustenmukaisuusprojektistasi kolmessa lyhyessä vaiheessa, varaa maksuton 30 minuutin puhelu tai ota yhteyttä suoraan. Vastaan yhden arkipäivän kuluessa."
+    "description_en": "Tell me about your software, SaaS, AI or compliance project, book a free 30-minute call, or contact me directly. I reply within one business day.",
+    "title_fi": "Ota yhteyttä | Neha Pandey, ohjelmisto- ja tekoälykonsultti",
+    "description_fi": "Kerro projektistasi, varaa maksuton 30 minuutin puhelu tai ota yhteyttä suoraan. Vastaan yhden arkipäivän kuluessa."
   },
   {
     "id": "privacy",
     "path": "privacy/",
     "title_en": "Privacy notice | Neha Pandey",
-    "description_en": "How personal data sent through this website is handled.",
+    "description_en": "How personal data sent through this website is handled: what is collected, why, who processes it and your rights.",
     "title_fi": "Tietosuojaseloste | Neha Pandey",
-    "description_fi": "Miten tämän sivuston kautta lähetettyjä henkilötietoja käsitellään."
+    "description_fi": "Miten tämän sivuston kautta lähetettyjä henkilötietoja käsitellään: mitä kerätään, miksi, kuka käsittelee ja oikeutesi."
   }
 ]
