@@ -10,11 +10,11 @@
 <p>To answer your enquiry and, if we decide to work together, to take steps before a contract (GDPR Article 6(1)(b)), based on the consent you give when you send the form. Your details are not used for marketing and are not sold or shared for any other purpose.</p>
 <h2>Who processes it</h2>
 <ul>
-<li>FormSubmit (formsubmit.co) receives the form and forwards it to my email.</li>
+{% if site.form_provider == 'forminit' %}<li>Forminit (forminit.com) receives the form, stores it on servers in Ireland in the EU and notifies me by email.</li>{% else %}<li>FormSubmit (formsubmit.co) receives the form and forwards it to my email.</li>{% endif %}
 <li>Google (Gmail) stores the email in my mailbox.</li>
 <li>GitHub (GitHub Pages) hosts the website and may record technical request data, such as IP addresses, for security.</li>
 </ul>
-<p>These providers may process data outside the EU and EEA.</p>
+<p>{% if site.form_provider == 'forminit' %}Form submissions are stored in the EU. Google and GitHub may process data outside the EU and EEA.{% else %}These providers may process data outside the EU and EEA.{% endif %}</p>
 <h2>How long it is kept</h2>
 <p>If we do not start working together, I delete the enquiry within 12 months. If we do, it is kept for as long as the engagement and the related accounting obligations require.</p>
 <h2>Your rights</h2>

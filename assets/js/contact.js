@@ -146,11 +146,25 @@
     data._replyto = form.elements.email.value.trim();
     data.language = fi ? 'Finnish' : 'English';
     sending = true; sendBtn.disabled = true; var label = sendBtn.textContent; sendBtn.textContent = M.sending;
-    fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed'); }); })
+    var req;
+    if (form.dataset.provider === 'forminit') {
+      // Forminit (EU-hosted): send the brief as one readable message
+      var lines = Object.keys(data).filter(function (k) { return k.charAt(0) !== '_' && data[k]; })
+        .map(function (k) { return k.replace(/_/g, ' ') + ': ' + data[k]; });
+      var fd = new FormData();
+      fd.append('fi-sender-fullName', data.name || '');
+      fd.append('fi-sender-email', data.email || '');
+      fd.append('fi-text-message', data._subject + '\n\n' + lines.join('\n'));
+      req = fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd })
+        .then(function (r) { if (!r.ok) throw new Error('failed'); });
+    } else {
+      req = fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed'); }); });
+    }
+    req
       .then(function () { store.set(SENT, { fp: fingerprint(), at: Date.now(), ref: ref }); finish(ref); })
       .catch(function () {
-        var mail = form.action.split('/').pop();
+        var mail = form.dataset.mail;
         errorsBox.innerHTML = M.failed + '<a href="mailto:' + mail + '">' + mail + '</a>.';
         errorsBox.hidden = false; errorsBox.focus && errorsBox.focus();
       })

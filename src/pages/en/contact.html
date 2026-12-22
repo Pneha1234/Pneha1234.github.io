@@ -3,7 +3,7 @@
 <h1>Tell me about your project</h1>
 <p class="intro">A short brief in three steps. Optional fields are marked. I reply within one business day.</p>
 <noscript><p class="alert">Your browser has JavaScript turned off, so all three steps are shown at once.</p></noscript>
-<form id="brief" method="POST" action="https://formsubmit.co/{{ site.email }}" data-endpoint="{{ site.form_endpoint }}" data-lang="en" novalidate
+<form id="brief" method="POST" action="{% if site.form_provider == 'forminit' %}https://forminit.com/f/{{ site.forminit_form_id }}{% else %}https://formsubmit.co/{{ site.email }}{% endif %}" data-endpoint="{% if site.form_provider == 'forminit' %}https://forminit.com/f/{{ site.forminit_form_id }}{% else %}{{ site.form_endpoint }}{% endif %}" data-provider="{{ site.form_provider }}" data-mail="{{ site.email }}" data-lang="en" novalidate
  data-step-names="Your project|Scope and timing|Your details" data-step-text="Step {n} of 3: {name}">
 <div class="progress" data-js-only hidden><p id="step-text" aria-live="polite"></p><div class="progress__bars" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
 <div id="errors" class="alert" role="alert" hidden></div>

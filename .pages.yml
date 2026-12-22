@@ -22,7 +22,13 @@ content:
         fields:
           - { name: en, label: English, type: string }
           - { name: fi, label: Finnish, type: string }
-      - { name: form_endpoint, label: Form delivery address (FormSubmit), type: string }
+      - name: form_provider
+        label: Form service
+        type: select
+        options:
+          values: [formsubmit, forminit]
+      - { name: forminit_form_id, label: Forminit form ID (EU-hosted; used when Form service is forminit), type: string }
+      - { name: form_endpoint, label: FormSubmit address (used when Form service is formsubmit), type: string }
       - { name: base_url, label: Site address, type: string }
   - name: seo
     label: Page titles and search descriptions
@@ -40,7 +46,9 @@ content:
     label: Page content (English)
     type: collection
     path: src/pages/en
+    format: code
   - name: pages_fi
     label: Page content (Finnish)
     type: collection
     path: src/pages/fi
+    format: code

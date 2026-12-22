@@ -10,11 +10,11 @@
 <p>Yhteydenottoosi vastaaminen ja, jos päätämme tehdä yhteistyötä, sopimusta edeltävät toimet (EU:n tietosuoja-asetuksen 6 artiklan 1 kohdan b alakohta) lomaketta lähettäessäsi antamasi suostumuksen perusteella. Tietojasi ei käytetä markkinointiin, eikä niitä myydä tai luovuteta muuhun tarkoitukseen.</p>
 <h2>Kuka tietoja käsittelee</h2>
 <ul>
-<li>FormSubmit (formsubmit.co) vastaanottaa lomakkeen ja välittää sen sähköpostiini.</li>
+{% if site.form_provider == 'forminit' %}<li>Forminit (forminit.com) vastaanottaa lomakkeen, säilyttää sen EU:ssa Irlannissa sijaitsevilla palvelimilla ja ilmoittaa minulle sähköpostilla.</li>{% else %}<li>FormSubmit (formsubmit.co) vastaanottaa lomakkeen ja välittää sen sähköpostiini.</li>{% endif %}
 <li>Google (Gmail) säilyttää viestin sähköpostilaatikossani.</li>
 <li>GitHub (GitHub Pages) ylläpitää sivustoa ja voi tallentaa teknisiä pyyntötietoja, kuten IP-osoitteita, tietoturvan vuoksi.</li>
 </ul>
-<p>Nämä palveluntarjoajat voivat käsitellä tietoja EU:n ja ETA:n ulkopuolella.</p>
+<p>{% if site.form_provider == 'forminit' %}Lomakkeella lähetetyt tiedot säilytetään EU:ssa. Google ja GitHub voivat käsitellä tietoja EU:n ja ETA:n ulkopuolella.{% else %}Nämä palveluntarjoajat voivat käsitellä tietoja EU:n ja ETA:n ulkopuolella.{% endif %}</p>
 <h2>Säilytysaika</h2>
 <p>Jos yhteistyö ei ala, poistan yhteydenoton 12 kuukauden kuluessa. Jos se alkaa, tietoja säilytetään niin kauan kuin toimeksianto ja siihen liittyvät kirjanpitovelvoitteet edellyttävät.</p>
 <h2>Oikeutesi</h2>

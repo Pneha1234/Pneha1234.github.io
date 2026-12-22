@@ -11,5 +11,7 @@
     "en": "Open to new engagements",
     "fi": "Avoin uusille toimeksiannoille"
   },
-  "form_endpoint": "https://formsubmit.co/ajax/infonehapandey30@gmail.com"
+  "form_endpoint": "https://formsubmit.co/ajax/infonehapandey30@gmail.com",
+  "form_provider": "formsubmit",
+  "forminit_form_id": ""
 }
