@@ -116,7 +116,13 @@
     for (var i = 0; i < 4; i++) r += chars[(a[i % 3] + i * 7) % chars.length];
     return 'NP-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + r;
   }
-  function fingerprint() { return (form.elements.email.value.trim().toLowerCase() + '|' + form.elements.description.value.trim()).slice(0, 500); }
+  // A one-way code of the email and message, so the duplicate guard never stores the details themselves
+  function fingerprint() {
+    var t = form.elements.email.value.trim().toLowerCase() + '|' + form.elements.description.value.trim(), h = 2166136261;
+    for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(36);
+  }
+  (function () { var p = store.get(SENT); if (p && !(Date.now() - p.at < 30 * 60 * 1000)) store.del(SENT); })(); // expire the guard after 30 minutes
   function finish(ref) {
     form.hidden = true;
     document.getElementById('ref').textContent = ref;

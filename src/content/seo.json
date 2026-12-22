@@ -2,10 +2,10 @@
   {
     "id": "home",
     "path": "",
-    "title_en": "Neha Pandey | Python, Django and AI consultant, Helsinki",
-    "description_en": "Independent Python, Django and AI consultant in the Helsinki region: backend development, SaaS architecture and GDPR-ready systems. Remote across Europe.",
-    "title_fi": "Neha Pandey | Python-, Django- ja tekoälykonsultti, Helsinki",
-    "description_fi": "Itsenäinen Python-, Django- ja tekoälykonsultti pääkaupunkiseudulla: backend-kehitys, SaaS-arkkitehtuuri ja GDPR-valmiit järjestelmät."
+    "title_en": "Neha Pandey | Python, Django & AI consultant, Vantaa & Helsinki",
+    "description_en": "Independent Python, Django and AI consultant based in Vantaa, working across the Helsinki region: backend development, SaaS architecture and GDPR-ready systems.",
+    "title_fi": "Neha Pandey | Python- ja tekoälykonsultti, Vantaa ja Helsinki",
+    "description_fi": "Itsenäinen Python-, Django- ja tekoälykonsultti Vantaalta, pääkaupunkiseudulla: backend-kehitys, SaaS-arkkitehtuuri ja GDPR-valmiit järjestelmät."
   },
   {
     "id": "saas-compliance",
