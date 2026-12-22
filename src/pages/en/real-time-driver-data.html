@@ -1,0 +1,95 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 40px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('') }}#work">Case studies</a> <span style="color: #4E5A61">/ Real-time data on AWS</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 17ch">Ingesting real-time driver data on AWS</h1>
+<p style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 22px; color: #3E4A51; max-width: 36em">A serverless pipeline that takes a continuous stream of driving events, validates and enriches them, and hands them to downstream services without losing or reordering data.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; border-top: 1px solid #202A31; border-bottom: 1px solid #D8D2C7">
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">Context</dt><dd style="margin: 0; font-weight: 500">Data and analytics, driver data</dd></div>
+<div style="flex: 1 1 240px; padding: 16px 24px 16px 0"><dt style="font-size: 14px; color: #4E5A61">My role</dt><dd style="margin: 0; font-weight: 500">Senior software engineer, AWS architecture</dd></div>
+<div style="flex: 1 1 360px; padding: 16px 0"><dt style="font-size: 14px; color: #4E5A61">Core services</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; padding-top: 3px">API Gateway, Lambda, Kinesis, SQS, ECS, Aurora PostgreSQL</dd></div>
+</dl>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 56px">
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 36px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px">
+<p style="margin: 0 0 24px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px">Pipeline architecture</p>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch">
+<div style="padding: 0 10px 0 0"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Sources</p><div style="border: 1.5px solid #202A31; padding: 12px">Driver devices and apps<br><span style="color: #4E5A61">trips, location, speed, events</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Ingest</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">API Gateway<br><span style="color: #4E5A61">auth, throttling</span></div><div style="border: 1.5px solid #244B40; padding: 12px">Lambda<br><span style="color: #4E5A61">validate, normalise</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Stream</p><div style="background: #244B40; color: #FFFFFF; padding: 12px; height: calc(100% - 28px); box-sizing: border-box">Kinesis Data Streams<br><span style="color: #D7DED8">partitioned by driver, ordered, replayable</span></div></div>
+<div style="padding: 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Process</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">Lambda consumers<br><span style="color: #4E5A61">enrich, aggregate</span></div><div style="border: 1.5px solid #244B40; padding: 12px">SQS queues<br><span style="color: #4E5A61">buffer per consumer, dead-letter queue</span></div></div>
+<div style="padding: 0 0 0 10px; border-left: 1px dashed #D8D2C7"><p style="margin: 0 0 8px; font-family: Inter, sans-serif; font-size: 12.5px; color: #4E5A61">Serve</p><div style="border: 1.5px solid #244B40; padding: 12px; margin-bottom: 8px">ECS services<br><span style="color: #4E5A61">Python APIs</span></div><div style="border: 1.5px solid #202A31; padding: 12px">Aurora PostgreSQL<br><span style="color: #4E5A61">trip and driver records</span></div></div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px">
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">CloudWatch metrics and alarms</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">IAM least privilege per function</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Encryption in transit and at rest</span>
+<span style="border: 1px solid #A8B5AA; background: #F5F3EE; padding: 6px 10px">Retries with idempotent writes</span>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Data flows left to right. Each stage can scale and fail on its own without stopping the others.</figcaption>
+</figure>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<nav aria-label="On this page" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">On this page</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li><a href="#problem" style="color: #244B40; font-weight: 600">The problem</a></li>
+<li><a href="#design" style="color: #4E5A61">How the pipeline works</a></li>
+<li><a href="#decisions" style="color: #4E5A61">Engineering decisions</a></li>
+<li><a href="#reliability" style="color: #4E5A61">Reliability and operations</a></li>
+<li><a href="#role" style="color: #4E5A61">My role and technologies</a></li>
+</ol>
+</nav>
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+<section id="problem" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">The problem</h2>
+<p style="margin: 0 0 14px">Driving data arrives as a constant stream from many devices at once. It has to be accepted fast, checked, put in order per driver and made available to analytics and product services, often within seconds.</p>
+<p style="margin: 0">A request-response API writing straight to a database would tie ingestion speed to the slowest downstream system and lose data whenever something failed.</p>
+</section>
+
+<section id="design" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">How the pipeline works</h2>
+<ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #202A31">
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">1</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Accept</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">API Gateway authenticates and throttles devices. A Lambda function validates each payload and normalises it to one event schema.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">2</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Stream</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">Events go to Kinesis, keyed by driver, so each driver’s events stay in order and can be replayed.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">3</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Process</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">Lambda consumers read in batches, enrich and aggregate events, then publish work to SQS queues for each downstream consumer.</p></div></li>
+<li style="display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid #D8D2C7"><span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #244B40; line-height: 1.2">4</span><div><h3 style="margin: 0 0 4px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 700">Serve</h3><p style="margin: 0; color: #3E4A51; font-size: 16px">Python services on ECS take work from the queues and store trip and driver records in Aurora PostgreSQL for APIs and reporting.</p></div></li>
+</ol>
+</section>
+
+<section id="decisions" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Engineering decisions</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Kinesis for the stream, SQS for the work</dt><dd style="margin: 0; color: #3E4A51">Kinesis keeps each driver’s events in order and lets consumers replay them. SQS gives every downstream service its own buffer and retry policy.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Validate at the edge</dt><dd style="margin: 0; color: #3E4A51">Bad payloads are rejected before they enter the stream, so every consumer can trust the schema.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Idempotent writes</dt><dd style="margin: 0; color: #3E4A51">Streams and queues deliver at least once, so every write is keyed to be safe when an event arrives twice.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Serverless where load is spiky</dt><dd style="margin: 0; color: #3E4A51">Lambda takes the bursty ingestion. Steady, stateful work runs on ECS, where it is cheaper and easier to run.</dd></div>
+</dl>
+</section>
+
+<section id="reliability" style="margin-bottom: 52px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Reliability and operations</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Dead-letter queues catch events that keep failing, so one bad record never blocks a stream.</li>
+<li style="margin-bottom: 8px">CloudWatch tracks stream lag, error rates and queue depth, with alarms before backlogs grow.</li>
+<li>Each function and service has only the IAM permissions it needs.</li>
+</ul>
+</section>
+
+<section id="role" style="margin-bottom: 40px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">My role</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li style="margin-bottom: 6px">Owned the AWS architecture of the services</li>
+<li style="margin-bottom: 6px">Built the ingestion and processing functions in Python</li>
+<li>Caching and indexing work that kept API responses under one second</li>
+</ul>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 24px">Technologies</h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 2; color: #244B40">Python, FastAPI, Flask, AWS API Gateway, Lambda, Kinesis, SQS, ECS, Aurora PostgreSQL, CloudWatch, IAM</p>
+</div>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="{{ url('') }}#work">All case studies</a><a href="{{ url('contact/') }}">Discuss a data pipeline</a></p>
+</article>
+</div>

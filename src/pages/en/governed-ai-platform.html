@@ -1,0 +1,168 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 48px">
+<p style="margin: 0 0 20px; font-size: 15px"><a href="{{ url('') }}#work">Case studies</a> <span style="color: #4E5A61">/ AI platform architecture</span></p>
+<h1 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.028em; max-width: 16ch">Designing a governed AI platform for a multi-tenant SaaS</h1>
+<p style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 500; font-size: 22px; color: #3E4A51; max-width: 34em">A secure, human-controlled architecture that brings specialised AI into complex business workflows.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<blockquote style="flex: 999 1 480px; margin: 0; padding: 22px 26px; background: #244B40; color: #FFFFFF; font-family: Manrope, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.45">The business platform stays the system of record. AI helps people write, check and understand information. It does not make business decisions or change authoritative records on its own.</blockquote>
+<dl style="flex: 1 1 280px; margin: 0; font-size: 15px; border-top: 4px solid #202A31">
+<div style="padding: 10px 0; border-bottom: 1px solid #D8D2C7"><dt style="color: #4E5A61; font-size: 13.5px">Type</dt><dd style="margin: 0; font-weight: 500">Anonymised architecture case study</dd></div>
+<div style="padding: 10px 0; border-bottom: 1px solid #D8D2C7"><dt style="color: #4E5A61; font-size: 13.5px">Context</dt><dd style="margin: 0; font-weight: 500">Multi-tenant B2B SaaS platform</dd></div>
+<div style="padding: 10px 0"><dt style="color: #4E5A61; font-size: 13.5px">Status</dt><dd style="margin: 0; font-weight: 500">Architecture design and engineering approach</dd></div>
+</dl>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 96px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<nav aria-label="Sections" style="flex: 1 1 220px; min-width: 0; max-width: 250px; position: sticky; top: 24px; font-size: 14.5px; border-top: 1px solid #202A31; padding-top: 16px">
+<p style="margin: 0 0 10px; font-weight: 600">On this page</p>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li><a href="#overview" style="color: #244B40; font-weight: 600">Overview</a></li>
+<li><a href="#challenge" style="color: #4E5A61">The engineering challenge</a></li>
+<li><a href="#principles" style="color: #4E5A61">Architectural principles</a></li>
+<li><a href="#architecture" style="color: #4E5A61">System architecture</a></li>
+<li><a href="#components" style="color: #4E5A61">Core components</a></li>
+<li><a href="#governance" style="color: #4E5A61">Security, privacy, governance</a></li>
+<li><a href="#hitl" style="color: #4E5A61">Human-in-the-loop design</a></li>
+<li><a href="#evaluation" style="color: #4E5A61">Reliability and evaluation</a></li>
+<li><a href="#decisions" style="color: #4E5A61">Key engineering decisions</a></li>
+<li><a href="#roadmap" style="color: #4E5A61">Implementation roadmap</a></li>
+<li><a href="#tradeoffs" style="color: #4E5A61">Lessons and trade-offs</a></li>
+</ol>
+</nav>
+
+<article style="flex: 999 1 680px; min-width: 0; max-width: 800px">
+<section id="overview" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Overview</h2>
+<p style="margin: 0 0 14px">A B2B platform serving many organisations wanted AI help inside its everyday workflows: drafting documents, checking submissions and explaining complex records. I designed the architecture that makes this possible without weakening tenant isolation, privacy or human accountability.</p>
+<p style="margin: 0; padding: 14px 18px; background: #FFFFFF; border: 1px solid #D8D2C7; font-size: 15px; color: #3E4A51">This page describes an architecture design. Labels show whether a part is a concept, a designed capability, a proposed implementation step or a future development. No production metrics are claimed.</p>
+</section>
+
+<section id="challenge" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">The engineering challenge</h2>
+<p style="margin: 0 0 14px">Adding a chat box to a SaaS product is easy. Adding AI that respects which tenant a user belongs to, never sees more data than a task needs, can be audited, and never silently changes a contract or an invoice is not.</p>
+<ul style="margin: 0; padding-left: 20px">
+<li>Each tenant’s data must stay invisible to every other tenant, including inside prompts.</li>
+<li>Model providers fail, change and cost money, so the platform cannot depend on one.</li>
+<li>A suggestion must never become a business record until a person accepts it.</li>
+<li>Quality has to be measured before a change reaches users.</li>
+</ul>
+</section>
+
+<section id="principles" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Architectural principles</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Records stay authoritative</dt><dd style="margin: 0; color: #3E4A51">AI writes suggestions. Only a person can apply one to a record.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Permissions are server-side</dt><dd style="margin: 0; color: #3E4A51">The platform decides what a user may see before any context is built. The model never does.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Minimum necessary context</dt><dd style="margin: 0; color: #3E4A51">Each task gets only the fields it needs, with personal data reduced first.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Everything versioned</dt><dd style="margin: 0; color: #3E4A51">Expert instructions, knowledge sources and evaluations have versions, like code.</dd></div>
+<div style="display: grid; grid-template-columns: minmax(0, 15em) 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">One platform</dt><dd style="margin: 0; color: #3E4A51">Components are modules inside the existing platform, sharing its auth, tenancy and audit.</dd></div>
+</dl>
+</section>
+
+<section id="architecture" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">System architecture</h2>
+<figure style="margin: 0 0 16px; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 28px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="border: 1.5px solid #202A31; padding: 12px 14px; text-align: center">User interfaces</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="border: 1.5px solid #244B40; padding: 12px 14px; text-align: center">AI application layer<br><span style="color: #4E5A61">interactions, workflow orchestration</span></div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="background: #F5F3EE; border: 1.5px solid #244B40; padding: 14px">
+<p style="margin: 0 0 10px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px; color: #244B40">AI governance and execution layer</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Policy resolver</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Expert registry</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Context builder</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Model gateway</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Suggestion ledger</span>
+<span style="background: #FFFFFF; border: 1px solid #244B40; padding: 9px 8px">Evaluation framework</span>
+</div>
+</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="border: 1.5px solid #244B40; padding: 12px 14px; text-align: center">Shared platform infrastructure</div>
+<div aria-hidden="true" style="text-align: center; color: #4E5A61; font-family: Inter, sans-serif; line-height: 1">↓</div>
+<div style="background: #244B40; color: #FFFFFF; padding: 12px 14px; text-align: center">Authoritative business records</div>
+</div>
+<div style="flex: 1 1 170px; min-width: 0; border-left: 3px solid #A8B5AA; padding-left: 14px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 2px; font-family: Inter, sans-serif; font-weight: 600; font-size: 13.5px">Cross-cutting controls</p>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Authentication and authorisation</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Tenant isolation</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Privacy and data protection</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Human oversight</span>
+<span style="border: 1px solid #A8B5AA; padding: 8px 10px">Audit and retention</span>
+</div>
+</div>
+<figcaption style="margin-top: 18px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Architecture concept. The governance layer is a set of modules inside the platform rather than separate services. A suggestion reaches the records only after a person accepts it.</figcaption>
+</figure>
+</section>
+
+<section id="components" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Core components</h2>
+<div style="border-top: 1px solid #202A31">
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Policy resolver <span style="font-weight: 400; color: #4E5A61">decides which AI operations are allowed</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Resolves user, role, tenant and feature policy into an allow-list of operations before anything else runs, so a disallowed request never reaches context building or a model.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Expert registry <span style="font-weight: 400; color: #4E5A61">specialised experts, versioned</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Each expert has instructions, allowed tools, knowledge sources and an evaluation suite, published as an immutable version. Rolling back is choosing the previous version.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Context builder <span style="font-weight: 400; color: #4E5A61">the right data, and no more</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Fetches only records the user may already see, minimises fields per task, and marks retrieved content as data rather than instructions to limit prompt injection.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Model gateway <span style="font-weight: 400; color: #4E5A61">one controlled door to providers</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Routing, timeouts, retries, budgets and fallbacks in one place, so a provider outage or a price change means a configuration change and leaves business code alone.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Suggestion ledger <span style="font-weight: 400; color: #4E5A61">every suggestion and what happened to it</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Stores each suggestion with its expert version, inputs reference, status and reviewer decision. Idempotency keys and optimistic locking stop a suggestion being applied twice or over newer data.</p></details>
+<details style="border-bottom: 1px solid #D8D2C7; padding: 14px 0"><summary style="font-weight: 600">Evaluation framework <span style="font-weight: 400; color: #4E5A61">quality gates before release</span></summary><p style="margin: 10px 0 0; color: #3E4A51; font-size: 16px">Checks accuracy, safety, privacy and regressions against fixed test sets before an expert version is published.</p></details>
+</div>
+</section>
+
+<section id="governance" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Security, privacy and governance</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Tenant scope is resolved on the server and applied to retrieval, storage and logs alike.</li>
+<li style="margin-bottom: 8px">Suggestions and prompts follow the platform’s retention rules. Erasure and legal holds apply to them like any other personal data.</li>
+<li style="margin-bottom: 8px">External tools are reached through MCP-style interfaces with per-tool permissions, never with a user’s full credentials.</li>
+<li>Provider calls send minimised context only, and provider choice is a governed configuration.</li>
+</ul>
+</section>
+
+<section id="hitl" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Human-in-the-loop design</h2>
+<figure style="margin: 0; background: #FFFFFF; border: 1px solid #D8D2C7; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<div style="display: flex; flex-wrap: nowrap; gap: 8px; align-items: stretch">
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px dashed #4E5A61; background: #F5F3EE; padding: 10px 12px">Suggestion generated</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #244B40; padding: 10px 12px">Shown with its sources</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; background: #244B40; color: #FFFFFF; padding: 10px 12px">Person accepts, edits or rejects</span><span aria-hidden="true" style="flex: none; align-self: center; color: #4E5A61">→</span>
+<span style="flex: 1 1 0; min-width: 0; border: 1.5px solid #202A31; padding: 10px 12px">Record updated, decision audited</span>
+</div>
+<figcaption style="margin-top: 14px; font-family: Inter, sans-serif; font-size: 14px; color: #4E5A61">Designed capability. Rejections and edits feed back into evaluation sets.</figcaption>
+</figure>
+</section>
+
+<section id="evaluation" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 14px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Reliability and evaluation</h2>
+<p style="margin: 0">The gateway isolates provider failures, so a slow model degrades one feature instead of the platform. New expert versions must pass their evaluation suite before release, and reviewer decisions in the ledger show where quality drifts.</p>
+</section>
+
+<section id="decisions" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Key engineering decisions</h2>
+<dl style="margin: 0; border-top: 1px solid #202A31">
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Suggestions live apart from records</dt><dd style="margin: 4px 0 0; color: #3E4A51">A separate ledger makes AI output reviewable, reversible and auditable without touching record schemas.</dd></div>
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Modules inside the platform</dt><dd style="margin: 4px 0 0; color: #3E4A51">Reusing the platform’s tenancy, auth and audit avoids re-implementing the hardest controls.</dd></div>
+<div style="padding: 15px 0; border-bottom: 1px solid #D8D2C7"><dt style="font-weight: 600">Experts as versioned configuration</dt><dd style="margin: 4px 0 0; color: #3E4A51">Instructions change often. Treating them like releases means every change can be tested and rolled back.</dd></div>
+</dl>
+</section>
+
+<section id="roadmap" style="margin-bottom: 56px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Implementation roadmap</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #244B40; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Phase 1, proposed</p><p style="margin: 0; font-weight: 600">Foundations</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Policy resolver, context builder, model gateway and suggestion ledger</p></li>
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #A8B5AA; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Phase 2, proposed</p><p style="margin: 0; font-weight: 600">Experts and evaluation</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Versioned expert registry with evaluation gates</p></li>
+<li style="flex: 1 1 200px; min-width: 0; border-top: 3px solid #D8D2C7; padding-top: 12px"><p style="margin: 0 0 2px; font-size: 13.5px; color: #4E5A61">Phase 3, future development</p><p style="margin: 0; font-weight: 600">Tools and integrations</p><p style="margin: 6px 0 0; font-size: 15px; color: #3E4A51">Governed external tools through MCP-style interfaces</p></li>
+</ol>
+</section>
+
+<section id="tradeoffs" style="margin-bottom: 40px">
+<h2 style="margin: 0 0 16px; font-family: Manrope, sans-serif; font-weight: 700; font-size: 30px">Lessons and trade-offs</h2>
+<ul style="margin: 0; padding-left: 20px">
+<li style="margin-bottom: 8px">Human review adds a step for users, so it is only required for outputs that have consequences.</li>
+<li style="margin-bottom: 8px">Giving the model less context can make answers worse. Evaluation shows where a little more context is worth the privacy cost.</li>
+<li>Staying inside one platform limits independent scaling, in exchange for one source of truth for security.</li>
+</ul>
+</section>
+<p style="margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-weight: 600"><a href="{{ url('') }}#work">All case studies</a><a href="{{ url('contact/') }}">Discuss an AI architecture review</a></p>
+</article>
+</div>

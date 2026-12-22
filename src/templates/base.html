@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+{% for alt in page.alternates %}<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.href }}">
+{% endfor %}{% if page.alternates %}<link rel="alternate" hreflang="x-default" href="{{ page.alternates[0].href }}">
+{% endif %}<meta property="og:type" content="{{ 'profile' if page.id == 'home' else 'article' }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ site.base_url }}/assets/img/neha-pandey.jpg">
+<meta property="og:locale" content="{{ 'fi_FI' if lang == 'fi' else 'en_GB' }}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="icon" href="{{ url('assets/img/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ url('assets/fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ url('assets/fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url('assets/css/site.css') }}?v={{ version }}">
+{% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>
+{% endif %}</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header class="site-header">
+<div class="site-header__inner">
+<a class="wordmark" href="{{ url('', lang=lang) }}">
+<span class="wordmark__name">NEHA PANDEY</span>
+<span class="wordmark__role">{{ t.role }}</span>
+</a>
+<nav class="nav" aria-label="{{ t.nav_label }}">
+<a href="{{ url('', lang=lang) }}#services"{% if page.section == 'services' %} aria-current="page"{% endif %}>{{ t.services }}</a>
+<a href="{{ url('', lang=lang) }}#work"{% if page.section == 'work' %} aria-current="page"{% endif %}>{{ t.work }}</a>
+<a href="{{ url('', lang=lang) }}#approach">{{ t.approach }}</a>
+<a href="{{ url('', lang=lang) }}#about">{{ t.about }}</a>
+<a href="{{ url('contact/', lang=lang) }}"{% if page.id == 'contact' %} aria-current="page"{% endif %}>{{ t.contact }}</a>
+</nav>
+<div class="header-tools">
+<span class="lang">{% if lang == 'en' %}<strong aria-current="true">EN</strong> / <a href="{{ page.other_lang_href }}" lang="fi" hreflang="fi">FI</a>{% else %}<a href="{{ page.other_lang_href }}" lang="en" hreflang="en">EN</a> / <strong aria-current="true">FI</strong>{% endif %}</span>
+<a class="btn btn--small" href="{{ url('contact/', lang=lang) }}">{{ t.cta }}</a>
+</div>
+<details class="menu">
+<summary aria-label="{{ t.menu }}"><span class="menu__icon" aria-hidden="true"></span><span class="menu__text">{{ t.menu }}</span></summary>
+<div class="menu__panel">
+<nav aria-label="{{ t.nav_label }}">
+<a href="{{ url('', lang=lang) }}#services">{{ t.services }}</a>
+<a href="{{ url('', lang=lang) }}#work">{{ t.work }}</a>
+<a href="{{ url('ai-first-engineering/') }}">{{ t.ai_first }}</a>
+<a href="{{ url('', lang=lang) }}#approach">{{ t.approach }}</a>
+<a href="{{ url('', lang=lang) }}#about">{{ t.about }}</a>
+<a href="{{ url('contact/', lang=lang) }}">{{ t.contact }}</a>
+</nav>
+<p class="menu__lang">{% if lang == 'en' %}<strong aria-current="true">English</strong><a href="{{ page.other_lang_href }}" lang="fi" hreflang="fi">Suomi</a>{% else %}<a href="{{ page.other_lang_href }}" lang="en" hreflang="en">English</a><strong aria-current="true">Suomi</strong>{% endif %}</p>
+<a class="btn" href="{{ url('contact/', lang=lang) }}">{{ t.cta }}</a>
+</div>
+</details>
+</div>
+</header>
+<main id="main"{% if page.body_lang != lang %} lang="{{ page.body_lang }}"{% endif %}>
+{% if page.body_lang != lang %}<p class="lang-note" lang="{{ lang }}">{{ t.english_only }}</p>
+{% endif %}{{ body }}
+</main>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<div class="site-footer__brand">
+<p class="wordmark__name">NEHA PANDEY</p>
+<p>{{ t.tagline }}</p>
+<p>{{ t.role_short }}<br>{{ site.city }}, {{ t.finland }}</p>
+</div>
+<nav aria-label="{{ t.footer_label }}">
+<p class="site-footer__head">{{ t.site }}</p>
+<a href="{{ url('', lang=lang) }}#services">{{ t.services }}</a>
+<a href="{{ url('', lang=lang) }}#work">{{ t.work }}</a>
+<a href="{{ url('ai-first-engineering/') }}">{{ t.ai_first }}</a>
+<a href="{{ url('', lang=lang) }}#about">{{ t.about }}</a>
+<a href="{{ url('contact/', lang=lang) }}">{{ t.contact }}</a>
+</nav>
+<div>
+<p class="site-footer__head">{{ t.contact }}</p>
+<a href="mailto:{{ site.email }}">{{ site.email }}</a>
+<a href="tel:{{ site.phone }}">{{ site.phone_display }}</a>
+<a href="{{ site.linkedin }}" rel="me">LinkedIn</a>
+<a href="{{ site.github }}" rel="me">GitHub</a>
+</div>
+</div>
+<div class="site-footer__base">
+<span>© {{ year }} Neha Pandey</span>
+<span class="site-footer__links"><a href="{{ url('privacy/', lang=lang) }}">{{ t.privacy }}</a><a href="{{ page.other_lang_href }}" lang="{{ 'fi' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a></span>
+</div>
+</footer>
+{% for s in page.scripts %}<script src="{{ url(s) }}?v={{ version }}" defer></script>
+{% endfor %}</body>
+</html>

@@ -1,0 +1,46 @@
+# Admin for nehapandey.fi, opened through https://app.pagescms.org (sign in with GitHub).
+# Saving here commits to the repository; the site rebuilds automatically in about a minute.
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: site
+    label: Contact details and availability
+    type: file
+    path: src/content/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: email, label: Email shown on the site, type: string }
+      - { name: phone, label: Phone for links (no spaces), type: string }
+      - { name: phone_display, label: Phone as shown, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: city, label: City, type: string }
+      - name: availability
+        label: Availability
+        type: object
+        fields:
+          - { name: en, label: English, type: string }
+          - { name: fi, label: Finnish, type: string }
+      - { name: form_endpoint, label: Form delivery address (FormSubmit), type: string }
+      - { name: base_url, label: Site address, type: string }
+  - name: seo
+    label: Page titles and search descriptions
+    type: file
+    path: src/content/seo.json
+    list: true
+    fields:
+      - { name: id, label: Page, type: string }
+      - { name: path, label: Address, type: string }
+      - { name: title_en, label: Title (English), type: string }
+      - { name: description_en, label: Description (English), type: text }
+      - { name: title_fi, label: Title (Finnish), type: string }
+      - { name: description_fi, label: Description (Finnish), type: text }
+  - name: pages_en
+    label: Page content (English)
+    type: collection
+    path: src/pages/en
+  - name: pages_fi
+    label: Page content (Finnish)
+    type: collection
+    path: src/pages/fi
