@@ -2,10 +2,10 @@
   {
     "id": "home",
     "path": "",
-    "title_en": "Neha Pandey | Software engineering and AI consultant in Finland",
-    "description_en": "Neha Pandey is an independent software engineering and technology consultant in Vantaa, Finland. Python, Django and AWS backends, multi-tenant SaaS architecture, AI engineering, GDPR and AI Act compliance. Helsinki, Espoo, Vantaa and remote across Europe.",
-    "title_fi": "Neha Pandey | Ohjelmistokehityksen ja tekoälyn konsultti Suomessa",
-    "description_fi": "Neha Pandey on itsenäinen ohjelmistokehityksen ja teknologian konsultti Vantaalta. Python-, Django- ja AWS-backendit, monivuokralaiset SaaS-arkkitehtuurit, tekoälykehitys sekä GDPR- ja tekoälysäädösvaatimukset. Helsinki, Espoo, Vantaa ja etänä koko Eurooppa."
+    "title_en": "Neha Pandey | Python, Django and AI consultant in Helsinki, Finland",
+    "description_en": "Independent software engineering and AI consultant in the Helsinki region. Python and Django backend development, SaaS architecture, AI engineering and GDPR-ready systems. On-site in Helsinki, Espoo and Vantaa, remote across Europe.",
+    "title_fi": "Neha Pandey | Python-, Django- ja tekoälykonsultti, Helsinki",
+    "description_fi": "Itsenäinen ohjelmistokehityksen ja tekoälyn konsultti pääkaupunkiseudulla. Python- ja Django-backendit, SaaS-arkkitehtuuri, tekoälykehitys ja GDPR-valmiit järjestelmät. Paikan päällä Helsingissä, Espoossa ja Vantaalla, etänä koko Eurooppa."
   },
   {
     "id": "saas-compliance",
@@ -26,8 +26,8 @@
   {
     "id": "ai-first-engineering",
     "path": "ai-first-engineering/",
-    "title_en": "AI-first software engineering: AI coding agents with disciplined verification | Neha Pandey",
-    "description_en": "How Neha Pandey builds software with AI coding agents: written rules, guardrails, review agents and human review. AI-generated code is untrusted until it is reviewed and verified.",
+    "title_en": "AI-first software engineering consultant in Finland | Neha Pandey",
+    "description_en": "Help introducing AI coding agents without losing engineering discipline: written rules, guardrails, review agents and human approval before every merge. AI-generated code is untrusted until reviewed.",
     "title_fi": "AI-first-ohjelmistokehitys: tekoälykoodausagentit ja kurinalainen varmennus | Neha Pandey",
     "description_fi": "Miten Neha Pandey rakentaa ohjelmistoja tekoälykoodausagenttien kanssa: kirjatut säännöt, suojaukset, katselmointiagentit ja ihmisen katselmointi."
   },
@@ -59,9 +59,9 @@
     "id": "contact",
     "path": "contact/",
     "title_en": "Contact Neha Pandey | Start a project brief",
-    "description_en": "Tell me about your software, SaaS, AI or compliance project in three short steps, or contact me directly by email or phone. I reply within one business day.",
+    "description_en": "Tell me about your software, SaaS, AI or compliance project in three short steps, book a free 30-minute call, or contact me directly. I reply within one business day.",
     "title_fi": "Ota yhteyttä | Neha Pandey",
-    "description_fi": "Kerro ohjelmisto-, SaaS-, tekoäly- tai vaatimustenmukaisuusprojektistasi kolmessa lyhyessä vaiheessa tai ota yhteyttä suoraan. Vastaan yhden arkipäivän kuluessa."
+    "description_fi": "Kerro ohjelmisto-, SaaS-, tekoäly- tai vaatimustenmukaisuusprojektistasi kolmessa lyhyessä vaiheessa, varaa maksuton 30 minuutin puhelu tai ota yhteyttä suoraan. Vastaan yhden arkipäivän kuluessa."
   },
   {
     "id": "privacy",

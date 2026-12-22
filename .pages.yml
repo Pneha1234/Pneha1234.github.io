@@ -16,6 +16,7 @@ content:
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: github, label: GitHub URL, type: string }
       - { name: city, label: City, type: string }
+      - { name: booking_url, label: Booking page link (Google Calendar), type: string }
       - name: availability
         label: Availability
         type: object
