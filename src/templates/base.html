@@ -2,6 +2,7 @@
 <html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
+<script>/* The site lives at nehapandey.com.np; the GitHub Pages copy sends visitors there */if(/\.github\.io$/.test(location.hostname))location.replace("https://nehapandey.com.np"+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
@@ -18,7 +19,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Neha Pandey, independent software engineering and AI consultant">
 <meta property="og:locale" content="{{ 'fi_FI' if lang == 'fi' else 'en_GB' }}">
+<meta property="og:site_name" content="Neha Pandey">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ site.base_url }}/assets/img/{{ 'og-image-fi.png' if lang == 'fi' else 'og-image.png' }}">
 <meta name="theme-color" content="#F5F3EE">
 <link rel="icon" href="{{ url('assets/img/favicon.svg') }}" type="image/svg+xml">
 <link rel="preload" href="{{ url('assets/fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -26,7 +31,7 @@
 <link rel="stylesheet" href="{{ url('assets/css/site.css') }}?v={{ version }}">
 {% if page.jsonld %}<script type="application/ld+json">{{ page.jsonld }}</script>
 {% endif %}</head>
-<body>
+<body{% if site.ga4 %} data-ga4="{{ site.ga4 }}" data-ga4-hosts="{{ site.ga4_hosts }}"{% endif %}>
 <a class="skip" href="#main">{{ t.skip }}</a>
 <header class="site-header">
 <div class="site-header__inner">
@@ -91,9 +96,15 @@
 </div>
 <div class="site-footer__base">
 <span>© {{ year }} Neha Pandey</span>
-<span class="site-footer__links"><a href="{{ url('privacy/', lang=lang) }}">{{ t.privacy }}</a><a href="{{ page.other_lang_href }}" lang="{{ 'fi' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a></span>
+<span class="site-footer__links"><a href="{{ url('privacy/', lang=lang) }}">{{ t.privacy }}</a>{% if site.ga4 %}<a href="#consent" data-consent-open hidden>{{ t.consent_settings }}</a>{% endif %}<a href="{{ page.other_lang_href }}" lang="{{ 'fi' if lang == 'en' else 'en' }}">{{ t.other_lang }}</a></span>
 </div>
 </footer>
-{% for s in page.scripts %}<script src="{{ url(s) }}?v={{ version }}" defer></script>
+{% if site.ga4 %}<section id="consent" class="consent-banner" role="region" aria-labelledby="consent-title" hidden>
+<p id="consent-title" class="consent-banner__title">{{ t.consent_title }}</p>
+<p class="consent-banner__text">{{ t.consent_text }} <a href="{{ url('privacy/', lang=lang) }}#analytics">{{ t.consent_more }}</a></p>
+<div class="consent-banner__actions"><button type="button" class="btn" data-consent="reject">{{ t.consent_reject }}</button><button type="button" class="btn" data-consent="accept">{{ t.consent_accept }}</button></div>
+</section>
+<script src="{{ url('assets/js/analytics.js') }}?v={{ version }}" defer></script>
+{% endif %}{% for s in page.scripts %}<script src="{{ url(s) }}?v={{ version }}" defer></script>
 {% endfor %}</body>
 </html>
