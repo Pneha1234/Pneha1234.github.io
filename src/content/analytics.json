@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "ga4_measurement_id": "",
+  "production_hosts": [
+    "nehapandey.com.np",
+    "www.nehapandey.com.np"
+  ]
+}

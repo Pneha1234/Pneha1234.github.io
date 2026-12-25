@@ -20,12 +20,18 @@ T = {
             approach='Approach', about='About', contact='Contact', ai_first='AI-first engineering', cta='Discuss a project', menu='Menu',
             tagline='Thoughtful engineering. Practical outcomes.', role_short='Independent technology consultant', finland='Finland',
             footer_label='Footer', site='Site', privacy='Privacy notice', other_lang='Suomeksi',
-            english_only=''),
+            english_only='',
+            consent_title='Help me improve this site?',
+            consent_text='With your permission I use Google Analytics to count visits and see which pages are useful. It sets cookies and is off until you agree. No names, emails or form answers are sent.',
+            consent_accept='Allow analytics', consent_reject='No thanks', consent_more='Privacy notice', consent_settings='Cookie settings'),
  'fi': dict(skip='Siirry sisältöön', role='Itsenäinen teknologiakonsultti, Suomi', nav_label='Päävalikko', services='Palvelut', work='Tapauskuvaukset',
             approach='Toimintatapa', about='Tietoa', contact='Yhteystiedot', ai_first='AI-first-kehitys', cta='Keskustellaan yhteistyöstä', menu='Valikko',
             tagline='Harkittua ohjelmistotyötä. Käytännön tuloksia.', role_short='Itsenäinen teknologiakonsultti', finland='Suomi',
             footer_label='Alatunniste', site='Sivusto', privacy='Tietosuojaseloste', other_lang='In English',
-            english_only='Tämä sivu on saatavilla vain englanniksi.'),
+            english_only='Tämä sivu on saatavilla vain englanniksi.',
+            consent_title='Saanko kehittää sivustoa kävijätilastoilla?',
+            consent_text='Luvallasi käytän Google Analyticsia käyntien laskemiseen ja sen selvittämiseen, mitkä sivut ovat hyödyllisiä. Se käyttää evästeitä ja on pois päältä, kunnes annat luvan. Nimiä, sähköpostiosoitteita tai lomakkeen vastauksia ei lähetetä.',
+            consent_accept='Salli tilastointi', consent_reject='Ei kiitos', consent_more='Tietosuojaseloste', consent_settings='Evästeasetukset'),
 }
 SECTION = {'saas-compliance': 'work', 'governed-ai-platform': 'work', 'real-time-driver-data': 'work', 'fintech-ewallet': 'work',
            'healthcare-platform': 'work', 'ai-first-engineering': 'services'}
@@ -43,6 +49,11 @@ def out_path(path, lang):
 
 def main():
     site = load('src/content/site.json')
+    analytics = load('src/content/analytics.json') if os.path.exists(os.path.join(ROOT, 'src/content/analytics.json')) else {}
+    ga4 = analytics.get('ga4_measurement_id', '').strip() if analytics.get('enabled') else ''
+    if ga4 and not re.fullmatch(r'G-[A-Z0-9]{4,}', ga4):
+        sys.exit(f'analytics.json: "{ga4}" is not a GA4 measurement ID (it should look like G-XXXXXXXXXX)')
+    site = dict(site, ga4=ga4, ga4_hosts=','.join(analytics.get('production_hosts', [])))
     pages = load('src/content/seo.json')
     base = site['base_url'].rstrip('/')
     version = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
@@ -81,7 +92,7 @@ def main():
             else:
                 other_href = url('', lang=other) if other == 'fi' else url('')
             alternates = [{'lang': l, 'href': f"{base}/{out_path(p['path'], l)}"} for l in has[p['id']]] if len(has[p['id']]) > 1 else []
-            jsonld = jsonld_for(p, site, base, lang) if p['id'] == 'home' else None
+            jsonld = jsonld_for(p, site, base, lang) if p['id'] == 'home' else breadcrumb_for(p, base, lang, here)
             meta = dict(id=p['id'], title=p.get('title_' + lang) or p['title_en'], description=p.get('description_' + lang) or p['description_en'],
                         canonical=f"{base}/{here}", alternates=alternates, other_lang_href=other_href, body_lang=body_lang,
                         section=SECTION.get(p['id'], ''), scripts=SCRIPTS.get(p['id'], []), jsonld=jsonld)
@@ -185,6 +196,16 @@ Neha has 7+ years of production Python backend experience, is CTO of a European 
 """
 
 
+def breadcrumb_for(p, base, lang, here):
+    home = base + '/' + ('fi/' if lang == 'fi' else '')
+    title = (p.get('title_' + lang) or p['title_en']).split(' | ')[0]
+    items = [{'@type': 'ListItem', 'position': 1, 'name': 'Neha Pandey', 'item': home}]
+    if SECTION.get(p['id']) == 'work':
+        items.append({'@type': 'ListItem', 'position': 2, 'name': T[lang]['work'], 'item': home + '#work'})
+    items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': title, 'item': f'{base}/{here}'})
+    return json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}, ensure_ascii=False)
+
+
 def jsonld_for(p, site, base, lang):
     person = {
         '@type': 'Person', '@id': base + '/#person', 'name': 'Neha Pandey', 'url': base + '/',
@@ -204,7 +225,18 @@ def jsonld_for(p, site, base, lang):
                         'Fractional CTO and technical architecture', 'Security, privacy and responsible AI engineering',
                         'AI-first software engineering', 'Architecture assessment'],
     }
-    return json.dumps({'@context': 'https://schema.org', '@graph': [person, service]}, ensure_ascii=False)
+    names = {'en': [('Python backend engineering', 'Design, build and modernise Python services, APIs and integrations (Django, FastAPI, PostgreSQL).'),
+                    ('SaaS and platform architecture', 'Multi-tenant design, access control, event-driven infrastructure on AWS and staged modernisation.'),
+                    ('AI engineering and AI agent systems', 'LLM features, retrieval (RAG) and AI agents with evaluation, human oversight and audit trails.'),
+                    ('Fractional CTO and technical architecture', 'Part-time technical leadership: architecture decisions, engineering standards and delivery oversight.')],
+             'fi': [('Python-backend-kehitys', 'Python-palveluiden, rajapintojen ja integraatioiden suunnittelu, toteutus ja modernisointi (Django, FastAPI, PostgreSQL).'),
+                    ('SaaS- ja alusta-arkkitehtuuri', 'Monivuokralaisarkkitehtuuri, käyttöoikeudet, tapahtumapohjainen infrastruktuuri AWS:ssä ja vaiheittainen modernisointi.'),
+                    ('Tekoälykehitys ja tekoälyagentit', 'LLM-ominaisuudet, hakuun perustuva generointi (RAG) ja tekoälyagentit arvioinnin, ihmisen valvonnan ja jäljitettävyyden kanssa.'),
+                    ('Osa-aikainen CTO ja tekninen arkkitehtuuri', 'Osa-aikainen teknologiajohtajuus: arkkitehtuuripäätökset, kehityskäytännöt ja toimituksen valvonta.')]}[lang]
+    service['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Services' if lang == 'en' else 'Palvelut',
+                                  'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'description': d, 'provider': {'@id': base + '/#service'}}} for n, d in names]}
+    website = {'@type': 'WebSite', '@id': base + '/#website', 'url': base + '/', 'name': 'Neha Pandey', 'inLanguage': ['en', 'fi'], 'publisher': {'@id': base + '/#person'}}
+    return json.dumps({'@context': 'https://schema.org', '@graph': [person, service, website]}, ensure_ascii=False)
 
 
 if __name__ == '__main__':
