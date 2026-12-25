@@ -1,12 +1,15 @@
 # nehapandey.fi
 
-The website of Neha Pandey, independent technology consultant. It's a static site with no server, hosted free on GitHub Pages.
+The website of Neha Pandey, independent technology consultant, live at **https://nehapandey.com.np** (cPanel hosting). It's a static site with no server. GitHub Pages still builds a copy at pneha1234.github.io, which sends visitors to nehapandey.com.np and tells search engines that nehapandey.com.np is the main address.
+
+**Updating the live site:** run `python build.py`, zip the contents of `_site/` (plus `hosting/htaccess.txt`, renamed to `.htaccess`), upload to `nehapandey.com.np/` in cPanel File Manager and extract.
 
 ## How it fits together
 
 | Folder or file | What it holds |
 |---|---|
 | `src/content/site.json` | Email, phone, LinkedIn, availability, form delivery address |
+| `src/content/analytics.json` | Google Analytics 4 switch and measurement ID (off until an ID is added; see ANALYTICS.md) |
 | `src/content/seo.json` | Page titles and search descriptions, English and Finnish |
 | `src/pages/en/`, `src/pages/fi/` | The content of each page. A page with no Finnish file is published in English only. |
 | `src/templates/base.html` | Header, menu, footer and search metadata shared by every page |
