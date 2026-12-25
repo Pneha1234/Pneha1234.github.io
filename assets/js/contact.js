@@ -1,4 +1,5 @@
-/* Project brief: three steps, saved answers, validation, duplicate and spam protection. No tracking. */
+/* Project brief: three steps, saved answers, validation, duplicate and spam protection.
+   It tells analytics.js only which step was reached and that a brief was sent, never any answers. */
 (function () {
   var form = document.getElementById('brief');
   if (!form) return;
@@ -113,7 +114,7 @@
   form.addEventListener('click', function (e) {
     var t = e.target.closest('[data-next],[data-prev]');
     if (!t) return;
-    if (t.hasAttribute('data-next')) { if (validate(current)) { show(current + 1); focusStep(); } }
+    if (t.hasAttribute('data-next')) { if (validate(current)) { show(current + 1); focusStep(); signal('enquiry_step', { step: current }); } }
     else { show(current - 1); focusStep(); }
   });
   function focusStep() {
@@ -135,6 +136,7 @@
     return h.toString(36);
   }
   (function () { var p = store.get(SENT); if (p && !(Date.now() - p.at < 30 * 60 * 1000)) store.del(SENT); })(); // expire the guard after 30 minutes
+  function signal(name, params) { try { document.dispatchEvent(new CustomEvent('np:track', { detail: { name: name, params: params || {} } })); } catch (e) {} }
   function finish(ref) {
     form.hidden = true;
     document.getElementById('ref').textContent = ref;
@@ -180,7 +182,7 @@
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed'); }); });
     }
     req
-      .then(function () { store.set(SENT, { fp: fingerprint(), at: Date.now(), ref: ref }); finish(ref); })
+      .then(function () { store.set(SENT, { fp: fingerprint(), at: Date.now(), ref: ref }); finish(ref); signal('generate_lead', { form: 'project_enquiry' }); })
       .catch(function () {
         var mail = form.dataset.mail;
         errorsBox.innerHTML = M.failed + '<a href="mailto:' + mail + '">' + mail + '</a>.';
